@@ -1,5 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { BundledLanguage } from 'shiki';
+import { ShikiCodeStage, ShikiCodeStep } from './ShikiCodeStage';
 
 export interface CodeLine {
   number: number;
@@ -14,34 +16,61 @@ export interface KineticCodeWalkthroughProps {
   activeLineRange?: [number, number];
   calloutTitle?: string;
   calloutDescription?: string;
+  steps?: ShikiCodeStep[];
+  useShiki?: boolean;
 }
 
 export const KineticCodeWalkthrough: React.FC<KineticCodeWalkthroughProps> = ({
-  filename = "src/pipeline/inference.ts",
-  language = "typescript",
+  filename = 'src/pipeline/inference.ts',
+  language = 'typescript',
   lines,
   activeLineRange = [3, 5],
-  calloutTitle = "Zero-Copy Tensor Memory Mapping",
-  calloutDescription = "Passes raw Vulkan memory handles directly to Chromium without intermediate IPC serialization.",
+  calloutTitle = 'Zero-Copy Buffer Map',
+  calloutDescription = 'Direct shared memory handoff.',
+  steps,
+  useShiki = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  if (steps && steps.length > 0) {
+    return (
+      <ShikiCodeStage
+        filename={filename}
+        language={language as BundledLanguage}
+        steps={steps}
+      />
+    );
+  }
+
+  if (useShiki && lines && lines.length > 0) {
+    const highlightLines: number[] = [];
+    for (let ln = activeLineRange[0]; ln <= activeLineRange[1]; ln++) {
+      highlightLines.push(ln);
+    }
+    return (
+      <ShikiCodeStage
+        filename={filename}
+        language={(language || 'typescript') as BundledLanguage}
+        steps={[
+          {
+            label: calloutTitle,
+            code: lines.map((l) => l.text).join('\n'),
+            highlightLines,
+          },
+        ]}
+      />
+    );
+  }
+
   const windowSpring = spring({
     frame,
     fps,
-    config: { damping: 14, stiffness: 90 },
+    config: { damping: 24, stiffness: 180 },
   });
-
-  const spotlightSpring = spring({
-    frame: frame - 25,
-    fps,
-    config: { damping: 16, stiffness: 85 },
-  });
-
-  const calloutOpacity = interpolate(frame, [30, 45], [0, 1], {
-    extrapolateRight: 'clamp',
-  });
+  const settled = windowSpring > 0.985;
+  const slideY = settled ? 0 : (1 - windowSpring) * 18;
+  const spotlightOpacity = interpolate(frame, [16, 30], [0, 1], { extrapolateRight: 'clamp' });
 
   return (
     <div
@@ -52,52 +81,35 @@ export const KineticCodeWalkthrough: React.FC<KineticCodeWalkthroughProps> = ({
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        fontFamily: '"Fira Code", "JetBrains Mono", Menlo, Consolas, monospace',
+        fontFamily: '"JetBrains Mono", "Fira Code", Menlo, Consolas, monospace',
         color: '#e2e8f0',
-        padding: 60,
+        padding: 48,
         boxSizing: 'border-box',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background Radial Glow */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '20%',
-          left: '30%',
-          width: 500,
-          height: 500,
-          borderRadius: '50%',
-          backgroundColor: '#38bdf8',
-          opacity: 0.08,
-          filter: 'blur(100px)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Code Editor Window Container */}
       <div
         style={{
           width: '100%',
-          maxWidth: 960,
+          minWidth: 1120,
+          maxWidth: 1280,
           backgroundColor: '#0f172a',
           borderRadius: 14,
           border: '1px solid #1e293b',
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05)',
+          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.7)',
           overflow: 'hidden',
-          transform: `scale(${windowSpring})`,
-          opacity: windowSpring,
+          transform: settled ? 'none' : `translate3d(0, ${slideY.toFixed(1)}px, 0)`,
+          opacity: interpolate(windowSpring, [0, 0.4, 1], [0, 0.9, 1], { extrapolateRight: 'clamp' }),
         }}
       >
-        {/* Editor Title Bar */}
         <div
           style={{
-            height: 44,
+            height: 48,
             backgroundColor: '#1e293b',
             display: 'flex',
             alignItems: 'center',
-            padding: '0 16px',
+            padding: '0 18px',
             borderBottom: '1px solid #334155',
             justifyContent: 'space-between',
           }}
@@ -107,24 +119,17 @@ export const KineticCodeWalkthrough: React.FC<KineticCodeWalkthroughProps> = ({
             <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#f59e0b' }} />
             <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#10b981' }} />
           </div>
-
-          <div style={{ fontSize: 13, color: '#94a3b8', fontWeight: 600 }}>
-            {filename}
-          </div>
-
-          <div style={{ fontSize: 11, color: '#64748b', textTransform: 'uppercase' }}>
-            {language}
-          </div>
+          <div style={{ fontSize: 14, color: '#cbd5e1', fontWeight: 700 }}>{filename}</div>
+          <div style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>{language}</div>
         </div>
 
-        {/* Code Content */}
-        <div style={{ padding: '24px 20px', fontSize: 15, lineHeight: 1.7, position: 'relative' }}>
+        <div style={{ padding: '24px 22px', fontSize: 23, lineHeight: 1.6, position: 'relative' }}>
           {lines.map((line, idx) => {
             const isTarget = line.number >= activeLineRange[0] && line.number <= activeLineRange[1];
-
-            // Typing reveal effect
-            const lineRevealFrame = 15 + idx * 4;
-            const isRevealed = frame >= lineRevealFrame;
+            const reveal = interpolate(frame, [10 + idx * 3, 18 + idx * 3], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
 
             return (
               <div
@@ -132,61 +137,48 @@ export const KineticCodeWalkthrough: React.FC<KineticCodeWalkthroughProps> = ({
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  opacity: isRevealed ? (isTarget ? 1 : 0.45) : 0,
-                  transition: 'opacity 0.2s ease',
-                  backgroundColor: isTarget && frame > 30 ? 'rgba(56, 189, 248, 0.08)' : 'transparent',
-                  padding: '2px 8px',
-                  borderRadius: 4,
-                  borderLeft: isTarget && frame > 30 ? '3px solid #38bdf8' : '3px solid transparent',
+                  opacity: reveal * (isTarget ? 1 : 0.48),
+                  backgroundColor: isTarget && frame > 20 ? 'rgba(56, 189, 248, 0.1)' : 'transparent',
+                  padding: '3px 10px',
+                  borderRadius: 6,
+                  borderLeft: isTarget && frame > 20 ? '3px solid #38bdf8' : '3px solid transparent',
                 }}
               >
                 <div
                   style={{
-                    width: 32,
+                    width: 40,
                     color: isTarget ? '#38bdf8' : '#475569',
                     userSelect: 'none',
                     textAlign: 'right',
                     marginRight: 20,
-                    fontWeight: 600,
+                    fontWeight: 700,
+                    fontVariantNumeric: 'tabular-nums',
                   }}
                 >
                   {line.number}
                 </div>
-                <div style={{ flex: 1, whiteSpace: 'pre' }}>
-                  {line.text}
-                </div>
+                <div style={{ flex: 1, whiteSpace: 'pre' }}>{line.text}</div>
               </div>
             );
           })}
 
-          {/* Animated Callout Badge */}
-          {frame > 30 && (
+          {frame > 24 && (
             <div
               style={{
                 position: 'absolute',
-                right: 28,
-                bottom: 24,
-                width: 360,
-                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                right: 24,
+                bottom: 20,
+                maxWidth: 320,
+                backgroundColor: 'rgba(15, 23, 42, 0.96)',
                 border: '1px solid #38bdf8',
-                boxShadow: '0 10px 25px -5px rgba(56, 189, 248, 0.25)',
                 borderRadius: 10,
-                padding: '16px 20px',
-                backdropFilter: 'blur(12px)',
-                opacity: calloutOpacity,
-                transform: `translateY(${(1 - spotlightSpring) * 15}px)`,
+                padding: '12px 16px',
+                opacity: spotlightOpacity,
                 fontFamily: 'Inter, system-ui, sans-serif',
               }}
             >
-              <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#38bdf8', fontWeight: 700 }}>
-                Inspection Spotlight
-              </div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: '#f8fafc', marginTop: 4 }}>
-                {calloutTitle}
-              </div>
-              <div style={{ fontSize: 13, color: '#94a3b8', marginTop: 6, lineHeight: 1.5 }}>
-                {calloutDescription}
-              </div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#f8fafc' }}>{calloutTitle}</div>
+              <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>{calloutDescription}</div>
             </div>
           )}
         </div>

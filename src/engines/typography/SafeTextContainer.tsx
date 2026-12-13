@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { computeSafeFontSize, safeTextStyle, safeBoxContainerStyle } from './safeText.ts';
+import { computeSafeFontSize, safeTextStyle, safeBoxContainerStyle } from './safeText';
 
 export interface SafeTextContainerProps {
   text?: string;

@@ -40,7 +40,9 @@ Scene Timeline (30fps example):
 
 ### Key Audio Trigger Rules:
 1. **Pre-Roll Buffer (0.3s / 9-10 frames):** Always grant 9–10 frames of motion setup before speech begins so graphic cards and titles establish presence.
-2. **Post-Roll Breathing Buffer (0.5s / 15 frames):** Never cut a scene the instant speech ends. Always extend `<Series.Sequence durationInFrames={exactVoiceFrames + 15}>` to allow reverb tails to decay naturally.
+2. **Post-Roll Breathing Buffer & Tail Cap:**
+   - On **multi-scene 16:9 documentaries**: grant `+0.35s` to `+0.5s` (`10–15` frames @ 30fps) between scenes so reverb tails settle without clipping words.
+   - On **`9:16` Vertical Shorts (hard loop requirement)**: NEVER leave `2–4s` music-only trailing tails after the last spoken syllable. Trim synthesized voiceover tails cleanly and cap final Short pad at **`<= 0.20s–0.25s`** (`durationInFrames = Math.ceil((spokenEndSec + 0.20) * fps)`) so loops snap back seamlessly without swipe-aways.
 3. **SFX Placement & Ducking:**
    - Visual pop-ins: Mount `rea sfx pop` at exact graphic entrance frame (`frame === 15`).
    - Kinetic camera sweeps / wipes: Mount `rea sfx whoosh` 3 frames before visual midpoint.
@@ -72,3 +74,9 @@ When `rea` compiles or validates a narration script:
 1. **Syllable Count Audit:** Count total syllables $\div$ duration. Flag warning if $> 4.8$ or $< 3.2$.
 2. **Cliché Scanner:** Scan text case-insensitively against the banned phrase blacklist. Abort compilation if violations are detected.
 3. **Punctuation Pacing:** Ensure every comma introduces an estimated 0.25s pause, and periods introduce a 0.5s pause in calculated duration estimations.
+
+---
+
+## 6. Mandatory Phonetic Lexicon & 3-Second Audio Smoke Test
+1. **Spoken vs. Visual Separation:** Always route TTS scripts through `bin/phonetic-lexicon.js` while keeping exact branding in on-screen captions (`hamzashaikhai.com` -> `"hum-zah shake A.I. dot com"`, `TTS` -> `"T.T.S."`, `OffthreadVideo`/`off-thread video` -> `"off-thread video"`, `LUFS` -> `"luffs"`, plus project terms before adding new scripts).
+2. **Pre-Render 3s Audio Smoke Test:** Before launching Chromium for any full render, synthesize/probe with `rea smoke-audio <file | --text="...">` and verify opening `3.0s` speech clarity and non-silent signal (`> -55 dB` mean). Never wait for a multi-minute render to discover a garbled URL or dead track.

@@ -1,4 +1,4 @@
-import fs from 'fs-extra';
+import fs from 'fs';
 import path from 'path';
 import axios from 'axios';
 import { GoogleLyriaMusicEngine, LyriaMusicResult } from './GoogleLyriaMusicEngine';
@@ -64,7 +64,7 @@ export class AiMusicGenerator {
     console.log(`   Target Duration: ${durationSec}s | Destination: ${outPath}`);
 
     const resolvedPath = path.resolve(process.cwd(), outPath);
-    fs.ensureDirSync(path.dirname(resolvedPath));
+    fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
 
     const cloudApiUrl = process.env.CLOUD_MUSIC_API_URL || 'https://api.freetouse.com/v3/tracks';
 
@@ -88,16 +88,17 @@ export class AiMusicGenerator {
           const writer = fs.createWriteStream(resolvedPath);
           audioStream.data.pipe(writer);
           writer.on('finish', () => resolve());
-          writer.on('error', (err) => reject(err));
+          writer.on('error', (err: Error) => reject(err));
         });
 
         // Generate companion metadata
-        const bpm = track.bpm || 128;
+        const bpm = track.bpm || options.bpm || null;
         const metadata = {
           title: track.title,
           prompt,
           durationSec,
           bpm,
+          bpmSource: track.bpm ? 'catalog-api' : options.bpm ? 'requested' : 'unmeasured',
           engine: 'cloud-api',
           sourceUrl: track.audio_url,
           generatedAt: new Date().toISOString(),
@@ -148,7 +149,8 @@ export class AiMusicGenerator {
         title: 'Studio Fallback Soundtrack',
         prompt,
         durationSec,
-        bpm: 140,
+        bpm: options.bpm ?? null,
+        bpmSource: options.bpm ? 'requested' : 'unmeasured',
         engine: 'studio-asset-fallback',
         generatedAt: new Date().toISOString(),
       };

@@ -100,7 +100,7 @@ export const GlassmorphicDashboardScene: React.FC = () => {
             <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#F59E0B' }} />
             <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#10B981' }} />
             <span style={{ marginLeft: 16, fontSize: 13, fontWeight: 600, color: '#64748B' }}>
-              Antigravity Analytics Cloud // Production Environment
+              AgentForge Desktop Automator // Execution Engine
             </span>
           </div>
 
@@ -118,7 +118,7 @@ export const GlassmorphicDashboardScene: React.FC = () => {
             }}
           >
             <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#2563EB' }} />
-            LIVE TELEMETRY ACTIVE
+            DESKTOP ENGINE ACTIVE
           </div>
         </div>
 
@@ -126,7 +126,7 @@ export const GlassmorphicDashboardScene: React.FC = () => {
         <div style={{ padding: '36px 44px', display: 'flex', flexDirection: 'column', gap: 32 }}>
           {/* 3 KPI Counters Row */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
-            {/* KPI 1: ARR */}
+            {/* KPI 1: Actions */}
             <div
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.65)',
@@ -140,7 +140,7 @@ export const GlassmorphicDashboardScene: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Annual Recurring Revenue</span>
+                <span style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Actions Dispatched</span>
                 <span
                   style={{
                     fontSize: 12,
@@ -151,16 +151,16 @@ export const GlassmorphicDashboardScene: React.FC = () => {
                     borderRadius: 9999,
                   }}
                 >
-                  +34.2% YoY
+                  Sub-ms Latency
                 </span>
               </div>
               <div style={{ fontSize: 44, fontWeight: 800, color: '#0F172A', letterSpacing: -1 }}>
-                ${arrValue.toLocaleString()}
+                {workflowsValue.toLocaleString()}
               </div>
-              <span style={{ fontSize: 13, color: '#94A3B8' }}>Verified across 84 enterprise accounts</span>
+              <span style={{ fontSize: 13, color: '#94A3B8' }}>Screenshots, clicks, keystrokes executed</span>
             </div>
 
-            {/* KPI 2: Service Uptime */}
+            {/* KPI 2: Execution Determinism */}
             <div
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.65)',
@@ -174,7 +174,7 @@ export const GlassmorphicDashboardScene: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Global Service Uptime</span>
+                <span style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Execution Determinism</span>
                 <span
                   style={{
                     fontSize: 12,
@@ -185,16 +185,16 @@ export const GlassmorphicDashboardScene: React.FC = () => {
                     borderRadius: 9999,
                   }}
                 >
-                  SLA Guaranteed
+                  Deterministic
                 </span>
               </div>
               <div style={{ fontSize: 44, fontWeight: 800, color: '#0F172A', letterSpacing: -1 }}>
-                {uptimeValue}%
+                100.0%
               </div>
-              <span style={{ fontSize: 13, color: '#94A3B8' }}>Zero unscheduled downtime in 365 days</span>
+              <span style={{ fontSize: 13, color: '#94A3B8' }}>Zero rogue or unverified actions</span>
             </div>
 
-            {/* KPI 3: Autonomous Workflows */}
+            {/* KPI 3: Failsafe */}
             <div
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.65)',
@@ -208,7 +208,7 @@ export const GlassmorphicDashboardScene: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Active Swarm Workflows</span>
+                <span style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>PyAutoGUI Failsafe</span>
                 <span
                   style={{
                     fontSize: 12,
@@ -219,13 +219,13 @@ export const GlassmorphicDashboardScene: React.FC = () => {
                     borderRadius: 9999,
                   }}
                 >
-                  Real-time
+                  Hardware Gate
                 </span>
               </div>
               <div style={{ fontSize: 44, fontWeight: 800, color: '#0F172A', letterSpacing: -1 }}>
-                {workflowsValue.toLocaleString()}
+                0 ms
               </div>
-              <span style={{ fontSize: 13, color: '#94A3B8' }}>Parallel agent execution nodes</span>
+              <span style={{ fontSize: 13, color: '#94A3B8' }}>Instant corner-abort latency</span>
             </div>
           </div>
 
@@ -244,15 +244,15 @@ export const GlassmorphicDashboardScene: React.FC = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: '#0F172A' }}>
-                  Cumulative Revenue Growth (ARR)
+                  Real-Time Agent GUI Throughput
                 </h3>
-                <span style={{ fontSize: 13, color: '#64748B' }}>12-month exponential enterprise adoption</span>
+                <span style={{ fontSize: 13, color: '#64748B' }}>Autonomous screen inspection & coordinate execution</span>
               </div>
 
               <div style={{ display: 'flex', gap: 16, fontSize: 13, fontWeight: 600, color: '#64748B' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#2563EB' }} />
-                  Actual Growth
+                  Action Throughput
                 </span>
               </div>
             </div>

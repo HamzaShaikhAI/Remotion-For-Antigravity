@@ -57,4 +57,6 @@ export function parseSrtTimestampToFrames(timestamp: string, fps = 30): number {
 
 - **Font Family:** High-contrast sans-serif or geometric display fonts (`Inter`, `Montserrat`, `Cabinet Grotesk`).
 - **Text Shadows:** Add dark drop shadows or glowing neon outlines (`textShadow: '0 0 20px #00f5ff'`) to ensure readability over moving background video.
-- **Positioning:** Anchor captions between 70% and 85% of canvas height (avoid bottom edges where social media UI bars reside).
+- **Rolling Window Density:** Keep vertical Shorts captions compact (**2–4 words per window**, `wordsPerWindow: 3–4`) synced to actual spoken word timings so muted mobile viewers can follow effortlessly.
+- **Zero Layout-Shifting Active Word Highlight:** Never apply `transform: scale(...)` or `fontWeight` changes that widen bounding boxes on individual inline words inside flex-wrapped captions—that makes neighboring words jitter horizontally. Highlight active words via color, `textShadow`, and pill background/border while holding identical font metrics (`1.0` scale).
+- **9:16 Safe-Zone Positioning:** Anchor Shorts captions cleanly in the center-lower safe zone (`bottom >= 480px–540px` above the `Link in Pinned Comment` card and `>= 320px` bottom Shorts UI margin, with `rightSafeMargin >= 150px`).

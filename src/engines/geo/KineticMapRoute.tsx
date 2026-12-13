@@ -1,3 +1,4 @@
+// @rea-waiver(muted: silent geographic route unit harness)
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { WebMercatorProjection, GeoCoordinate } from './WebMercatorProjection';

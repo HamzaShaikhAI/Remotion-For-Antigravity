@@ -1,2 +1,2 @@
-export * from './safeText.ts';
-export * from './SafeTextContainer.tsx';
+export * from './safeText';
+export * from './SafeTextContainer';

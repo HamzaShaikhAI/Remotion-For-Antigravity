@@ -1,5 +1,5 @@
 import React from 'react';
-import { LOGO_DEFINITIONS, BrandLogoName } from './catalog.ts';
+import { LOGO_DEFINITIONS, BrandLogoName } from './catalog';
 
 export interface BrandLogoProps {
   name: BrandLogoName | string;

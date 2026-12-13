@@ -1,0 +1,29 @@
+{
+  "videoPath": "C:/Users/win10/Documents/antigravity-remotion-skills/out/ai_agent_live_code_demo.mp4",
+  "thumbnailCandidateA": "C:/Users/win10/Documents/antigravity-remotion-skills/out/new_thumbnails_v4/v4_1_ae_done_bro.png",
+  "thumbnailCandidateB": "C:/Users/win10/Documents/antigravity-remotion-skills/out/new_thumbnails_v4/v4_2_animators_danger.png",
+  "thumbnailCandidateC": "C:/Users/win10/Documents/antigravity-remotion-skills/out/new_thumbnails_v4/v4_3_antigravity_remotion.png",
+  "abTestingManifest": "C:/Users/win10/Documents/antigravity-remotion-skills/public/metadata/ab_test_ai_demo.json",
+  "title": "This Video Was Rendered 100% by an AI Coding Agent (Live Code Demo)",
+  "description": "⚡ Clone Remotion-For-Antigravity (MIT): https://github.com/HamzaShaikhAI/Remotion-For-Antigravity?utm_source=youtube&utm_medium=video&utm_campaign=ai_agent_demo\n🌐 Interactive 1-Click REA Template Gallery: https://hamzashaikhai.com/remotion/?utm_source=youtube&utm_medium=video&utm_campaign=ai_agent_demo#rea-gallery\n🛡️ AgentForge MCP Firewall & 5-Tier Gates: https://github.com/HamzaShaikhAI/AgentForge?utm_source=youtube&utm_medium=video&utm_campaign=ai_agent_demo\n\nNo Adobe Premiere. No After Effects. No manual timeline dragging.\n\nThis entire 5.5-minute breakdown was written in React & TypeScript, recorded live from Chromium & PowerShell, voiced through a custom phonetic lexicon, verified frame-by-frame by an automated pixel-delta Art Director, and chunk-compiled via headless Chromium by an AI coding agent.\n\n⏱️ CHAPTERS:\n00:00 Act 1 — 0 Keyframes Hook & Meta Compilation Proof\n00:59 Act 2 — Recording Real Chromium UIs & OffthreadVideo Compositing\n02:07 Act 3 — Fixing Subpixel Text Jitter & 1080p Code Clarity (MOTION.md)\n02:59 Act 4 — Phonetic TTS Lexicon, 44.1 kHz Foley (-14 LUFS) & 3s QA Gate\n04:05 Act 5 — Chunked rea render-long & AgentForge MCP Zero-Trust Firewall\n05:00 Act 6 — 3-Command Quickstart, QR Badge & Open-Source Repo\n\n🛠️ Core Tech Stack Featured Live on Screen:\n- Remotion 4.0 + React 18 TypeScript deterministic rendering (1920x1080 @ 30fps)\n- Playwright + FFmpeg real live browser & subprocess CLI screen captures\n- MOTION.md Section 6: Exact 1.0x settled DOM lock + zero-shift word captions\n- PhoneticLexiconEngine (never garbles hamzashaikhai.com or repo slugs)\n- MeanArtDirectorQa: sub-3.0s pixel-delta check & EBU R128 -14 LUFS audio master\n- AgentForge v1.1: Windows DPAPI vault + 5-tier SHA-256 approval firewall\n\n💬 Drop a comment below telling me which developer workflow or GitHub repo you want compiled autonomously next!\n\n🌍 Engineering Hubs: San Francisco, Seattle, New York, London, Berlin, Tokyo, Singapore, Bengaluru, Dubai, Karachi\n\n#Remotion #AIAgents #ReactJS #TypeScript #GoogleAntigravity #AgentForge #VideoAsCode #OpenSource #SoftwareEngineering #HamzaShaikhAI",
+  "tags": [
+    "AI coding agent",
+    "Remotion",
+    "Remotion For Antigravity",
+    "React video",
+    "video as code",
+    "AgentForge",
+    "Google Antigravity",
+    "MCP",
+    "TypeScript",
+    "FFmpeg",
+    "headless Chrome",
+    "automated video",
+    "developer tools",
+    "HamzaShaikhAI",
+    "open source"
+  ],
+  "categoryId": "28",
+  "privacyStatus": "public",
+  "pinnedComment": "⚡ Try the open-source compiler that built every frame of this video in 3 commands:\n• GitHub Repo (MIT): https://github.com/HamzaShaikhAI/Remotion-For-Antigravity?utm_source=youtube&utm_medium=pinned_comment&utm_campaign=ai_agent_demo\n• 1-Click Template Gallery: https://hamzashaikhai.com/remotion/?utm_source=youtube&utm_medium=pinned_comment&utm_campaign=ai_agent_demo#rea-gallery\n\ngit clone https://github.com/HamzaShaikhAI/Remotion-For-Antigravity.git\ncd Remotion-For-Antigravity && npm install\nnode bin/rea-cli.js preview\n\n⏱️ Timestamps:\n00:00 Act 1 — 0 Keyframes Hook\n00:59 Act 2 — Real Screen Recording + OffthreadVideo\n02:07 Act 3 — Fixing 1080p Text Jitter\n02:59 Act 4 — Phonetic Lexicon & Mean Art Director QA\n04:05 Act 5 — Chunked Render & AgentForge MCP Gate\n05:00 Act 6 — Open-Source Quickstart & Repo\n\n💬 What tool or codebase should an AI coding agent compile into a video next?"
+}

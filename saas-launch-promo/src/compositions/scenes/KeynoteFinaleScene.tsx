@@ -57,16 +57,16 @@ export const KeynoteFinaleScene: React.FC = () => {
         }}
       >
         <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#2563EB' }} />
-        Intelligence at Enterprise Scale
+        Universal Open SKILL.md Standard
       </div>
 
       {/* Kinetic Hero Split Text */}
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <KineticSplitText
-          text="SCALE WITHOUT LIMITS"
+          text="AUTOMATE ANYTHING ON DESKTOP"
           delayPerLetter={2}
           style={{
-            fontSize: 78,
+            fontSize: 70,
             fontWeight: 900,
             color: '#0F172A',
             letterSpacing: -2,
@@ -80,13 +80,13 @@ export const KeynoteFinaleScene: React.FC = () => {
         style={{
           fontSize: 24,
           color: '#64748B',
-          maxWidth: 720,
+          maxWidth: 760,
           marginTop: 24,
           lineHeight: 1.5,
           opacity: subOpacity,
         }}
       >
-        Transform raw data into real-time visual velocity with Google Antigravity 2.0 and the REA Engine.
+        Self-contained, local-first, permission-gated automation built for Google Antigravity and AI agents.
       </p>
 
       {/* Apple-Keynote CTA Button */}
@@ -111,7 +111,7 @@ export const KeynoteFinaleScene: React.FC = () => {
             boxShadow: '0 12px 30px -5px rgba(37, 99, 235, 0.4)',
           }}
         >
-          Start Building with Antigravity
+          Get AgentForge on Agensi
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />

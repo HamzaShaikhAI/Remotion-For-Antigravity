@@ -1,5 +1,6 @@
 export * from './DepthParallaxStage';
 export * from './Shaders';
+export * from './WebGlShaderPipeline';
 export * from './ColorGradeLUT';
 export * from './EbuR128Mastering';
 export * from './ColorHarmonizerStage';

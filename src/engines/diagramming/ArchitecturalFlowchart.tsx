@@ -1,6 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SelfDrawingSvgPath } from './SelfDrawingSvgPath';
+import { evalCubicBezier2D } from '../cinematic/KineticMotionCurves';
 
 export interface ArchitectureNode {
   id: string;
@@ -123,11 +124,23 @@ export const ArchitecturalFlowchart: React.FC<ArchitecturalFlowchartProps> = ({
             ? `M ${fromNode.x} ${fromNode.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${toNode.x} ${toNode.y}`
             : `M ${fromNode.x} ${fromNode.y} L ${toNode.x} ${toNode.y}`;
 
-          // Travelling data packet position along curve
+          // Travelling data packet position evaluated along exact B(t) curve
           const loopDuration = 90;
           const packetPhase = ((frame + idx * 25) % loopDuration) / loopDuration;
-          const px = interpolate(packetPhase, [0, 1], [fromNode.x, toNode.x]);
-          const py = interpolate(packetPhase, [0, 1], [fromNode.y, toNode.y]);
+          const pt = conn.curved
+            ? evalCubicBezier2D(
+                packetPhase,
+                { x: fromNode.x, y: fromNode.y },
+                { x: cx1, y: cy1 },
+                { x: cx2, y: cy2 },
+                { x: toNode.x, y: toNode.y }
+              )
+            : {
+                x: interpolate(packetPhase, [0, 1], [fromNode.x, toNode.x]),
+                y: interpolate(packetPhase, [0, 1], [fromNode.y, toNode.y]),
+              };
+          const px = pt.x;
+          const py = pt.y;
 
           return (
             <React.Fragment key={`${conn.from}-${conn.to}-${idx}`}>

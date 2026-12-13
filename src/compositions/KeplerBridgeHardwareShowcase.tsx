@@ -9,11 +9,11 @@ import {
   Img,
   Audio,
 } from 'remotion';
-import { SafeTextContainer } from '../engines/typography/SafeTextContainer.tsx';
-import { motionTokens } from '../tokens/motion.ts';
-import { BrandLogo } from '../tokens/logos/BrandLogo.tsx';
-import { getTypographyPreset } from '../tokens/typography/index.ts';
-import { paperTextures, linearMetals, glassmorphism } from '../tokens/gradients/index.tsx';
+import { SafeTextContainer } from '../engines/typography/SafeTextContainer';
+import { motionTokens } from '../tokens/motion';
+import { BrandLogo } from '../tokens/logos/BrandLogo';
+import { getTypographyPreset } from '../tokens/typography/index';
+import { paperTextures, linearMetals, glassmorphism } from '../tokens/gradients/index';
 import {
   KEPLER_ACT_BOUNDARIES,
   ACT1_GIT_COMMAND,
@@ -21,7 +21,7 @@ import {
   ACT3_TELEMETRY_GAUGES,
   ACT4_BENCHMARK_STEPS,
   ACT5_PILL_EVENTS,
-} from './keplerShowcaseEvents.ts';
+} from './keplerShowcaseEvents';
 
 // ---------------------------------------------------------------------------
 // Design Constants & Colors (Industrial CAD Blueprint Palette)

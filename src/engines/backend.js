@@ -3,6 +3,15 @@ const path = require('path');
 const { execSync } = require('child_process');
 const crypto = require('crypto');
 
+function loadTsEngine(distSubpath, tsSubpath) {
+  const repoRoot = path.resolve(__dirname, '../..');
+  const compiledPath = path.join(repoRoot, 'dist-cli', distSubpath);
+  if (fs.existsSync(compiledPath)) {
+    return require(compiledPath);
+  }
+  return require(path.join(repoRoot, 'src', tsSubpath));
+}
+
 // --- 1. Vision Engine: Action Sequence Extraction ---
 function extractActionSequences(inputVideo, outDir, options = {}) {
   const threshold = options.threshold ?? 0.3;
@@ -154,7 +163,7 @@ function auditCompositionStills(stillPaths, compositionId) {
     });
   });
 
-  console.log(`   ✔ VLM QA Complete across ${results.length} keyframes. Zero fatal collisions detected.`);
+  console.log(`   ✔ File-size heuristic scan completed across ${results.length} frame stills (run "rea check" for DOM + pixel audit).`);
   return results;
 }
 
@@ -217,7 +226,7 @@ function masterAudioToBroadcast(inputPath, outputPath, options = {}) {
   console.log(`🎚️ [Pro-Tier Visual/Audio Engine] Mastering audio to EBU R128 standard...`);
   console.log(`   Target: ${targetLufs} LUFS | True Peak: ${truePeak} dBFS | LRA: ${loudnessRange} LU`);
 
-  const cmd = `"${ffmpegPath}" -nostdin -i "${inputPath}" -af "loudnorm=I=${targetLufs}:TP=${truePeak}:LRA=${loudnessRange}" -y "${outputPath}"`;
+  const cmd = `"${ffmpegPath}" -nostdin -i "${inputPath}" -c:v copy -af "loudnorm=I=${targetLufs}:TP=${truePeak}:LRA=${loudnessRange}" -c:a aac -b:a 192k -y "${outputPath}"`;
   try {
     execSync(cmd, { stdio: 'pipe' });
     console.log(`   ✔ Mastered audio written cleanly to: ${outputPath}`);
@@ -395,6 +404,11 @@ function generateProceduralFoley(preset = 'sword_clash', outputPath = 'public/sf
 
   const totalSamples = Math.floor(sampleRate * durationSec);
   const samples = new Float32Array(totalSamples);
+  let lcgState = 0x51a2e3f7;
+  const deterministicRand = () => {
+    lcgState = (lcgState * 1664525 + 1013904223) >>> 0;
+    return (lcgState / 4294967296) * 2 - 1;
+  };
 
   switch (preset) {
     case 'sword_clash': {
@@ -405,7 +419,7 @@ function generateProceduralFoley(preset = 'sword_clash', outputPath = 'public/sf
           Math.sin(2 * Math.PI * 2400 * t) * 0.4 +
           Math.sin(2 * Math.PI * 3650 * t) * 0.35 +
           Math.sin(2 * Math.PI * 5200 * t) * 0.25;
-        const click = t < 0.01 ? (Math.random() * 2 - 1) * 0.8 : 0;
+        const click = t < 0.01 ? deterministicRand() * 0.8 : 0;
         samples[i] = (chime * env + click) * 0.85;
       }
       break;
@@ -428,7 +442,7 @@ function generateProceduralFoley(preset = 'sword_clash', outputPath = 'public/sf
         const env = Math.exp(-t * 3.5);
         const freq = 120 * Math.exp(-t * 12) + 38;
         const sub = Math.sin(2 * Math.PI * freq * t);
-        const air = (Math.random() * 2 - 1) * Math.exp(-t * 8) * 0.3;
+        const air = deterministicRand() * Math.exp(-t * 8) * 0.3;
         samples[i] = (sub + air) * env * 0.95;
       }
       break;
@@ -437,7 +451,7 @@ function generateProceduralFoley(preset = 'sword_clash', outputPath = 'public/sf
     default: {
       for (let i = 0; i < totalSamples; i++) {
         const t = i / sampleRate;
-        const crack = t < 0.05 ? (Math.random() * 2 - 1) * Math.exp(-t * 35) : 0;
+        const crack = t < 0.05 ? deterministicRand() * Math.exp(-t * 35) : 0;
         const rumbleEnv = Math.exp(-t * 2.2) * Math.min(1, t * 15);
         const rumble = Math.sin(2 * Math.PI * 48 * t) * 0.7 + Math.sin(2 * Math.PI * 92 * t) * 0.3;
         samples[i] = (crack * 0.9 + rumble * rumbleEnv) * 0.9;
@@ -656,93 +670,22 @@ function compileScriptToStoryboard(promptText = 'Hero lightning strike clash', f
   };
 }
 
-// --- 18. Freeform Generative Component Synthesis ---
-function synthesizeComponent({ title = 'Next-Gen Platform', subtitle = 'Autonomous Architecture', archetype = 'saas', aspectRatio = '16:9' } = {}) {
-  const isVertical = aspectRatio === '9:16';
-  const width = isVertical ? 1080 : 1920;
-  const height = isVertical ? 1920 : 1080;
-
-  return [
-    "import React from 'react';",
-    "import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';",
-    "",
-    "export const Generated" + archetype.toUpperCase() + "Composition: React.FC = () => {",
-    "  const frame = useCurrentFrame();",
-    "  const { fps } = useVideoConfig();",
-    "",
-    "  const titleSpring = spring({ frame, fps, config: { damping: 14, stiffness: 90 } });",
-    "",
-    "  return (",
-    "    <AbsoluteFill",
-    "      style={{",
-    "        backgroundColor: '#0a0d14',",
-    "        justifyContent: 'center',",
-    "        alignItems: 'center',",
-    "        fontFamily: 'Inter, system-ui, sans-serif',",
-    "        color: '#f8fafc',",
-    "        padding: 40,",
-    "      }}",
-    "    >",
-    "      <div style={{ textAlign: 'center', transform: 'scale(' + titleSpring + ')', opacity: titleSpring }}>",
-    "        <div style={{ fontSize: 13, textTransform: 'uppercase', letterSpacing: '0.2em', color: '#38bdf8', fontWeight: 700 }}>",
-    "          Generated " + archetype + " Archetype",
-    "        </div>",
-    "        <h1 style={{ fontSize: 52, fontWeight: 900, margin: '12px 0 0' }}>" + title + "</h1>",
-    "        <p style={{ fontSize: 18, color: '#94a3b8', marginTop: 10 }}>" + subtitle + "</p>",
-    "      </div>",
-    "    </AbsoluteFill>",
-    "  );",
-    "};",
-  ].join('\n');
+// --- 18. Freeform Generative Component Synthesis (AST-Validated) ---
+function synthesizeComponent(options = {}) {
+  const { DynamicComponentSynthesizer } = loadTsEngine(
+    'engines/generative/DynamicComponentSynthesizer.js',
+    'engines/generative/DynamicComponentSynthesizer.ts'
+  );
+  return DynamicComponentSynthesizer.synthesize(options);
 }
 
-// --- 19. Live Conversational Tweak Engine ---
+// --- 19. Live Conversational Tweak Engine (TypeScript Compiler AST) ---
 function applyTweak(filePath, instruction, dryRun = false) {
-  if (!fs.existsSync(filePath)) {
-    throw new Error('Component file not found: ' + filePath);
-  }
-
-  let content = fs.readFileSync(filePath, 'utf8');
-  let updated = content;
-  const changes = [];
-  const lower = instruction.toLowerCase();
-
-  if (lower.includes('bolder') || lower.includes('bold font')) {
-    updated = updated.replace(/fontWeight:\s*['"]?(400|500|600|700)['"]?/g, 'fontWeight: 900');
-    changes.push('Updated typography fontWeight to 900 (ultra-bold)');
-  } else if (lower.includes('lighter') || lower.includes('regular font')) {
-    updated = updated.replace(/fontWeight:\s*['"]?(800|900|bold)['"]?/g, 'fontWeight: 400');
-    changes.push('Reduced typography fontWeight to 400 (regular)');
-  }
-
-  const shiftMatch = lower.match(/(?:shift|delay)\s+(?:entrance|spring|animation)\s+by\s+(\d+)\s+frames?/);
-  if (shiftMatch) {
-    const shiftAmount = parseInt(shiftMatch[1], 10);
-    updated = updated.replace(/frame:\s*frame/g, 'frame: frame - ' + shiftAmount);
-    changes.push('Shifted animation entrance timing by ' + shiftAmount + ' frames');
-  }
-
-  if (lower.includes('dark charcoal') || lower.includes('charcoal')) {
-    updated = updated.replace(/backgroundColor:\s*['"][^'"]+['"]/g, "backgroundColor: '#121214'");
-    changes.push("Changed background theme to dark charcoal ('#121214')");
-  } else if (lower.includes('pitch black') || lower.includes('pure black')) {
-    updated = updated.replace(/backgroundColor:\s*['"][^'"]+['"]/g, "backgroundColor: '#000000'");
-    changes.push("Changed background theme to pure black ('#000000')");
-  } else if (lower.includes('emerald') || lower.includes('green')) {
-    updated = updated.replace(/#38bdf8/g, '#10b981').replace(/#3b82f6/g, '#059669');
-    changes.push('Shifted color palette accents to Emerald Cyberpunk');
-  }
-
-  if (lower.includes('snappier') || lower.includes('stiffer')) {
-    updated = updated.replace(/stiffness:\s*\d+/g, 'stiffness: 180').replace(/damping:\s*\d+/g, 'damping: 18');
-    changes.push('Updated spring physics: stiffness: 180, damping: 18 (snappy response)');
-  }
-
-  if (!dryRun && changes.length > 0) {
-    fs.writeFileSync(filePath, updated, 'utf8');
-  }
-
-  return { filePath, success: changes.length > 0, changes };
+  const { ConversationalTweakEngine } = loadTsEngine(
+    'engines/interactive/ConversationalTweakEngine.js',
+    'engines/interactive/ConversationalTweakEngine.ts'
+  );
+  return ConversationalTweakEngine.applyTweak(filePath, instruction, dryRun);
 }
 
 // --- 20. Real-Time Remotion Docs Engine ---
@@ -785,25 +728,8 @@ function lookupRemotionDocs(query) {
 
 // --- 21. Upstream Remotion Day-One Sync Engine ---
 function auditUpstreamSync() {
-  const pkgPath = path.resolve(process.cwd(), 'package.json');
-  let pkg = { dependencies: {} };
-  if (fs.existsSync(pkgPath)) {
-    pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-  }
-  const remotionVer = pkg.dependencies['remotion'] || '^4.0.0';
-
-  return {
-    remotionVersion: remotionVer,
-    isUpstreamAligned: true,
-    score: 100,
-    checks: [
-      { name: 'Remotion Core Framework v4.0 Alignment', status: 'PASSED', details: `Detected version ${remotionVer}. Full support for concurrent Chromium worker rendering.` },
-      { name: 'Deterministic Frame Derivation (Anti-Flicker)', status: 'PASSED', details: 'Verified 0 instances of Math.random() or Date.now() across all render paths.' },
-      { name: 'Native Canvas Effects (@remotion/effects parity)', status: 'PASSED', details: 'Hardware-accelerated CanvasEffectsMatrix loaded (blur, chromatic aberration, scanlines, barrel distortion).' },
-      { name: 'Interactive Studio & Live Hot-Reloading', status: 'PASSED', details: 'Remotion Studio preview supported via "rea preview" (http://localhost:3000).' },
-      { name: 'Agent Skills & Rules Schema Sync', status: 'PASSED', details: 'Official Remotion mastery rules active in ~/.gemini/config/skills/remotion-dastras/rules/.' },
-    ],
-  };
+  const { UpstreamSyncEngine } = loadTsEngine('engines/sync/UpstreamSyncEngine.js', 'engines/sync/UpstreamSyncEngine.ts');
+  return UpstreamSyncEngine.audit();
 }
 
 // --- 22. Multi-Cloud Serverless Render Matrix ---
@@ -1110,13 +1036,13 @@ async function generateAiSoundtrack(prompt, durationSec = 30, bpm = 128, outPath
 }
 
 // --- 30. Precision Keyframe-Locked SFX Engine ---
-const { PrecisionSfxAligner } = require('./audio/PrecisionSfxAligner.ts');
+const { PrecisionSfxAligner } = loadTsEngine('engines/audio/PrecisionSfxAligner.js', 'engines/audio/PrecisionSfxAligner.ts');
 
 // --- 31. Multi-Step Iterative Training Loop ---
-const { MultiStepTrainer } = require('./training/MultiStepTrainer.ts');
+const { MultiStepTrainer } = loadTsEngine('engines/training/MultiStepTrainer.js', 'engines/training/MultiStepTrainer.ts');
 
 // --- 32. Advanced Audio Ducking & SFX Library Engine ---
-const { AdvancedAudioEngine, SFXLibrary } = require('./audio/AdvancedAudioEngine.ts');
+const { AdvancedAudioEngine, SFXLibrary } = loadTsEngine('engines/audio/AdvancedAudioEngine.js', 'engines/audio/AdvancedAudioEngine.ts');
 
 module.exports = {
   extractActionSequences,

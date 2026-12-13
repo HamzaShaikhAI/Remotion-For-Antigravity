@@ -9,7 +9,7 @@ import {
   Audio,
   Img,
 } from 'remotion';
-import { RicksClipsCaptions } from '../engines/ricksclips/RicksClipsCaptions.tsx';
+import { RicksClipsCaptions } from '../engines/ricksclips/RicksClipsCaptions';
 
 /**
  * RicksClipsSecondDrawShowcase

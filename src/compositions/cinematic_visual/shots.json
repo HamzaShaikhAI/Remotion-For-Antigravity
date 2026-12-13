@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "fps": 30,
+  "shots": [
+    {
+      "id": "hook_hero_3d",
+      "kind": "hero-3d-ui",
+      "at": "Flat slide",
+      "sfxRole": "slam",
+      "cues": {
+        "clickAt": "kill viewer"
+      },
+      "extraSfx": [
+        { "at": "kill viewer", "role": "pop" }
+      ],
+      "props": {
+        "kicker": "01 / HOOK",
+        "headline": "Ditch Flat Cards",
+        "accentWords": ["Flat"],
+        "contentMode": "studio-ui",
+        "windowTitle": "rea-studio.tsx",
+        "statusBadge": "LIVE 60FPS",
+        "ctaLabel": "Enable 3D Rig",
+        "backdropVariant": "caustic-prism",
+        "floatingChips": [
+          { "label": "60FPS GPU", "anchor": "top-right", "tone": "accent" },
+          { "label": "ZERO JITTER", "anchor": "bottom-left", "tone": "success" }
+        ]
+      }
+    },
+    {
+      "id": "camera_dolly_focus",
+      "kind": "cinematic-focus",
+      "at": "Real launch",
+      "sfxRole": "reveal",
+      "cues": {
+        "focusAt": "3D depth"
+      },
+      "extraSfx": [
+        { "at": "3D depth", "role": "pop" }
+      ],
+      "props": {
+        "kicker": "02 / CAMERA",
+        "headline": "Dolly Camera Depth",
+        "accentWords": ["Camera", "Depth"],
+        "rigPreset": "screen-studio",
+        "sceneMode": "inspector",
+        "backdropVariant": "orbital-blueprint",
+        "badge": "1.34x FOCUS"
+      }
+    },
+    {
+      "id": "packet_flow_stream",
+      "kind": "data-flow-stream",
+      "at": "Every spoken",
+      "sfxRole": "swipe",
+      "cues": {
+        "surgeAt": "live packets"
+      },
+      "extraSfx": [
+        { "at": "live packets", "role": "switch" }
+      ],
+      "props": {
+        "kicker": "03 / FLOW",
+        "headline": "Word-Locked Streams",
+        "accentWords": ["Streams"],
+        "diagramTitle": "WORD STREAM",
+        "backdropVariant": "caustic-prism",
+        "nodes": [
+          { "id": "script", "label": "Script", "sublabel": "voice.txt", "icon": "01", "tone": "accent" },
+          { "id": "words", "label": "Word Sync", "sublabel": "exact ms", "icon": "02", "tone": "success" },
+          { "id": "camera", "label": "Camera", "sublabel": "3D focus", "icon": "03", "tone": "accent" },
+          { "id": "gpu", "label": "60fps Out", "sublabel": "crisp PNG", "icon": "04", "tone": "success" }
+        ],
+        "edges": [
+          { "from": "script", "to": "words", "label": "WordSync" },
+          { "from": "words", "to": "camera", "label": "Cue Anchor" },
+          { "from": "camera", "to": "gpu", "label": "60fps Out" }
+        ]
+      }
+    },
+    {
+      "id": "visual_ratio_orb",
+      "kind": "kinetic-metric-orb",
+      "at": "Keep eighty",
+      "sfxRole": "pop",
+      "cues": {
+        "lockAt": "visual stage"
+      },
+      "extraSfx": [
+        { "at": "zero cluttered", "role": "stamp" }
+      ],
+      "props": {
+        "kicker": "04 / RATIO",
+        "headline": "Visual First Stage",
+        "accentWords": ["Visual"],
+        "value": 82,
+        "max": 100,
+        "unit": "%",
+        "metricLabel": "VISUAL CANVAS",
+        "statusTag": "ZERO BULLETS",
+        "tone": "accent",
+        "mode": "orb",
+        "backdropVariant": "orbital-blueprint"
+      }
+    },
+    {
+      "id": "spring_beats_bars",
+      "kind": "kinetic-metric-orb",
+      "at": "Smooth spring",
+      "sfxRole": "reveal",
+      "cues": {
+        "lockAt": "static decks"
+      },
+      "props": {
+        "kicker": "05 / PHYSICS",
+        "headline": "Spring Beats Flat",
+        "accentWords": ["Spring"],
+        "value": 98,
+        "max": 100,
+        "unit": "%",
+        "metricLabel": "SPRING SCORE",
+        "statusTag": "OVERSHOOT SET",
+        "tone": "success",
+        "mode": "orb-bars",
+        "backdropVariant": "studio-grid",
+        "telemetryBars": [
+          { "label": "Spring 3D", "value": 98, "unit": "%", "highlight": true },
+          { "label": "Dolly Push", "value": 94, "unit": "%", "highlight": true },
+          { "label": "Static Card", "value": 18, "unit": "%", "highlight": false }
+        ]
+      }
+    },
+    {
+      "id": "cursor_code_spotlight",
+      "kind": "hero-3d-ui",
+      "at": "Interactive cursor",
+      "sfxRole": "swipe",
+      "cues": {
+        "clickAt": "pull viewers"
+      },
+      "extraSfx": [
+        { "at": "pull viewers", "role": "switch" }
+      ],
+      "props": {
+        "kicker": "06 / SPOTLIGHT",
+        "headline": "Cursor Code Focus",
+        "accentWords": ["Cursor", "Focus"],
+        "contentMode": "code",
+        "windowTitle": "CinematicCameraStage.tsx",
+        "statusBadge": "1.48x ZOOM",
+        "backdropVariant": "studio-grid",
+        "floatingChips": [
+          { "label": "CATMULL-ROM", "anchor": "top-right", "tone": "accent" },
+          { "label": "RACK FOCUS", "anchor": "bottom-right", "tone": "success" }
+        ]
+      }
+    },
+    {
+      "id": "wcag_settled_ink",
+      "kind": "kinetic-metric-orb",
+      "at": "Crisp settled",
+      "sfxRole": "pop",
+      "cues": {
+        "lockAt": "contrast"
+      },
+      "props": {
+        "kicker": "07 / RASTER",
+        "headline": "Crisp Settled Ink",
+        "accentWords": ["Crisp"],
+        "value": 16.2,
+        "max": 21,
+        "decimals": 1,
+        "unit": ":1",
+        "metricLabel": "WCAG CONTRAST",
+        "statusTag": "1.0x LOCK",
+        "tone": "success",
+        "mode": "orb",
+        "backdropVariant": "minimal-silk"
+      }
+    },
+    {
+      "id": "debounced_audio_gate",
+      "kind": "kinetic-metric-orb",
+      "at": "motion",
+      "sfxRole": "switch",
+      "cues": {
+        "lockAt": "debounced"
+      },
+      "props": {
+        "kicker": "08 / AUDIO",
+        "headline": "Debounced Sound Gate",
+        "accentWords": ["Debounced"],
+        "value": 350,
+        "max": 500,
+        "unit": "ms",
+        "metricLabel": "MIN SFX GAP",
+        "statusTag": "0.35s GUARD",
+        "tone": "accent",
+        "mode": "waveform-gauge",
+        "backdropVariant": "caustic-prism"
+      }
+    },
+    {
+      "id": "ship_one_command",
+      "kind": "cinematic-focus",
+      "at": "Ship",
+      "sfxRole": "success",
+      "cues": {
+        "focusAt": "one command"
+      },
+      "props": {
+        "kicker": "09 / SHIP",
+        "headline": "Ship Visual Films",
+        "accentWords": ["Visual"],
+        "rigPreset": "apple-dolly",
+        "sceneMode": "terminal",
+        "backdropVariant": "orbital-blueprint",
+        "command": "rea render CinematicVisual --png",
+        "badge": "60FPS READY"
+      }
+    }
+  ]
+}

@@ -4,9 +4,9 @@
  * 3D card carousels, mascot rigs, and bento app grid resolutions.
  */
 
-export * from './types.ts';
-export * from './MotionLabBackground.tsx';
-export * from './MotionLabMascot.tsx';
-export * from './MotionLabBrowserCard.tsx';
-export * from './MotionLabBentoGrid.tsx';
-export * from './MotionLabNav.tsx';
+export * from './types';
+export * from './MotionLabBackground';
+export * from './MotionLabMascot';
+export * from './MotionLabBrowserCard';
+export * from './MotionLabBentoGrid';
+export * from './MotionLabNav';

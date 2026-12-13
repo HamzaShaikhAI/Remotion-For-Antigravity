@@ -28,7 +28,7 @@ export const ASPECT_PRESETS: Record<AspectRatioName, AspectPreset> = {
     width: 1080,
     height: 1920,
     fps: 60,
-    safePadding: { top: 120, bottom: 360, left: 48, right: 140 }, // Safe zone clear of TikTok/Shorts bottom chrome and right icons
+    safePadding: { top: 168, bottom: 420, left: 60, right: 160 }, // Safe zone clear of TikTok/Shorts top/bottom chrome and right icons
     recommendedFontScale: 1.15,
   },
   '1:1': {

@@ -61,3 +61,15 @@ All interactive components must query `useReducedMotion()`. When active:
 - Durations collapse to `0.01ms` (instant transitions).
 - Spatial displacement transforms collapse to `0` or simple instant opacity cuts.
 - Ambient camera loops and continuous turntable spins are halted.
+
+---
+
+## 6. Text Clarity & Anti-Jitter Rules (Raster Hygiene @ 1080p)
+
+1. **NEVER Apply Slow Fractional Camera `scale()` Drift to Text or Code Terminals:**
+   - Slow linear `scale(0.992 -> 1.018)` or subpixel `translateY` wrapper drift forces Chromium to continuously re-rasterize cached bitmaps at non-1.0 ratios, causing blurry glyphs and visible subpixel text jitter.
+   - Lock all settled text cards and terminal blocks to exact `transform: none` (exact `1.0` scale) after their initial `spring` entrance completes (`frame > 18`). Apply slow Ken Burns movement *only* to isolated background textures or photo/screenshot media layers (`<Img>`), never parent wrappers containing vector typography.
+2. **Zero Layout-Shifting Active Caption Scales:**
+   - Never apply `transform: scale(1.06)` or font-weight shifts on individual words inside flex-wrapped bottom captions—it shifts surrounding words horizontally during playback. Highlight spoken words strictly via high-contrast color + subtle background pill (`fontWeight` kept identical between spoken/unspoken states).
+3. **High-DPI Terminal & UI Readability Standard:**
+   - Always size code/CLI terminals at `width >= 1120px` (1080p canvas) with `fontSize >= 23px`, bold monospace fonts, crisp high-contrast syntax colors, and lossless PNG frame sampling (`--image-format=png`) during Chromium rendering.

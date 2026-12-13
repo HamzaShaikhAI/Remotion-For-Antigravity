@@ -1,7 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useVideoConfig } from 'remotion';
-import { MOTION_LAB_CARDS } from './types.ts';
-import { MotionLabMascot } from './MotionLabMascot.tsx';
+import { MOTION_LAB_CARDS } from './types';
+import { MotionLabMascot } from './MotionLabMascot';
 
 export interface MotionLabBentoGridProps {
   frame: number;

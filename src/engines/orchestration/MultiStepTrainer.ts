@@ -1,1 +1,1 @@
-export * from '../training/MultiStepTrainer.ts';
+export * from '../training/MultiStepTrainer';

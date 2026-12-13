@@ -9,15 +9,15 @@ import {
   Audio,
   Loop,
 } from 'remotion';
-import { SafeTextContainer } from '../engines/typography/SafeTextContainer.tsx';
-import { motionTokens } from '../tokens/motion.ts';
-import { BrandLogo } from '../tokens/logos/BrandLogo.tsx';
-import { LowerThirdSlugBadge } from '../engines/annotations/LowerThirdSlugBadge.tsx';
+import { SafeTextContainer } from '../engines/typography/SafeTextContainer';
+import { motionTokens } from '../tokens/motion';
+import { BrandLogo } from '../tokens/logos/BrandLogo';
+import { LowerThirdSlugBadge } from '../engines/annotations/LowerThirdSlugBadge';
 import {
   ACT_BOUNDARIES,
   ACT1_PROMPT_TEXT,
   ACT3_DEMO_FULL_TEXT,
-} from './reaShowcaseEvents.ts';
+} from './reaShowcaseEvents';
 
 // ---------------------------------------------------------------------------
 // Design Constants & Colors

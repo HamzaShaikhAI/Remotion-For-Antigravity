@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "full",
+  "timestamp": "2026-12-13T16:56:31.585Z",
+  "nodeVersion": "v24.12.0",
+  "platform": "win32",
+  "bundleWallMs": 23991,
+  "passed": true,
+  "thresholds": {
+    "determinismSeekSha256Match": true,
+    "minSampleRenderFps": 8,
+    "maxHeapMb": 450,
+    "maxStaticHoldSec": 3,
+    "maxWcagFailures": 0,
+    "maxOverlapFailures": 0,
+    "maxSafeZoneFailures": 0,
+    "audioLufsMin": -16,
+    "audioLufsMax": -14,
+    "audioMaxTruePeakDbtp": -1,
+    "audioMaxTrailingSilenceSecShorts": 0.25
+  },
+  "benchmarks": [
+    {
+      "id": "BenchSaas3dLaunch",
+      "style": "Style 1 + 4 (3D Hardware/SaaS Hero + Effects Matrix)",
+      "level": "Level 5",
+      "passed": true,
+      "gateChecks": {
+        "determinism": true,
+        "noCheckErrors": true,
+        "wcagClean": true,
+        "overlapClean": true,
+        "safeZoneClean": true,
+        "staticHoldClean": true,
+        "heapBudget": true,
+        "audioMastered": true
+      },
+      "domMetrics": {
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "durationInFrames": 1500,
+        "sampledFrames": 67,
+        "durationWallMs": 379523,
+        "sampleRenderFps": 0.18,
+        "heapUsedMb": 180.1,
+        "chromiumHeapMb": 26.2,
+        "maxStaticHoldSec": 2.25,
+        "wordCapExceededCount": 1,
+        "wcagFailures": 0,
+        "overlapFailures": 0,
+        "safeZoneFailures": 0
+      },
+      "determinismSeekSha256Match": true,
+      "craftFindingsCount": 1,
+      "craftFindings": [
+        {
+          "code": "word_cap_exceeded",
+          "severity": "warning",
+          "timeSec": 0.75,
+          "frame": 45,
+          "selector": "body",
+          "message": "28 simultaneous non-caption overlay words visible on frame."
+        }
+      ],
+      "audio": {
+        "passed": true,
+        "integratedLufs": -14.4,
+        "truePeakDbtp": -3.5,
+        "trailingSilenceSec": 0.248
+      },
+      "criticGrade": "A"
+    },
+    {
+      "id": "BenchScreenStudioApp",
+      "style": "Style 2 (Screen Studio Spline Cursor + Focal Push-In)",
+      "level": "Level 4",
+      "passed": true,
+      "gateChecks": {
+        "determinism": true,
+        "noCheckErrors": true,
+        "wcagClean": true,
+        "overlapClean": true,
+        "safeZoneClean": true,
+        "staticHoldClean": true,
+        "heapBudget": true,
+        "audioMastered": true
+      },
+      "domMetrics": {
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "durationInFrames": 1200,
+        "sampledFrames": 60,
+        "durationWallMs": 318065,
+        "sampleRenderFps": 0.19,
+        "heapUsedMb": 181,
+        "chromiumHeapMb": 21.1,
+        "maxStaticHoldSec": 1.5,
+        "wordCapExceededCount": 0,
+        "wcagFailures": 0,
+        "overlapFailures": 0,
+        "safeZoneFailures": 0
+      },
+      "determinismSeekSha256Match": true,
+      "craftFindingsCount": 0,
+      "craftFindings": [],
+      "audio": {
+        "passed": true,
+        "integratedLufs": -14.4,
+        "truePeakDbtp": -4.8,
+        "trailingSilenceSec": 0
+      },
+      "criticGrade": "A"
+    },
+    {
+      "id": "BenchShikiCodeExplainer",
+      "style": "Style 3 (Fireship-Tempo Shiki Code Morph + Synced Captions)",
+      "level": "Level 4",
+      "passed": true,
+      "gateChecks": {
+        "determinism": true,
+        "noCheckErrors": true,
+        "wcagClean": true,
+        "overlapClean": true,
+        "safeZoneClean": true,
+        "staticHoldClean": true,
+        "heapBudget": true,
+        "audioMastered": true
+      },
+      "domMetrics": {
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "durationInFrames": 1500,
+        "sampledFrames": 67,
+        "durationWallMs": 312368,
+        "sampleRenderFps": 0.21,
+        "heapUsedMb": 182.2,
+        "chromiumHeapMb": 24.2,
+        "maxStaticHoldSec": 1.5,
+        "wordCapExceededCount": 0,
+        "wcagFailures": 0,
+        "overlapFailures": 0,
+        "safeZoneFailures": 0
+      },
+      "determinismSeekSha256Match": true,
+      "craftFindingsCount": 0,
+      "craftFindings": [],
+      "audio": {
+        "passed": true,
+        "integratedLufs": -14.4,
+        "truePeakDbtp": -4.8,
+        "trailingSilenceSec": 0
+      },
+      "criticGrade": "A"
+    },
+    {
+      "id": "BenchFlubberManimProof",
+      "style": "Style 4 + 5 (Flubber SVG Morphs + Manim Math Curve + Bezier Flows)",
+      "level": "Level 4",
+      "passed": true,
+      "gateChecks": {
+        "determinism": true,
+        "noCheckErrors": true,
+        "wcagClean": true,
+        "overlapClean": true,
+        "safeZoneClean": true,
+        "staticHoldClean": true,
+        "heapBudget": true,
+        "audioMastered": true
+      },
+      "domMetrics": {
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "durationInFrames": 1800,
+        "sampledFrames": 70,
+        "durationWallMs": 372402,
+        "sampleRenderFps": 0.19,
+        "heapUsedMb": 198,
+        "chromiumHeapMb": 22.5,
+        "maxStaticHoldSec": 1.5,
+        "wordCapExceededCount": 0,
+        "wcagFailures": 0,
+        "overlapFailures": 0,
+        "safeZoneFailures": 0
+      },
+      "determinismSeekSha256Match": true,
+      "craftFindingsCount": 0,
+      "craftFindings": [],
+      "audio": {
+        "passed": true,
+        "integratedLufs": -14.4,
+        "truePeakDbtp": -3.5,
+        "trailingSilenceSec": 0.248
+      },
+      "criticGrade": "A"
+    },
+    {
+      "id": "BenchHyperFramesHybrid",
+      "style": "Style 6 (HyperFrames Hybrid Stage + Optical Parallax)",
+      "level": "Level 5",
+      "passed": true,
+      "gateChecks": {
+        "determinism": true,
+        "noCheckErrors": true,
+        "wcagClean": true,
+        "overlapClean": true,
+        "safeZoneClean": true,
+        "staticHoldClean": true,
+        "heapBudget": true,
+        "audioMastered": true
+      },
+      "domMetrics": {
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "durationInFrames": 1200,
+        "sampledFrames": 60,
+        "durationWallMs": 351926,
+        "sampleRenderFps": 0.17,
+        "heapUsedMb": 181.4,
+        "chromiumHeapMb": 22.3,
+        "maxStaticHoldSec": 0,
+        "wordCapExceededCount": 0,
+        "wcagFailures": 0,
+        "overlapFailures": 0,
+        "safeZoneFailures": 0
+      },
+      "determinismSeekSha256Match": true,
+      "craftFindingsCount": 0,
+      "craftFindings": [],
+      "audio": {
+        "passed": true,
+        "integratedLufs": -14.4,
+        "truePeakDbtp": -3.5,
+        "trailingSilenceSec": 0.248
+      },
+      "criticGrade": "A"
+    },
+    {
+      "id": "BenchShortsRetention9x16",
+      "style": "Style 7 + 8 (9:16 Safe-Zone + Lottie Vector + Zero-Reflow Captions)",
+      "level": "Level 5",
+      "passed": true,
+      "gateChecks": {
+        "determinism": true,
+        "noCheckErrors": true,
+        "wcagClean": true,
+        "overlapClean": true,
+        "safeZoneClean": true,
+        "staticHoldClean": true,
+        "heapBudget": true,
+        "audioMastered": true
+      },
+      "domMetrics": {
+        "fps": 60,
+        "width": 1080,
+        "height": 1920,
+        "durationInFrames": 1320,
+        "sampledFrames": 61,
+        "durationWallMs": 417332,
+        "sampleRenderFps": 0.15,
+        "heapUsedMb": 188.3,
+        "chromiumHeapMb": 19.1,
+        "maxStaticHoldSec": 0,
+        "wordCapExceededCount": 0,
+        "wcagFailures": 0,
+        "overlapFailures": 0,
+        "safeZoneFailures": 0
+      },
+      "determinismSeekSha256Match": true,
+      "craftFindingsCount": 0,
+      "craftFindings": [],
+      "audio": {
+        "passed": true,
+        "integratedLufs": -14.4,
+        "truePeakDbtp": -4.8,
+        "trailingSilenceSec": 0
+      },
+      "criticGrade": "A"
+    }
+  ]
+}

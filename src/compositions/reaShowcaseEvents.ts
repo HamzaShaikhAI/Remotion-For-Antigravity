@@ -1,4 +1,4 @@
-import { StudioSfxType } from '../engines/psychoacoustic/StudioFoleyEngine.ts';
+import { StudioSfxType } from '../engines/psychoacoustic/StudioFoleyEngine';
 
 export const SHOWCASE_FPS = 60;
 export const SHOWCASE_TOTAL_FRAMES = 2700;

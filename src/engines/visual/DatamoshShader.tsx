@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { WebGlShaderPipeline } from './WebGlShaderPipeline';
 
 export interface DatamoshShaderProps {
   children: React.ReactNode;
@@ -9,9 +10,7 @@ export interface DatamoshShaderProps {
 }
 
 /**
- * Procedural Glitch & Datamoshing Shaders
- *
- * Simulates codec macroblock compression artifacts and delta-frame tearing on snare hits.
+ * WebGL Macroblock Compression & Delta-Frame Tear Shader
  */
 export const DatamoshShader: React.FC<DatamoshShaderProps> = ({
   children,
@@ -24,16 +23,20 @@ export const DatamoshShader: React.FC<DatamoshShaderProps> = ({
 
   if (!isActive) return <>{children}</>;
 
-  const offset = ((frame % 3) - 1) * glitchIntensity;
+  const offset = ((frame % 3) - 1) * (glitchIntensity * 0.6);
 
   return (
-    <AbsoluteFill
-      style={{
-        transform: `translateX(${offset}px)`,
-        filter: `hue-rotate(${offset * 15}deg) contrast(140%)`,
-      }}
-    >
-      {children}
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <AbsoluteFill style={{ transform: `translate3d(${offset}px, 0, 0)` }}>
+        {children}
+      </AbsoluteFill>
+      <WebGlShaderPipeline
+        shader="datamosh"
+        colorA="#22D3EE"
+        colorB="#EC4899"
+        intensity={Math.min(1, glitchIntensity / 14)}
+        mixBlendMode="screen"
+      />
     </AbsoluteFill>
   );
 };

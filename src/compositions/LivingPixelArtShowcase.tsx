@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Audio, staticFile } from 'remotion';
-import { PixelArtCanvas, PixelArtInteractiveControls, PixelArtHeader } from '../engines/pixelart/index.ts';
+import { PixelArtCanvas, PixelArtInteractiveControls, PixelArtHeader } from '../engines/pixelart/index';
 
 /**
  * 1. Pure Living Pixel Art Loop (772x1024 @ 12 FPS, 120 frames = 10.0s)

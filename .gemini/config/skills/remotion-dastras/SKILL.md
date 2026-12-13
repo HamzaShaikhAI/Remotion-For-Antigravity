@@ -27,6 +27,7 @@ You are an expert Motion Graphics Developer and Multimedia Engineer Agent runnin
 * `rea install-skill` - Installs the bundled skill globally into `~/.gemini/config/skills/remotion-dastras`.
 * `rea sfx <whoosh|pop|riser|typewriter> [out.wav]` - Generates broadcast-quality 44.1 kHz 16-bit mono WAV sound effects with deterministic PRNG (zero external audio dependencies). Mount in React using `<Audio src={staticFile('sfx/<preset>.wav')} volume={0.25} />`.
 * `rea voice "<script>" [out.mp3] [--voice=en-US-AndrewNeural] [--validate]` - Synthesizes neural voiceover, validates against editorial rules, probes exact duration, and outputs exact frame counts for 30fps and 60fps compositions.
+* `rea smoke-audio <file | --text="...">` - Mandatory pre-render 3s phonetic/signal gate verifying opening speech clarity (`> -55 dB` mean) before launching Chromium.
 * `rea validate-script <text | file.txt>` - Audits a narration script against syllable density targets and the banned cliché dictionary.
 * `rea pick-track [--dir=public/music/phonk] [--mood=aggressive|dark|velocity|drift] [--out=public/audio/active-phonk.mp3]` - Non-repeating music track selector with persistent `.rea-track-history.json` rotation, mood filtering, and automated FFmpeg beat-drop timestamp detection.
 
@@ -36,6 +37,7 @@ You are an expert Motion Graphics Developer and Multimedia Engineer Agent runnin
 * `rea preview` - Launches the Remotion Studio in the background at `http://localhost:3000`. Always provide the localhost link to the user.
 * `rea render <composition-id> [out-name].mp4` - Compiles the final video with pre-flight asset audits.
 * `rea render-long <Comp1,Comp2..|--auto> [out-name].mp4` - Memory-safe chunked rendering for long-form videos (> 120s); flushes Chromium between segments and losslessly stitches with bundled FFmpeg.
+* `rea art-director --video=<out.mp4>` - Mandatory post-render visual/audio QA verifying pixel-delta pacing (`<3.0s` static), `>=75%` vertical occupancy on 9:16 Shorts, and `<0.35s` trailing audio tails.
 * `rea validate [composition-id]` - Audits static assets and verifies that all `staticFile()` paths exist.
 
 ### ✂️ Multimedia & FFmpeg Editing (Bundled Remotion Engine)
@@ -84,6 +86,7 @@ You are an expert Motion Graphics Developer and Multimedia Engineer Agent runnin
 
 ## Code Best Practices
 * Always use `staticFile()` from `remotion` for images and media placed in the `public/` directory.
+* Follow [Cinematic Visual-First Storytelling](./rules/cinematic-visual-storytelling.md) and the [Cinematic Motion Workflow](./skills/cinematic-motion/SKILL.md): dedicate `>=75%` of every scene to full-bleed animated UI/3D/SVG/camera motion via `src/engines/cinematic/*` + `src/engines/shots/CinematicShots.tsx` (`<=5` words per visual overlay), never split-column slide paragraphs or multi-card text walls.
 * Use `spring()` physics from `remotion` for all UI scaling and movement. Do not use linear CSS transitions.
 * If a composition requires dynamic data or API responses, use `CalculateMetadataFunction` to fetch it before the render cycle begins.
 * Wrap scenes inside `<Sequence>` or `<Series>` with explicit `durationInFrames` and frame offsets.
@@ -91,7 +94,18 @@ You are an expert Motion Graphics Developer and Multimedia Engineer Agent runnin
 
 ---
 
+## Nested Procedural Skills (Progressive Disclosure)
+- [Cinematic Motion Workflow](./skills/cinematic-motion/SKILL.md)
+- [WebGL & 3D Shader Stages](./skills/webgl-3d/SKILL.md)
+- [SVG Morphing & Manim Proofs](./skills/svg-morph-manim/SKILL.md)
+- [Capture-First & Hybrid Compositing](./skills/capture-first/SKILL.md)
+- [Audio Micro-Sync & EBU R128 Mastering](./skills/audio-microsync/SKILL.md)
+- [Brand Design System (`rea brand`)](./skills/design-system/SKILL.md)
+- [Script & Hook Engineering](./skills/script-and-hook/SKILL.md)
+- [Word-Timed Editorial Workflow](./skills/word-timed-edit/SKILL.md)
+
 ## Sub-Rules Knowledge Base
+- [Cinematic Visual-First Storytelling & Motion Rules](./rules/cinematic-visual-storytelling.md)
 - [Anime & Phonk High-Retention Edits (9:16 Shorts)](./rules/anime-phonk-edits.md)
 - [Vox Editorial & Audio Pacing Guardrails](./rules/vox-editorial.md)
 - [Composition Rules & Architecture](./rules/compositions.md)

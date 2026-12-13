@@ -1,0 +1,136 @@
+{
+  "oppo_short05": {
+    "durationInFrames": 610,
+    "audioDurationSec": 20.136,
+    "props": {
+      "videoSrc": "clips/sprint1/mobile_android_opt_430x932.mp4",
+      "audioSrc": "audio/sprint1/short05_oppo_a57.mp3",
+      "repoSlug": "github.com/HamzaShaikhAI/android-ai-optimizer",
+      "siteUrl": "https://hamzashaikhai.com/android-ai-optimizer/?utm_source=youtube&utm_medium=shorts&utm_campaign=v5_oppo",
+      "accentColor": "#34D399",
+      "topKicker": "ANDROID AI OPTIMIZER // NO ROOT",
+      "narration": "My budget Oppo A57 freed 525.7 megabytes of RAM without root using Android AI Optimizer. YouTube launched 393 milliseconds faster across 10 scoped MCP tools with UAD-NG safety checks and 1-click rollback. Inspect real logs at hamzashaikhai.com.",
+      "captionSegments": [
+        {
+          "visualText": "My budget Oppo A57 freed 525.7 megabytes of RAM without root using Android AI Optimizer. YouTube launched 393 milliseconds faster across 10 scoped MCP tools with UAD-NG safety checks and 1-click rollback. Inspect real logs at hamzashaikhai.com.",
+          "startSec": 0.08,
+          "endSec": 20.02
+        }
+      ],
+      "beats": [
+        {
+          "startSec": 0.0,
+          "tag": "RAM DELTA",
+          "headline": "FREE +525 MB RAM WITHOUT ROOT",
+          "metricLabel": "OPPO A57 MEMORY",
+          "metricValue": "+525.7 MB FREE",
+          "barPct": 92,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 4.03,
+          "tag": "LAUNCH",
+          "headline": "393 MS FASTER YOUTUBE START",
+          "metricLabel": "APP COLD LAUNCH",
+          "metricValue": "-393 ms DELTA",
+          "barPct": 86,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 8.05,
+          "tag": "SAFETY",
+          "headline": "SCOPED ZERO-SHELL MCP TOOLS",
+          "metricLabel": "BOOTLOOP SHIELD",
+          "metricValue": "10 TYPED TOOLS",
+          "barPct": 95,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 12.08,
+          "tag": "ROLLBACK",
+          "headline": "DRY RUN DEFAULT & 1-CLICK UNDO",
+          "metricLabel": "SYSTEM REVERSAL",
+          "metricValue": "--undo-all READY",
+          "barPct": 100,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 16.11,
+          "tag": "OPEN SOURCE",
+          "headline": "CLONE MIT TOOLKIT + FULL LOGS",
+          "metricLabel": "GITHUB & DOCS",
+          "metricValue": "Link in Pinned Comment",
+          "barPct": 100,
+          "zoomScale": 1.0
+        }
+      ]
+    }
+  },
+  "secret_short09": {
+    "durationInFrames": 519,
+    "audioDurationSec": 17.088,
+    "props": {
+      "videoSrc": "clips/sprint1/mobile_security_audit_430x932.mp4",
+      "audioSrc": "audio/sprint1/short09_secret_scanner.mp3",
+      "repoSlug": "github.com/HamzaShaikhAI/AgentForge",
+      "siteUrl": "https://www.agensi.io/creators/hamzashaikhai",
+      "accentColor": "#F59E0B",
+      "topKicker": "AGENSI AUDITOR // ZERO CLOUD",
+      "narration": "One stray .env secret inside an MCP skill folder leaks keys onto GitHub. Run AgentForge's free offline readiness scanner to catch exposed tokens and broken SKILL.md frontmatter in under a second. Grab the free auditor in pinned comment via hamzashaikhai.com.",
+      "captionSegments": [
+        {
+          "visualText": "One stray .env secret inside an MCP skill folder leaks keys onto GitHub. Run AgentForge's free offline readiness scanner to catch exposed tokens and broken SKILL.md frontmatter in under a second. Grab the free auditor in pinned comment via hamzashaikhai.com.",
+          "startSec": 0.08,
+          "endSec": 16.97
+        }
+      ],
+      "beats": [
+        {
+          "startSec": 0.0,
+          "tag": "LEAK RISK",
+          "headline": "STOP LEAKING MCP API KEYS",
+          "metricLabel": "OFFLINE REGEX AUDIT",
+          "metricValue": "8 KEY PATTERNS",
+          "barPct": 88,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 3.42,
+          "tag": "SPEED",
+          "headline": "SCANS SKILLS IN UNDER 1 SECOND",
+          "metricLabel": "LOCAL NODE AUDIT",
+          "metricValue": "0 CLOUD UPLOADS",
+          "barPct": 94,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 6.84,
+          "tag": "REDACTION",
+          "headline": "REDACTED CRITICAL .ENV ALERTS",
+          "metricLabel": "SAFE REPORTING",
+          "metricValue": "AUTO-MASKED OUTPUT",
+          "barPct": 97,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 10.25,
+          "tag": "SCHEMA",
+          "headline": "VERIFIES JSON & SKILL FRONTMATTER",
+          "metricLabel": "PRE-PUBLISH CHECK",
+          "metricValue": "HIGH / CRIT GATE",
+          "barPct": 92,
+          "zoomScale": 1.0
+        },
+        {
+          "startSec": 13.67,
+          "tag": "FREE SKILL",
+          "headline": "FREE ON AGENSI & GITHUB MIT",
+          "metricLabel": "OPEN INSPECTOR",
+          "metricValue": "Link in Pinned Comment",
+          "barPct": 100,
+          "zoomScale": 1.0
+        }
+      ]
+    }
+  }
+}

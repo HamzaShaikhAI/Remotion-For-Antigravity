@@ -24,7 +24,8 @@ export interface EdgeRenderResponse {
 
 export class EdgeVideoWorker {
   public static handleRequest(req: EdgeRenderRequest): EdgeRenderResponse {
-    const isCached = Math.random() > 0.3; // Simulated edge cache query
+    const hashSeed = Array.from(String(req.compositionId || req.viewerName || 'rea')).reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const isCached = (hashSeed % 10) > 2; // Deterministic hash cache hit lookup
     return {
       statusCode: 200,
       videoUrl: `/edge-renders/${req.compositionId}-${req.dominantMood || 'cyber'}.mp4`,

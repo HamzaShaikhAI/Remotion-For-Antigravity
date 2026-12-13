@@ -1,0 +1,460 @@
+{
+  "videoId": "Video01AndroidOptimizer",
+  "brandTag": "ANDROID AI OPTIMIZER",
+  "repoSlug": "github.com/HamzaShaikhAI/android-ai-optimizer",
+  "siteUrl": "https://hamzashaikhai.com/android-ai-optimizer/?utm_source=youtube&utm_medium=video&utm_campaign=v1_android",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 4763,
+  "totalSeconds": 158.77,
+  "musicTrack": "audio/music_library/minimal_tech_pulse_125bpm.wav",
+  "themes": {
+    "1": {
+      "bg": "#060B16",
+      "grid": "rgba(56, 189, 248, 0.08)",
+      "cardBg": "#0D1526",
+      "cardBorder": "#1E3A5F",
+      "accent": "#38BDF8",
+      "accentAlt": "#34D399"
+    },
+    "2": {
+      "bg": "#061214",
+      "grid": "rgba(16, 185, 129, 0.08)",
+      "cardBg": "#0B1D20",
+      "cardBorder": "#164E46",
+      "accent": "#10B981",
+      "accentAlt": "#38BDF8"
+    },
+    "3": {
+      "bg": "#120A0E",
+      "grid": "rgba(245, 158, 11, 0.08)",
+      "cardBg": "#1B1016",
+      "cardBorder": "#78350F",
+      "accent": "#F59E0B",
+      "accentAlt": "#EF4444"
+    },
+    "4": {
+      "bg": "#070E19",
+      "grid": "rgba(56, 189, 248, 0.08)",
+      "cardBg": "#0E1729",
+      "cardBorder": "#1D4ED8",
+      "accent": "#38BDF8",
+      "accentAlt": "#FACC15"
+    },
+    "5": {
+      "bg": "#070D17",
+      "grid": "rgba(52, 211, 153, 0.08)",
+      "cardBg": "#0D1926",
+      "cardBorder": "#065F46",
+      "accent": "#34D399",
+      "accentAlt": "#38BDF8"
+    }
+  },
+  "acts": [
+    {
+      "act": 1,
+      "actId": "V1Act1Bottleneck",
+      "actTitle": "Act 1: Why Budget Android Phones Lag Without Root",
+      "durationFrames": 1264,
+      "durationSec": 42.13
+    },
+    {
+      "act": 2,
+      "actId": "V1Act2ScopedMCP",
+      "actTitle": "Act 2: Scoped Zero-Shell MCP Server Architecture",
+      "durationFrames": 877,
+      "durationSec": 29.23
+    },
+    {
+      "act": 3,
+      "actId": "V1Act3BootloopShield",
+      "actTitle": "Act 3: UAD-NG Cross-Check & Hard Bootloop Shield",
+      "durationFrames": 875,
+      "durationSec": 29.17
+    },
+    {
+      "act": 4,
+      "actId": "V1Act4OppoBenchmarks",
+      "actTitle": "Act 4: Verified Oppo A57 Before & After Telemetry",
+      "durationFrames": 876,
+      "durationSec": 29.2
+    },
+    {
+      "act": 5,
+      "actId": "V1Act5TermuxQuickstart",
+      "actTitle": "Act 5: Termux + Shizuku & One-Click Rollback CTA",
+      "durationFrames": 871,
+      "durationSec": 29.03
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "act": 1,
+      "actId": "V1Act1Bottleneck",
+      "actTitle": "Act 1: Why Budget Android Phones Lag Without Root",
+      "title": "Oppo A57 Cold Start Bottleneck",
+      "visualType": "video-hero",
+      "image": "assets/sprint1/plate_android_studio.png",
+      "codeBadge": "OPPO CPH2387 // ANDROID 14 (SDK 34)",
+      "hudLabel": "COLD OPEN \u00b7 REAL DEVICE LOGS",
+      "calloutTitle": "525.7 MB Freed Without Root",
+      "calloutSub": "An entry-level Oppo A57 lost nearly three-quarters of free memory to hidden OEM daemons before scoped optimization.",
+      "metrics": [
+        {
+          "label": "FREE RAM DELTA",
+          "value": "1,118.3 MB -> 1,643.9 MB",
+          "delta": "+525.7 MB",
+          "color": "#34D399"
+        },
+        {
+          "label": "YOUTUBE COLD START",
+          "value": "3,475 ms -> 3,082 ms",
+          "delta": "-393 ms",
+          "color": "#38BDF8"
+        }
+      ],
+      "narration": "A four gigabyte Oppo A57 freed over five hundred twenty five megabytes of memory without rooting the phone. YouTube cold starts dropped by three hundred ninety three milliseconds right after safely pruning hidden OEM background services.",
+      "audioFile": "audio/sprint1/v1_android/shot_01.mp3",
+      "audioDurationSec": 14.352,
+      "voiceFrames": 431,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 445,
+      "globalStartFrame": 0,
+      "globalEndFrame": 445,
+      "actStartFrame": 0,
+      "actEndFrame": 445
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "actId": "V1Act1Bottleneck",
+      "actTitle": "Act 1: Why Budget Android Phones Lag Without Root",
+      "title": "Why Generic Phone Boosters Fail",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_android_opt_proof_1080p.mp4",
+      "codeBadge": "python -m unittest discover -s tests",
+      "hudLabel": "PROBLEM \u00b7 BLIND BACKGROUND KILLERS",
+      "calloutTitle": "Task Killers Fight Android Memory",
+      "calloutSub": "Store cleaner apps flush active app caches only for OEM wakeups like com.heytap.mcs to respawn within seconds.",
+      "metrics": [
+        {
+          "label": "BEFORE WAKEUPS",
+          "value": "com.heytap.mcs Alarms",
+          "delta": "2,307 HITS",
+          "color": "#EF4444"
+        },
+        {
+          "label": "FACEBOOK UPDATER",
+          "value": "Background CPU Drain",
+          "delta": "7m 30s CPU",
+          "color": "#F59E0B"
+        }
+      ],
+      "narration": "Generic phone booster apps only kill foreground caches without touching what wakes the processor up. On our Oppo A57 trace, system services fired over two thousand background alarms alongside seven minutes of updater wakeups.",
+      "audioFile": "audio/sprint1/v1_android/shot_02.mp3",
+      "audioDurationSec": 13.752,
+      "voiceFrames": 413,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 427,
+      "globalStartFrame": 445,
+      "globalEndFrame": 872,
+      "actStartFrame": 445,
+      "actEndFrame": 872
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "actId": "V1Act1Bottleneck",
+      "actTitle": "Act 1: Why Budget Android Phones Lag Without Root",
+      "title": "Risk of Unbounded AI Shell Access",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/mobile_android_opt_430x932.mp4",
+      "codeBadge": "hamzashaikhai.com/android-ai-optimizer/",
+      "hudLabel": "ZERO-TRUST \u00b7 WHY NO RAW SHELL",
+      "calloutTitle": "Never Give LLMs Raw ADB Shell",
+      "calloutSub": "Unconstrained adb shell commands can delete critical vendor daemons and brick non-rooted partitions into recovery loops.",
+      "steps": [
+        "No arbitrary shell string execution",
+        "Every mutating call defaults to dry_run",
+        "Every removal logs an exact undo command"
+      ],
+      "narration": "Giving an autonomous coding agent raw ADB shell access is just as reckless. One wrong system package name on ColorOS or HyperOS can force an immediate recovery bootloop with zero built-in undo path.",
+      "audioFile": "audio/sprint1/v1_android/shot_03.mp3",
+      "audioDurationSec": 12.576,
+      "voiceFrames": 378,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 392,
+      "globalStartFrame": 872,
+      "globalEndFrame": 1264,
+      "actStartFrame": 872,
+      "actEndFrame": 1264
+    },
+    {
+      "id": 4,
+      "act": 2,
+      "actId": "V1Act2ScopedMCP",
+      "actTitle": "Act 2: Scoped Zero-Shell MCP Server Architecture",
+      "title": "Ten Scoped MCP Tools Over Stdio",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_android_opt_proof_1080p.mp4",
+      "codeBadge": "mcp_server/server.py (Zero External Deps)",
+      "hudLabel": "ARCHITECTURE \u00b7 JSON-RPC 2.0 STDIO",
+      "calloutTitle": "Ten Strict Typed Tools Only",
+      "calloutSub": "Built strictly on Python 3.10 standard library modules with schema validation, package cross-checks, and zero network telemetry.",
+      "steps": [
+        "audit_device & check_packages read state first",
+        "backup_packages exports pre-flight package snapshot",
+        "debloat_packages requires dry_run=false confirmation"
+      ],
+      "narration": "Instead of raw shell prompts, Android AI Optimizer exposes ten typed tools over standard Python JSON-RPC. The AI agent inspects active wakeups, validates every package ID, and previews changes in dry run before touching Android.",
+      "audioFile": "audio/sprint1/v1_android/shot_04.mp3",
+      "audioDurationSec": 15.192,
+      "voiceFrames": 456,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 470,
+      "globalStartFrame": 1264,
+      "globalEndFrame": 1734,
+      "actStartFrame": 0,
+      "actEndFrame": 470
+    },
+    {
+      "id": 5,
+      "act": 2,
+      "actId": "V1Act2ScopedMCP",
+      "actTitle": "Act 2: Scoped Zero-Shell MCP Server Architecture",
+      "title": "Pre-Flight Snapshot & Audit Contract",
+      "visualType": "metric-board",
+      "clip": "clips/sprint1/desktop_site_android_opt_1080p.mp4",
+      "codeBadge": "logs/device_audit_20261125T174024+0000.json",
+      "hudLabel": "STAGE 1 \u00b7 AUDIT BEFORE WRITE",
+      "calloutTitle": "Measure Memory & Wakeups First",
+      "calloutSub": "Before any tweak, audit scripts capture exact PSS memory, service count, storage, and cold start timings via am start -W.",
+      "metrics": [
+        {
+          "label": "ACTIVE SERVICE RECORDS",
+          "value": "166 Running Daemons",
+          "delta": "BASELINE",
+          "color": "#38BDF8"
+        },
+        {
+          "label": "USER-0 REMOVALS",
+          "value": "36 / 37 Safe Targets",
+          "delta": "DRY RUN FIRST",
+          "color": "#34D399"
+        }
+      ],
+      "narration": "Every session opens by writing a timestamped device baseline JSON file. We record total running service records, top memory processes, and repeated cold launch latency across real apps before proposing a single removal.",
+      "audioFile": "audio/sprint1/v1_android/shot_05.mp3",
+      "audioDurationSec": 13.08,
+      "voiceFrames": 393,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 407,
+      "globalStartFrame": 1734,
+      "globalEndFrame": 2141,
+      "actStartFrame": 470,
+      "actEndFrame": 877
+    },
+    {
+      "id": 6,
+      "act": 3,
+      "actId": "V1Act3BootloopShield",
+      "actTitle": "Act 3: UAD-NG Cross-Check & Hard Bootloop Shield",
+      "title": "UAD-NG Cross-Check & Hard Blocklist",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_android_opt_proof_1080p.mp4",
+      "codeBadge": "safety/hard_blocklist.json + uad_lists.json",
+      "hudLabel": "GUARDRAILS \u00b7 BOOTLOOP SHIELD",
+      "calloutTitle": "Blocked Danger Tiers & Sensitive Apps",
+      "calloutSub": "Offline hard blocklists reject com.miui.securitycenter and UAD-NG Expert packages before any ADB uninstall executes.",
+      "metrics": [
+        {
+          "label": "SECURITY CENTER",
+          "value": "com.miui.securitycenter",
+          "delta": "HARD BLOCKED",
+          "color": "#EF4444"
+        },
+        {
+          "label": "SENSITIVE FILTER",
+          "value": "WhatsApp / UPI / Dialer",
+          "delta": "SKIPPED AUTO",
+          "color": "#F59E0B"
+        }
+      ],
+      "narration": "Next, a deterministic safety gate filters candidates against the UAD-NG database and local blocklists. Critical OEM security packages, messaging apps, banking tools, and Expert tier components stay locked unless overridden manually.",
+      "audioFile": "audio/sprint1/v1_android/shot_06.mp3",
+      "audioDurationSec": 15.24,
+      "voiceFrames": 458,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 472,
+      "globalStartFrame": 2141,
+      "globalEndFrame": 2613,
+      "actStartFrame": 0,
+      "actEndFrame": 472
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "actId": "V1Act3BootloopShield",
+      "actTitle": "Act 3: UAD-NG Cross-Check & Hard Bootloop Shield",
+      "title": "AppOps Fallback on Protected OEM Services",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_site_android_opt_1080p.mp4",
+      "codeBadge": "scripts/tune_performance.py (AppOps Mode)",
+      "hudLabel": "OEM COMPATIBILITY \u00b7 NO INTERNAL ERROR",
+      "calloutTitle": "Throttle What ColorOS Locks Down",
+      "calloutSub": "When com.oplus vendor packages refuse user-zero uninstall, Optimizer pivots cleanly to AppOps standby throttling instead of crashing.",
+      "steps": [
+        "Detect DELETE_FAILED_INTERNAL_ERROR safely",
+        "Apply standby restricted bucket + RUN_ANY_IN_BACKGROUND deny",
+        "Record previous AppOps mode inside rollback_log.json"
+      ],
+      "narration": "On ColorOS fourteen, certain vendor packages reject user zero removal completely. Rather than failing hard, the pipeline pivots to AppOps standby restrictions and records the prior permission flag so nothing breaks.",
+      "audioFile": "audio/sprint1/v1_android/shot_07.mp3",
+      "audioDurationSec": 12.936,
+      "voiceFrames": 389,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 403,
+      "globalStartFrame": 2613,
+      "globalEndFrame": 3016,
+      "actStartFrame": 472,
+      "actEndFrame": 875
+    },
+    {
+      "id": 8,
+      "act": 4,
+      "actId": "V1Act4OppoBenchmarks",
+      "actTitle": "Act 4: Verified Oppo A57 Before & After Telemetry",
+      "title": "Verified System Resource Impact",
+      "visualType": "metric-board",
+      "clip": "clips/sprint1/desktop_android_opt_proof_1080p.mp4",
+      "codeBadge": "logs/optimization_report.md (Oppo A57)",
+      "hudLabel": "VERIFIED TELEMETRY \u00b7 BEFORE VS AFTER",
+      "calloutTitle": "47% More Free RAM Measured",
+      "calloutSub": "Verified JSON snapshots confirm free memory climbed from 1,118 MB to 1,643 MB while background services dropped by 18.",
+      "metrics": [
+        {
+          "label": "FREE MEMORY GAIN",
+          "value": "1,118.3 -> 1,643.9 MB",
+          "delta": "+525.7 MB",
+          "color": "#34D399"
+        },
+        {
+          "label": "ACTIVE SERVICES",
+          "value": "166 -> 148 Daemons",
+          "delta": "-18 REMOVED",
+          "color": "#38BDF8"
+        }
+      ],
+      "narration": "Comparing before and after snapshots on our Oppo A57 shows free memory jumping over five hundred twenty five megabytes, used RAM falling by one hundred twenty six megabytes, and eighteen active background daemons eliminated.",
+      "audioFile": "audio/sprint1/v1_android/shot_08.mp3",
+      "audioDurationSec": 13.752,
+      "voiceFrames": 413,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 427,
+      "globalStartFrame": 3016,
+      "globalEndFrame": 3443,
+      "actStartFrame": 0,
+      "actEndFrame": 427
+    },
+    {
+      "id": 9,
+      "act": 4,
+      "actId": "V1Act4OppoBenchmarks",
+      "actTitle": "Act 4: Verified Oppo A57 Before & After Telemetry",
+      "title": "Cold Launch Timings & Honest Caveats",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_site_android_opt_1080p.mp4",
+      "codeBadge": "am start -W TotalTime Comparison",
+      "hudLabel": "HONEST BENCHMARKS \u00b7 ZERO CHERRY-PICKING",
+      "calloutTitle": "Faster Launches With Real Variance",
+      "calloutSub": "YouTube sped up by 393 ms and Instagram by 103 ms, while WhatsApp fluctuated immediately after partial dex2oat compilation.",
+      "metrics": [
+        {
+          "label": "YOUTUBE COLD START",
+          "value": "3,475 ms -> 3,082 ms",
+          "delta": "-393 ms",
+          "color": "#34D399"
+        },
+        {
+          "label": "WHATSAPP IMMEDIATE",
+          "value": "3,325 ms -> 3,928 ms",
+          "delta": "POST-DEX2OAT",
+          "color": "#F59E0B"
+        }
+      ],
+      "narration": "We publish the complete numbers, including cold start trade-offs. YouTube launched three hundred ninety three milliseconds faster and Instagram trimmed one hundred three milliseconds, whereas WhatsApp measured slower right after dex2oat re-compilation.",
+      "audioFile": "audio/sprint1/v1_android/shot_09.mp3",
+      "audioDurationSec": 14.472,
+      "voiceFrames": 435,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 449,
+      "globalStartFrame": 3443,
+      "globalEndFrame": 3892,
+      "actStartFrame": 427,
+      "actEndFrame": 876
+    },
+    {
+      "id": 10,
+      "act": 5,
+      "actId": "V1Act5TermuxQuickstart",
+      "actTitle": "Act 5: Termux + Shizuku & One-Click Rollback CTA",
+      "title": "SDK-Aware Tuning + Termux & Shizuku",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/mobile_android_opt_430x932.mp4",
+      "codeBadge": "scripts/restore_package.py --undo-all",
+      "hudLabel": "PORTABLE & REVERSIBLE \u00b7 ANDROID 9 TO 15",
+      "calloutTitle": "Run From PC or Inside Termux",
+      "calloutSub": "Works over USB, Android 11+ Wireless ADB, or PC-less via Termux plus Shizuku\u2014and one restore script undoes every change.",
+      "steps": [
+        "Wired USB or Wireless ADB debugging",
+        "On-device Termux + Shizuku execution without a laptop",
+        "restore_package.py --undo-all reverts packages & AppOps"
+      ],
+      "narration": "You do not even need a PC to run the audit. Android AI Optimizer adapts automatically across Android nine through fifteen, runs directly inside Termux via Shizuku, and reverses every package or setting in one rollback command.",
+      "audioFile": "audio/sprint1/v1_android/shot_10.mp3",
+      "audioDurationSec": 13.92,
+      "voiceFrames": 418,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 432,
+      "globalStartFrame": 3892,
+      "globalEndFrame": 4324,
+      "actStartFrame": 0,
+      "actEndFrame": 432
+    },
+    {
+      "id": 11,
+      "act": 5,
+      "actId": "V1Act5TermuxQuickstart",
+      "actTitle": "Act 5: Termux + Shizuku & One-Click Rollback CTA",
+      "title": "Clone & Verify on GitHub",
+      "visualType": "outro-cta",
+      "image": "assets/sprint1/plate_android_studio.png",
+      "hudLabel": "MIT OPEN SOURCE \u00b7 GLAMA INDEXED",
+      "calloutTitle": "Android AI Optimizer on GitHub",
+      "calloutSub": "Inspect the 13 safety unit tests, real Oppo A57 logs, and setup guide at hamzashaikhai.com/android-ai-optimizer.",
+      "narration": "Clone Android AI Optimizer from GitHub, inspect all thirteen unit tests locally, and review the full Oppo A57 logs on hamzashaikhai.com. Remember to always preview with dry run before modifying any device.",
+      "audioFile": "audio/sprint1/v1_android/shot_11.mp3",
+      "audioDurationSec": 14.16,
+      "voiceFrames": 425,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 439,
+      "globalStartFrame": 4324,
+      "globalEndFrame": 4763,
+      "actStartFrame": 432,
+      "actEndFrame": 871
+    }
+  ]
+}

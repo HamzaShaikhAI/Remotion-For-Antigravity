@@ -1,7 +1,7 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { RicksClipsCaption, RICKSCLIPS_CAPTIONS } from './types.ts';
-import { SafeTextContainer } from '../typography/SafeTextContainer.tsx';
+import { RicksClipsCaption, RICKSCLIPS_CAPTIONS } from './types';
+import { SafeTextContainer } from '../typography/SafeTextContainer';
 
 interface RicksClipsCaptionsProps {
   captions?: RicksClipsCaption[];

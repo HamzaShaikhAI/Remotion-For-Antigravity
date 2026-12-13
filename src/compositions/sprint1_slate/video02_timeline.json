@@ -1,0 +1,384 @@
+{
+  "videoId": "Video02AgentForgeWipe",
+  "brandTag": "AGENTFORGE FIREWALL",
+  "repoSlug": "github.com/HamzaShaikhAI/AgentForge",
+  "siteUrl": "https://hamzashaikhai.com/agentforge/?utm_source=youtube&utm_medium=video&utm_campaign=v2_agentforge",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 3615,
+  "totalSeconds": 120.5,
+  "musicTrack": "audio/music_library/minimal_tech_pulse_125bpm.wav",
+  "themes": {
+    "1": {
+      "bg": "#12080A",
+      "grid": "rgba(239, 68, 68, 0.08)",
+      "cardBg": "#1C0D12",
+      "cardBorder": "#7F1D1D",
+      "accent": "#EF4444",
+      "accentAlt": "#F59E0B"
+    },
+    "2": {
+      "bg": "#0B101B",
+      "grid": "rgba(245, 158, 11, 0.08)",
+      "cardBg": "#141B29",
+      "cardBorder": "#78350F",
+      "accent": "#F59E0B",
+      "accentAlt": "#38BDF8"
+    },
+    "3": {
+      "bg": "#061114",
+      "grid": "rgba(56, 189, 248, 0.08)",
+      "cardBg": "#0C1A20",
+      "cardBorder": "#155E75",
+      "accent": "#38BDF8",
+      "accentAlt": "#34D399"
+    },
+    "4": {
+      "bg": "#081210",
+      "grid": "rgba(52, 211, 153, 0.08)",
+      "cardBg": "#0D1E19",
+      "cardBorder": "#065F46",
+      "accent": "#34D399",
+      "accentAlt": "#FACC15"
+    },
+    "5": {
+      "bg": "#080D16",
+      "grid": "rgba(56, 189, 248, 0.08)",
+      "cardBg": "#0F172A",
+      "cardBorder": "#1E3A5F",
+      "accent": "#38BDF8",
+      "accentAlt": "#F59E0B"
+    }
+  },
+  "acts": [
+    {
+      "act": 1,
+      "actId": "V2Act1Threat",
+      "actTitle": "Act 1: Stopping Rogue Agent Repo Wipes Live",
+      "durationFrames": 820,
+      "durationSec": 27.33
+    },
+    {
+      "act": 2,
+      "actId": "V2Act2PermissionTiers",
+      "actTitle": "Act 2: Five-Tier Cryptographic Policy Engine",
+      "durationFrames": 817,
+      "durationSec": 27.23
+    },
+    {
+      "act": 3,
+      "actId": "V2Act3VaultIsolation",
+      "actTitle": "Act 3: Windows DPAPI & AES-256 Secret Isolation",
+      "durationFrames": 831,
+      "durationSec": 27.7
+    },
+    {
+      "act": 4,
+      "actId": "V2Act4LiveGate",
+      "actTitle": "Act 4: Live Manager Gate, 508 Tests & Agensi Skills",
+      "durationFrames": 769,
+      "durationSec": 25.63
+    },
+    {
+      "act": 5,
+      "actId": "V2Act5PreFlightOutro",
+      "actTitle": "Act 5: Input-Bound Approvals & Open-Source Stack",
+      "durationFrames": 378,
+      "durationSec": 12.6
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "act": 1,
+      "actId": "V2Act1Threat",
+      "actTitle": "Act 1: Stopping Rogue Agent Repo Wipes Live",
+      "title": "Halting Destructive Agent Commands",
+      "visualType": "video-hero",
+      "image": "assets/sprint1/plate_firewall_shield.png",
+      "codeBadge": "AgentForge v1.1.0 // MCP Permission Firewall",
+      "hudLabel": "COLD OPEN \u00b7 ZERO-TRUST RUNTIME",
+      "calloutTitle": "AI Agents Love Force Pushing",
+      "calloutSub": "Prompt instructions alone never stop a hallucinated tool call\u2014AgentForge intercepts destructive actions before execution.",
+      "metrics": [
+        {
+          "label": "DESTRUCTIVE GATE",
+          "value": "rm -rf / git push --force",
+          "delta": "BLOCKED",
+          "color": "#EF4444"
+        },
+        {
+          "label": "TEST SUITE COVERAGE",
+          "value": "Vitest Runtime Guard",
+          "delta": "508 PASSING",
+          "color": "#34D399"
+        }
+      ],
+      "narration": "Prompt engineering cannot stop an autonomous coding agent from running rm -rf or force pushing over your main branch. Today we look at how AgentForge blocks destructive MCP tool calls cryptographically before they touch disk.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_01.mp3",
+      "audioDurationSec": 13.608,
+      "voiceFrames": 409,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 423,
+      "globalStartFrame": 0,
+      "globalEndFrame": 423,
+      "actStartFrame": 0,
+      "actEndFrame": 423
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "actId": "V2Act1Threat",
+      "actTitle": "Act 1: Stopping Rogue Agent Repo Wipes Live",
+      "title": "PermissionManager Intercepts Delete-All",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_agentforge_firewall_1080p.mp4",
+      "codeBadge": "npx vitest run src/permissions.test.ts",
+      "hudLabel": "LIVE TEST PROOF \u00b7 src/permissions.ts",
+      "calloutTitle": "Allowed: False Until Approved",
+      "calloutSub": "Calling delete-all returns requiresApproval: true and refuses execution unless an explicit matching approval record exists.",
+      "metrics": [
+        {
+          "label": "READ & LOCAL-WRITE",
+          "value": "Permitted by Policy",
+          "delta": "ALLOWED",
+          "color": "#34D399"
+        },
+        {
+          "label": "EXTERNAL / DESTRUCTIVE",
+          "value": "Blocked Without Match",
+          "delta": "HALTS RUN",
+          "color": "#EF4444"
+        }
+      ],
+      "narration": "Watch what happens inside PermissionManager when an unapproved agent invokes delete-all. Local reads proceed smoothly, but any external write, publish action, or destructive trigger freezes cleanly with explicit rejection.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_02.mp3",
+      "audioDurationSec": 12.744,
+      "voiceFrames": 383,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 397,
+      "globalStartFrame": 423,
+      "globalEndFrame": 820,
+      "actStartFrame": 423,
+      "actEndFrame": 820
+    },
+    {
+      "id": 3,
+      "act": 2,
+      "actId": "V2Act2PermissionTiers",
+      "actTitle": "Act 2: Five-Tier Cryptographic Policy Engine",
+      "title": "Five-Tier Policy Enforcement Model",
+      "visualType": "metric-board",
+      "clip": "clips/ai_agent_demo/real_agentforge_manager.mp4",
+      "codeBadge": "src/permissions.ts :: PERMISSION_HIERARCHY",
+      "hudLabel": "POLICY TIERS \u00b7 READ TO DESTRUCTIVE",
+      "calloutTitle": "Five Deterministic Trust Levels",
+      "calloutSub": "Every bridge declares explicit capability tiers: read, local-write, external-write, publish, and destructive.",
+      "steps": [
+        "Read & local-write operate inside project bounds",
+        "External-write & publish require operator review",
+        "Destructive operations bind strictly to verified inputs"
+      ],
+      "narration": "Rather than coarse allow or deny toggles, every AgentForge bridge declares five explicit capability tiers. Publishing to YouTube, X, or LinkedIn and running destructive deletions stay separated cleanly from everyday file edits.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_03.mp3",
+      "audioDurationSec": 13.896,
+      "voiceFrames": 417,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 431,
+      "globalStartFrame": 820,
+      "globalEndFrame": 1251,
+      "actStartFrame": 0,
+      "actEndFrame": 431
+    },
+    {
+      "id": 4,
+      "act": 2,
+      "actId": "V2Act2PermissionTiers",
+      "actTitle": "Act 2: Five-Tier Cryptographic Policy Engine",
+      "title": "Input-Bound Approval Anti-Spoofing",
+      "visualType": "split-proof",
+      "clip": "clips/sprint1/desktop_agentforge_firewall_1080p.mp4",
+      "codeBadge": "PermissionManager.matchInputs(a.inputs, inputs)",
+      "hudLabel": "ANTI-REPLAY \u00b7 ARGUMENT BINDING",
+      "calloutTitle": "Approvals Lock To Exact Arguments",
+      "calloutSub": "Approving a draft post or commit for one repository never grants blanket wildcard access to wipe another target.",
+      "steps": [
+        "Approval records bind action plus exact input JSON",
+        "Changing repo slug or filename invalidates cached approval",
+        "Unknown bridge actions fail closed immediately"
+      ],
+      "narration": "Better yet, approvals bind tightly to exact arguments. If an operator approves pushing one specific branch and the agent attempts to swap targets mid-turn, matchInputs fails closed and forces another review.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_04.mp3",
+      "audioDurationSec": 12.384,
+      "voiceFrames": 372,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 386,
+      "globalStartFrame": 1251,
+      "globalEndFrame": 1637,
+      "actStartFrame": 431,
+      "actEndFrame": 817
+    },
+    {
+      "id": 5,
+      "act": 3,
+      "actId": "V2Act3VaultIsolation",
+      "actTitle": "Act 3: Windows DPAPI & AES-256 Secret Isolation",
+      "title": "OS Hardware Vault Secret Isolation",
+      "visualType": "split-proof",
+      "image": "assets/agentforge_doc/manager_security_vault.png",
+      "codeBadge": "Windows DPAPI + AES-256-GCM Secret Vault",
+      "hudLabel": "ZERO TOKEN LEAKS \u00b7 HARDWARE SEALED",
+      "calloutTitle": "Keep OAuth Tokens Out of Prompts",
+      "calloutSub": "API credentials sit encrypted in OS hardware storage instead of plaintext .env files readable by coding agents or git commits.",
+      "metrics": [
+        {
+          "label": "STORAGE BACKEND",
+          "value": "Windows DPAPI / AES-256",
+          "delta": "ENCRYPTED",
+          "color": "#38BDF8"
+        },
+        {
+          "label": "AGENT CONTEXT VISIBILITY",
+          "value": "Zero Secret Injection",
+          "delta": "0 LEAKS",
+          "color": "#34D399"
+        }
+      ],
+      "narration": "Stopping rogue commands is only half the problem when tokens sit inside plaintext dotenv files. AgentForge isolates OAuth credentials inside hardware-backed DPAPI storage so LLMs never inspect raw keys.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_05.mp3",
+      "audioDurationSec": 13.896,
+      "voiceFrames": 417,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 431,
+      "globalStartFrame": 1637,
+      "globalEndFrame": 2068,
+      "actStartFrame": 0,
+      "actEndFrame": 431
+    },
+    {
+      "id": 6,
+      "act": 3,
+      "actId": "V2Act3VaultIsolation",
+      "actTitle": "Act 3: Windows DPAPI & AES-256 Secret Isolation",
+      "title": "38 Bridges & 52 Curated MCP Presets",
+      "visualType": "split-proof",
+      "image": "assets/agentforge_doc/manager_catalog.png",
+      "codeBadge": "AgentForge Web Manager 2.0 (Catalog)",
+      "hudLabel": "UNIFIED RUNTIME \u00b7 LOCALHUB",
+      "calloutTitle": "One Firewall Across All Tools",
+      "calloutSub": "Unifies GitHub, Playwright, Win32 Desktop Control, YouTube, X, LinkedIn, and Cloudflare under identical permission checks.",
+      "steps": [
+        "38+ native TypeScript bridges with typed schemas",
+        "52 curated MCP server presets inspected before run",
+        "Shared audit logs trace every bridge call"
+      ],
+      "narration": "That same policy layer wraps thirty eight native bridges and fifty two curated MCP presets. Whether the agent touches Playwright, Windows UI automation, or GitHub, every side effect crosses one audited gateway.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_06.mp3",
+      "audioDurationSec": 12.84,
+      "voiceFrames": 386,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 400,
+      "globalStartFrame": 2068,
+      "globalEndFrame": 2468,
+      "actStartFrame": 431,
+      "actEndFrame": 831
+    },
+    {
+      "id": 7,
+      "act": 4,
+      "actId": "V2Act4LiveGate",
+      "actTitle": "Act 4: Live Manager Gate, 508 Tests & Agensi Skills",
+      "title": "Real-Time Web Manager Approval Flow",
+      "visualType": "split-proof",
+      "clip": "clips/ai_agent_demo/real_agentforge_manager.mp4",
+      "codeBadge": "localhost:9470 // Manager Workflows",
+      "hudLabel": "OPERATOR CONSOLE \u00b7 LIVE INSPECTOR",
+      "calloutTitle": "Visual Audit Before External Writes",
+      "calloutSub": "Operators inspect bridge manifests, active OAuth accounts, and multi-step workflows inside the local React dashboard.",
+      "metrics": [
+        {
+          "label": "WEB CONSOLE",
+          "value": "React 19 @ localhost:9470",
+          "delta": "LOCAL ONLY",
+          "color": "#34D399"
+        },
+        {
+          "label": "ACCOUNT SWITCHER",
+          "value": "Multi-Account Labels",
+          "delta": "ISOLATED",
+          "color": "#38BDF8"
+        }
+      ],
+      "narration": "Inside the local React web manager, every bridge integration, permission rule, and active OAuth account stays visible on one screen. Nothing leaves your machine unless you confirm the exact action.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_07.mp3",
+      "audioDurationSec": 10.896,
+      "voiceFrames": 327,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 341,
+      "globalStartFrame": 2468,
+      "globalEndFrame": 2809,
+      "actStartFrame": 0,
+      "actEndFrame": 341
+    },
+    {
+      "id": 8,
+      "act": 4,
+      "actId": "V2Act4LiveGate",
+      "actTitle": "Act 4: Live Manager Gate, 508 Tests & Agensi Skills",
+      "title": "Connecting Safe Skills to Agensi",
+      "visualType": "split-proof",
+      "image": "assets/agentforge_doc/manager_dashboard.png",
+      "codeBadge": "agensi.io/creators/hamzashaikhai (6 Skills)",
+      "hudLabel": "REUSABLE SKILLS \u00b7 PRODUCTION READY",
+      "calloutTitle": "Packaged Safe Automations Live",
+      "calloutSub": "Six reusable skills\u2014including a free local MCP & SKILL.md Readiness Auditor\u2014extend the same zero-leak posture across teams.",
+      "steps": [
+        "MCP & SKILL.md Readiness Audit catches .env keys locally",
+        "Desktop Automator & YouTube Uploader enforce pre-flight gates",
+        "MIT core runtime remains 100% open source"
+      ],
+      "narration": "We also extracted six focused workflows\u2014including the free MCP and SKILL.md readiness auditor\u2014onto Agensi dot IO, letting teams catch leaked credentials and verify YAML skills before anything reaches git.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_08.mp3",
+      "audioDurationSec": 13.776,
+      "voiceFrames": 414,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 428,
+      "globalStartFrame": 2809,
+      "globalEndFrame": 3237,
+      "actStartFrame": 341,
+      "actEndFrame": 769
+    },
+    {
+      "id": 9,
+      "act": 5,
+      "actId": "V2Act5PreFlightOutro",
+      "actTitle": "Act 5: Input-Bound Approvals & Open-Source Stack",
+      "title": "Clone & Run 508 Verified Security Checks",
+      "visualType": "outro-cta",
+      "image": "assets/sprint1/plate_firewall_shield.png",
+      "hudLabel": "MIT OPEN SOURCE \u00b7 AGENTFORGE v1.1",
+      "calloutTitle": "Stop Rogue Agent Writes Locally",
+      "calloutSub": "Run npm install && npx vitest run on GitHub and inspect the full 5-tier security docs at hamzashaikhai.com/agentforge.",
+      "narration": "Clone AgentForge from GitHub, run the permission test suite locally, and review the full five tier security documentation on hamzashaikhai.com. Never trust prompt warnings where a code firewall belongs.",
+      "audioFile": "audio/sprint1/v2_agentforge/shot_09.mp3",
+      "audioDurationSec": 12.12,
+      "voiceFrames": 364,
+      "preRollFrames": 6,
+      "postRollFrames": 8,
+      "durationFrames": 378,
+      "globalStartFrame": 3237,
+      "globalEndFrame": 3615,
+      "actStartFrame": 0,
+      "actEndFrame": 378
+    }
+  ]
+}

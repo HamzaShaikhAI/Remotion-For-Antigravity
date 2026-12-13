@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export interface DepthParallaxStageProps {
   children: React.ReactNode;
@@ -7,13 +7,13 @@ export interface DepthParallaxStageProps {
   cameraTiltX?: number; // deg
   cameraTiltY?: number; // deg
   dollyZoom?: number; // 1.0 - 1.4
+  foregroundOverlay?: React.ReactNode;
   style?: React.CSSProperties;
 }
 
 /**
- * Depth Map 3D Parallax & Extrusion Engine (Depth Anything V2 Driver)
- * Gives 2D anime frames a true 3D volumetric space, letting the Remotion camera
- * pan, tilt, and dolly through the depth layers of a flat video.
+ * Deterministic Multi-Plane 3D Optical Parallax Stage.
+ * Computes camera yaw, pitch, and push-in strictly from frame curves (zero CSS transitions).
  */
 export const DepthParallaxStage: React.FC<DepthParallaxStageProps> = ({
   children,
@@ -21,14 +21,20 @@ export const DepthParallaxStage: React.FC<DepthParallaxStageProps> = ({
   cameraTiltX = 0,
   cameraTiltY = 0,
   dollyZoom = 1.08,
+  foregroundOverlay,
   style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Natural 3D camera pan & tilt motion
-  const autoRotateX = Math.sin((frame * Math.PI) / (fps * 2.5)) * 6 * depthIntensity + cameraTiltX;
-  const autoRotateY = Math.cos((frame * Math.PI) / (fps * 3.0)) * 8 * depthIntensity + cameraTiltY;
+  const settleIn = spring({
+    frame,
+    fps,
+    config: { damping: 24, stiffness: 140, mass: 0.9 },
+  });
+
+  const autoRotateX = (Math.sin((frame * Math.PI) / (fps * 2.5)) * 4.5 * depthIntensity + cameraTiltX) * settleIn;
+  const autoRotateY = (Math.cos((frame * Math.PI) / (fps * 3.0)) * 6.0 * depthIntensity + cameraTiltY) * settleIn;
   const autoDolly = interpolate(
     Math.sin((frame * Math.PI) / (fps * 2)),
     [-1, 1],
@@ -41,7 +47,7 @@ export const DepthParallaxStage: React.FC<DepthParallaxStageProps> = ({
         position: 'relative',
         width: '100%',
         height: '100%',
-        perspective: '1000px',
+        perspective: '1200px',
         overflow: 'hidden',
         transformStyle: 'preserve-3d',
         ...style,
@@ -51,14 +57,25 @@ export const DepthParallaxStage: React.FC<DepthParallaxStageProps> = ({
         style={{
           width: '100%',
           height: '100%',
-          transform: `rotateX(${autoRotateX.toFixed(2)}deg) rotateY(${autoRotateY.toFixed(2)}deg) scale(${autoDolly.toFixed(3)})`,
+          transform: `translate3d(0, 0, 0) rotateX(${autoRotateX.toFixed(2)}deg) rotateY(${autoRotateY.toFixed(2)}deg) scale(${autoDolly.toFixed(4)})`,
           transformOrigin: '50% 50%',
-          transition: 'transform 0.04s ease-out',
           willChange: 'transform',
         }}
       >
         {children}
       </div>
+      {foregroundOverlay && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            transform: 'none',
+            pointerEvents: 'none',
+          }}
+        >
+          {foregroundOverlay}
+        </div>
+      )}
     </div>
   );
 };

@@ -1,0 +1,51 @@
+{
+  "videoTitle": "This Video Was Rendered 100% by an AI Coding Agent (Live Code Demo)",
+  "videoPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\ai_agent_live_code_demo.mp4",
+  "experimentType": "YOUTUBE_AB_C_3_WAY_TEST",
+  "metrics": [
+    "Average Watch Time Share (YouTube Test & Compare)",
+    "CTR @ First 48h",
+    "Views/Impression"
+  ],
+  "arms": [
+    {
+      "arm": "A",
+      "id": "ae_done_bro_meme",
+      "hookAngle": "Viral Meme Knockout (After Effects Done Bro)",
+      "thumbnailPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\new_thumbnails_v4\\v4_1_ae_done_bro.png",
+      "feedPreviewPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\new_thumbnails_v4\\feed360_v4_1_ae_done_bro.png",
+      "companionTitle": "This Video Was Rendered 100% by an AI Coding Agent (After Effects Who?)",
+      "seoGeoTags": [
+        "After Effects alternative AI",
+        "Remotion vs After Effects",
+        "AI coding agent video"
+      ]
+    },
+    {
+      "arm": "B",
+      "id": "animators_in_danger",
+      "hookAngle": "Industry Disruption Stakes (Animators In Danger?!)",
+      "thumbnailPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\new_thumbnails_v4\\v4_2_animators_danger.png",
+      "feedPreviewPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\new_thumbnails_v4\\feed360_v4_2_animators_danger.png",
+      "companionTitle": "Animators in Danger? This Entire Video Was Rendered by an AI Coding Agent",
+      "seoGeoTags": [
+        "AI animation replacing animators",
+        "AI motion graphics code",
+        "autonomous AI video demo"
+      ]
+    },
+    {
+      "arm": "C",
+      "id": "antigravity_got_remotion",
+      "hookAngle": "Google Antigravity Native Ecosystem Discovery (GEO)",
+      "thumbnailPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\new_thumbnails_v4\\v4_3_antigravity_remotion.png",
+      "feedPreviewPath": "C:\\Users\\win10\\Documents\\antigravity-remotion-skills\\out\\new_thumbnails_v4\\feed360_v4_3_antigravity_remotion.png",
+      "companionTitle": "Antigravity Got Its Own Remotion! (100% AI Agent Rendered Live Code Demo)",
+      "seoGeoTags": [
+        "Google Antigravity Remotion",
+        "Remotion For Antigravity",
+        "Antigravity AI animations"
+      ]
+    }
+  ]
+}

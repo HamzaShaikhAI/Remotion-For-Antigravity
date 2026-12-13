@@ -83,7 +83,6 @@ export const SubjectAwareDynamicCrop: React.FC<DynamicCroppedStageProps> = ({
           height: '100%',
           transform: `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${zoomScale.toFixed(3)})`,
           transformOrigin: `${(targetX * 100).toFixed(1)}% ${(targetY * 100).toFixed(1)}%`,
-          transition: 'transform 0.05s ease-out',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

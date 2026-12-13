@@ -1,5 +1,5 @@
 import React from 'react';
-import type { SliderControls } from './types.ts';
+import type { SliderControls } from './types';
 
 interface PixelArtInteractiveControlsProps {
   sliders?: Partial<SliderControls>;

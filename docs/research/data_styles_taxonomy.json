@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "style-taxonomist",
+  "generatedAt": "2026-12-11",
+  "scope": "Comprehensive taxonomy of major AI-coded & flagship motion graphics visual styles plus quantitative Level 1 to Level 5 Animation Maturity Rubric.",
+  "sourceProvenance": {
+    "localRepoReadOnly": [
+      "AGENTS.md",
+      "MOTION.md",
+      "package.json",
+      "docs/WORLD_ANIMATION_BIBLE.md",
+      "src/tokens/worldAnimationKnowledge.ts",
+      "src/engines/cinematic/index.ts",
+      "src/engines/cinematic/CinematicCameraStage.tsx",
+      "src/engines/cinematic/HeroUiDevice3D.tsx",
+      "src/engines/shots/CinematicShots.tsx",
+      "src/engines/visual/Shaders.tsx",
+      "src/engines/visual/DepthParallaxStage.tsx",
+      "src/engines/visual/GlassRefractionShader.tsx",
+      "src/engines/vector/VectorMorphEngine.tsx",
+      "src/engines/vector/DeterministicLottiePlayer.tsx"
+    ],
+    "localSkillsReadOnly": [
+      "C:/Users/win10/.agents/skills/hyperframes/SKILL.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/motion.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/look.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/sound.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/captions.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/film.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/runtimes.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/path-tracing.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/types/launch.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/types/explainer.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/types/data.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/types/3d.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/types/character.md",
+      "C:/Users/win10/.agents/skills/hyperframes/references/types/vertical.md",
+      "C:/Users/win10/.agents/skills/style-sampling/SKILL.md",
+      "C:/Users/win10/.agents/skills/style-sampling/references/remix.md"
+    ],
+    "webResearchDomains": [
+      "screen.studio",
+      "manim.community",
+      "rive.app",
+      "lottiefiles.com",
+      "gsap.com",
+      "remotion.dev",
+      "github.com (heygen-com/hyperframes, iart-ai/video-shotcraft, ManimGL)",
+      "alphasignal.ai",
+      "userinterface.wiki",
+      "ixdf.org",
+      "shorteefy.in",
+      "opus.pro",
+      "zebracat.ai"
+    ]
+  },
+  "styles": [
+    {
+      "id": "saas_3d_launch_film",
+      "name": "SaaS Launch / Apple / Linear / Raycast 3D UI Films",
+      "referenceCreators": [
+        "Linear",
+        "Apple Keynote",
+        "Raycast",
+        "Vercel",
+        "Stripe",
+        "HyperFrames Official Launch Films",
+        "Emil Kowalski (animations.dev)"
+      ],
+      "primaryPlatforms": ["X/Twitter", "YouTube", "LinkedIn", "Product Hunt", "Landing Pages"],
+      "targetMaturityLevel": "L3-L5",
+      "aspectRatios": ["16:9 (1920x1080)", "1:1 (1080x1080)", "9:16 recomposed (1080x1920)"],
+      "fpsStandards": [60, 30],
+      "typography": {
+        "maxHeadlineWords": 5,
+        "maxKickerWords": 3,
+        "maxSimultaneousNonCaptionWords": 10,
+        "titleHeightPctOfFrame": [4, 9],
+        "quietSubtitleHeightPctOfFrame": [2.5, 4],
+        "heroDisplayWidthPct": [60, 90],
+        "minDesktopCodePx1080p": 23,
+        "minPushInUiTextPx1080p": 26,
+        "settledScaleLock": 1.0,
+        "wordRevealPatterns": [
+          "Per-word blur(6px)->0 + opacity 0->1 over 130ms, 67ms stagger, zero translate",
+          "Color-sweep luminance shift (light gray to ink) over 70-100ms, zero shift",
+          "Whole line blur 8px->0 over 130-200ms",
+          "Slot-machine single keyword roll (~100ms per step)"
+        ]
+      },
+      "colorSystem": {
+        "darkSurfaces": ["rgba(13, 19, 34, 0.86)", "rgba(10, 10, 12, 0.90)", "rgba(18, 16, 28, 0.84)"],
+        "lightSurfaces": ["rgba(255, 255, 255, 0.88)", "#F7F4EE"],
+        "backdropBlurPx": [20, 28],
+        "minAccentOpacityOverH264Pct": [15, 25],
+        "compressionRule": "Avoid full-screen dark linear gradients that band under H.264; prefer solid fill + local radial glow + <=3.5% grain."
+      },
+      "motionAndPhysics": {
+        "springs": {
+          "snappyUi": { "stiffness": 520, "damping": 36, "mass": 0.8, "overshootPct": 0.8, "settleMs60fps": 233 },
+          "heroTilt3D": { "stiffness": 180, "damping": 18, "mass": 0.95, "overshootPct": 2.1, "settleMs60fps": 433 },
+          "tactileSheet": { "stiffness": 380, "damping": 32, "mass": 1.0, "overshootPct": 1.2, "settleMs60fps": 333 },
+          "heavyHardware": { "stiffness": 95, "damping": 20, "mass": 1.25, "overshootPct": 0.0, "settleMs60fps": 700 }
+        },
+        "dampingRatioSemanticMap": {
+          "criticallyDamped": 1.0,
+          "premiumEditorial": [0.7, 0.85],
+          "playfulElastic": [0.4, 0.6],
+          "cartoon": "<0.3"
+        },
+        "easingCurves": {
+          "uiEnterEaseOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "onScreenMorph": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "iosSheet": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "appleDecel": "cubic-bezier(0.16, 1, 0.3, 1)",
+          "sharpExit": "cubic-bezier(0.7, 0, 0.84, 0)"
+        },
+        "choreographyRules": {
+          "exitToEntranceDurationRatio": [0.5, 0.6],
+          "overlapTriggerProgressPct": [30, 50],
+          "letterStaggerMs": [16, 33],
+          "wordStaggerMs": [60, 120],
+          "listItemStaggerMs": [40, 80],
+          "uiResponsivenessCeilingMs": 300
+        }
+      },
+      "cameraAndLighting": {
+        "perspectivePx": [1100, 1400],
+        "slabTiltDegRange": { "rotateX": [-6, 6], "rotateY": [-8, 8] },
+        "parallaxLayers": { "far": 0.2, "mid": 0.6, "hero": 1.0, "foreground": 1.3 },
+        "keyLightAngleDeg": 135,
+        "threeTierShadows": [
+          "Contact shadow: 2-4px Y offset, 4-10px blur, 0.45-0.75 opacity",
+          "Soft ambient shadow: 28-48px Y offset, 70-140px blur, 0.14-0.88 opacity",
+          "Colored brand bleed glow: 40-90px blur, 0.10-0.24 opacity"
+        ],
+        "causedTransitions": [
+          "Zoom through button (0.6s track -> 0.35s 8%->250% ease-in)",
+          "Object becomes world (0.65s pill expansion + 15px outer blur)",
+          "Container morph (110px->880px 0.2s power3.out + 12px horizontal blur)",
+          "Whip smear (0.13-0.30s + 0.13s sharpen)",
+          "Iris from click (clip-path circle 0.15s)"
+        ],
+        "vectorContinuityRule": "Match exit velocity sign/direction to incoming entry velocity (e.g. exit 1.0->1.12 feeds entry 0.92->1.0)."
+      },
+      "vectorAndShaderTech": {
+        "level3": "CSS 3D preserve-3d, 135deg gradient rims, diagonal specular glares, radial-gradient grain <=3.5%.",
+        "level4_5": "Three.js / React Three Fiber (<ThreeCanvas>), MeshPhysicalMaterial (roughness >=0.45 to prevent white streaks), UnrealBloomPass (strength ~0.4, radius ~0.5, threshold ~0.85), BokehPass DoF, GLSL grids/caustics, optional three-gpu-pathtracer (64 samples, 4 bounces)."
+      },
+      "pacingAndRetention": {
+        "runtimeSec": [20, 45],
+        "coldOpenMaxSec": 2.0,
+        "shotDurationSec": [1.8, 3.0],
+        "demoHoldWhileUiActsSec": [7.0, 10.0],
+        "prePayoffHoldSec": [0.3, 0.75],
+        "endCardSharePct": [5, 10],
+        "endCardHoldSec": [1.5, 3.0],
+        "minAnimatedCanvasPct": 75
+      },
+      "audioAndSfxSync": {
+        "peakOffsetAfterPictureFrames": 1,
+        "sfxOverBedDb": [3, 6],
+        "musicUnderVoiceVolume": 0.14,
+        "targetLufs": [-16, -14],
+        "maxTruePeakDbtp": -1.0,
+        "minSfxDebounceSec": 0.35,
+        "requiredVariation": "Rotate 2-3 takes per repeated SFX; pair clicks only with visible cursor hits and pops only with badge arrivals."
+      },
+      "amateurAntiPatterns": [
+        "Tilting genuine third-party product UI screenshots uncontrollably into extreme 3D when legibility suffers (HyperFrames warns against tilting real product UI; isolate 3D tilt to generated showcase cards or controlled <8deg slabs)",
+        "Mocking fake dashboards instead of real captured UI/CLI output",
+        "Continuous sinusoidal idle wobble on landed titles",
+        "Uniform translateY+opacity fade on every card",
+        "Flat 1px border + dark box stacks ('boxitis')"
+      ]
+    },
+    {
+      "id": "screen_studio_cursor_demo",
+      "name": "Screen Studio Mouse-Spline + Zoom Product Demos",
+      "referenceCreators": ["Screen Studio", "Cursor/v0/Raycast Feature Walkthroughs", "HyperFrames Launch Punch-ins"],
+      "primaryPlatforms": ["X/Twitter", "LinkedIn", "Docs / Changelog", "YouTube"],
+      "targetMaturityLevel": "L3-L4",
+      "aspectRatios": ["16:9", "4:3 / 1:1 framed window", "9:16 mobile crop-follow"],
+      "fpsStandards": [60],
+      "typography": {
+        "overlayRole": "Minimal chapter kickers (<=3 words) and floating cursor click action pills (<=3 words).",
+        "uiTargetReadabilityFloorPx1080p": 26,
+        "calloutRule": "Zoom the real product UI 1.35x-2.1x rather than overlaying explanatory bullet paragraphs."
+      },
+      "colorSystem": {
+        "stageBackdrop": "Curated mesh/radial gradient mat or clean neutral slate with >=12% rounded window padding",
+        "windowCornerRadiusPx": [12, 24],
+        "elevationShadow": "Soft multi-tier drop shadow separating screen capture from studio mat"
+      },
+      "motionAndPhysics": {
+        "cursorPathModel": "Centripetal Catmull-Rom cubic spline (tension 0.5) passing directly through recorded click/dwell waypoints",
+        "cursorSpring": { "stiffness": 260, "damping": 26, "mass": 0.85, "overshootClamping": true, "settleMs60fps": 300 },
+        "dollySpring": { "stiffness": 120, "damping": 20, "mass": 1.1, "overshootClamping": true, "settleMs60fps": 567 },
+        "cursorSizePctOfFrame": [4, 7],
+        "velocityBankingMaxDeg": 10,
+        "clickAnticipationScale": 0.86,
+        "clickAnticipationFrames60fps": 3,
+        "clickHoldFrames60fps": 5,
+        "clickRippleRadiusPx": [8, 56],
+        "clickRippleDurationFrames60fps": 22
+      },
+      "cameraAndLighting": {
+        "focalZoomRange": [1.35, 2.1],
+        "panFormula": "translateX = clamp((stageW/2 - focalX) * (scale - 1), -maxTx, maxTx)",
+        "moveDurationSec": [0.4, 0.6],
+        "motionBlur": "Velocity-scaled directional/vector blur isolated to fast cursor slews (>=18px/frame), pan slews, and zoom transitions; zero blur at rest",
+        "exemptions": "Disable synthetic cursor smoothing during precision text-selection or hover-dropdown segments so cursor aligns with real OS hover states."
+      },
+      "vectorAndShaderTech": {
+        "level3": "SVG/CSS vector cursor + radial sonar ripple + clamped 2D/3D focal transform + optional capture-frame blend.",
+        "level4": "Sub-frame optical accumulation or capture-tier directional shader blur (e.g., HyperFrames data-motion-blur='on' / shader velocity pass) + real Playwright/OBS interactive DOM recording."
+      },
+      "pacingAndRetention": {
+        "deadAirPolicy": "Cut spinner/loading pauses; hold zoomed frame strictly while UI mutates",
+        "focusHoldPattern": "Track (0.4-0.6s) -> Arrive -> Click triggers immediate UI change on same frame -> Hold until action completes -> Pull back to workspace context",
+        "linkedinDwellTargetSec": ">6.0"
+      },
+      "audioAndSfxSync": {
+        "clickFoley": "Crisp mechanical mouse click / UI thock peaking 1 frame after cursor click release",
+        "typingFoley": "Soft key ticks only during sparse command input; drop typing SFX over dense music",
+        "zoomSfx": "Subtle air whoosh (3-6 dB over bed) only on major zoom transitions"
+      },
+      "amateurAntiPatterns": [
+        "Piecewise-linear cursor turns with sharp robotic corners",
+        "Hardcoding zoomScale: 1.0 across an entire screen recording so 12px UI text is illegible on mobile",
+        "Zooming onto empty corner coordinates while clicking elsewhere",
+        "Applying continuous sinusoidal bob over the recording while reading UI text"
+      ]
+    },
+    {
+      "id": "vox_johnny_harris_doc_map",
+      "name": "Vox / Johnny Harris Documentary & Map/Paper/Grain Storytelling",
+      "referenceCreators": ["Vox (Explained / Borders / Earworm)", "Johnny Harris", "Fern (3D True Crime / Brand)", "style-sampling collage-explainer"],
+      "primaryPlatforms": ["YouTube Longform", "YouTube Shorts", "Investigative Reels"],
+      "targetMaturityLevel": "L3-L5",
+      "aspectRatios": ["16:9", "9:16 recomposed"],
+      "fpsStandards": [24, 30, 12],
+      "typography": {
+        "headlineFaces": ["Futura Bold / Condensed", "Montserrat Black/Bold", "League Spartan", "Newsreader / Instrument Serif"],
+        "archivalDataFaces": ["Courier New", "Special Elite", "JetBrains Mono", "Nimbus Mono"],
+        "letterSpacingTracking": [50, 100],
+        "styling": "Uppercase map labels, pinned paper tags, translucent highlighter bands (box-decoration-break: clone), and small imagery attribution line."
+      },
+      "colorSystem": {
+        "landmassesParchment": ["#F4F0EA", "#EBE3D5"],
+        "oceansSlate": ["#D0D7DE", "#2C3E50"],
+        "focusHighlightTerritory": ["#D95325", "#C0392B", "#F39C12"],
+        "routesAndBorders": "#2C2C2C",
+        "highlighterYellow": "#F1C40F"
+      },
+      "motionAndPhysics": {
+        "boilFrameRateFps": 12,
+        "deterministicBoilSeed": "Math.floor(t * 12)",
+        "archiveJiggleEquivalent": "Seeded micro-jitter ~1.5px / +-1deg at 12Hz, never unseeded wiggle()",
+        "cameraEase": "ease-in-out (power2.inOut) with gentle settle overshoot on map lock-ins",
+        "highlighterSweep": "Animated background-size custom property across wrapped multi-line spans"
+      },
+      "cameraAndLighting": {
+        "mapZSpace": "Multi-plane 2.5D/3D separation (ocean/terrain base -> borders/routes -> pinned photos/archive clips with soft high-distance shadows)",
+        "rackFocus": "3D DoF blur shift between broad geographic map and foreground sticky notes / evidence stamps",
+        "paperTextureComposite": "Parchment/cardboard scan at Multiply/Overlay 15-30% opacity + 3-6% monochromatic film noise + Roughen Edges (border 1.5-3.0)"
+      },
+      "vectorAndShaderTech": {
+        "realImageryRule": "Real locations use baked MapLibre/Esri/Carto/GEOlayers imagery (e.g., globe zoom Z1.85->Z16 baked to intra-frame MP4 + coordinate JSON); vector GeoJSON/Natural Earth reserved strictly for crisp live SVG borders, dashed shipping lanes, and pins.",
+        "lineDrawRule": "Round-capped dashed/solid route paths use pathLength=100, dasharray='100 120', dashoffset=110->0 to prevent end-dot artifacts.",
+        "shaderLayer": "Procedural paper displacement, vignette, halftones, and ink-bleed edge roughening."
+      },
+      "pacingAndRetention": {
+        "sceneSpeechBudgetWords": 19,
+        "narrativeHook": "Start in a concrete human place/question before diving into abstract maps or charts",
+        "evidenceStaging": "Reveal evidence pieces progressively across the back half of the spoken sentence, never dumping full collages on frame 0"
+      },
+      "audioAndSfxSync": {
+        "foleyPalette": "Paper rustles, tape tears, typewriter/stamp clacks, soft projector clicks, orchestral/ambient bed swells",
+        "voiceAsClock": "Anchor every map pin, highlighter swipe, and photo slap to exact vocal anchor words"
+      },
+      "amateurAntiPatterns": [
+        "Using raw Natural Earth vector silhouettes alone for real geography (reads like a sterile diagram instead of a place)",
+        "Running sterile 60fps linear pans on paper collage without 12fps boil or paper grain",
+        "Leaving map imagery uncredited or animating vector borders while live tiles shift asynchronously",
+        "Unseeded Math.random() wiggle breaking deterministic multi-worker rendering"
+      ]
+    },
+    {
+      "id": "kurzgesagt_2d_character_rigged",
+      "name": "Kurzgesagt 2D Flat/Vector Character & Rigged Motion",
+      "referenceCreators": ["Kurzgesagt – In a Nutshell", "Rive Showcase", "DUIK / Bodymovin Character Studios"],
+      "primaryPlatforms": ["YouTube", "YouTube Shorts", "Educational Science Explainers"],
+      "targetMaturityLevel": "L3-L5",
+      "aspectRatios": ["16:9", "9:16"],
+      "fpsStandards": [60, 24],
+      "typography": {
+        "role": "Anchor labels with leader lines directly on diagram parts; zero legends, zero bullet slides, zero captions repeating obvious character acting.",
+        "notNarratedLineCapWords": 10
+      },
+      "colorSystem": {
+        "cosmicFoundations": ["#0D2126", "Deep indigo", "Rich violet"],
+        "neonAccents": ["#2EDF32", "#0071BC", "#FFFF3D", "Hot magenta"],
+        "shadingRule": "Hard-edged overlapping vector shadow shapes using semi-transparent Multiply/Overlay layers rather than muddy airbrushed gradients; 2.5D specular rim arcs."
+      },
+      "motionAndPhysics": {
+        "actingPipeline": "Mood/state changes go through a multi-phase take: anticipation -> squash -> pose/face swap -> overshoot -> settle",
+        "partOffsetRule": "Never move head, arms, eyes, or crowds in unison; head leads, limbs follow with phase offsets",
+        "idleRule": "Subtle breathing and eye blinks belong to living characters (permitted here, banned on UI/titles)",
+        "timing": "60fps ultra-fluid vector motion (or 12fps 'on twos' jitter only for hand-drawn outline boil)"
+      },
+      "cameraAndLighting": {
+        "macroMicroZooms": "Continuous spatial scale shifts connecting atomic/cellular worlds to cosmic/system worlds",
+        "parallax": "Multi-plane 2.5D vector separation (stars/nebulae far, props/landscape mid, rigged mascot foreground, dust/spores ultra-near)",
+        "cutoutLook": "Consistent directional rim highlight across rounded geometry + soft contact shadows grounding feet/props"
+      },
+      "vectorAndShaderTech": {
+        "tooling": "Adobe Illustrator -> DUIK (After Effects IK/FK) -> Lottie/dotLottie WASM (autoplay:false, seek-bound), OR Rive runtime State Machines (IK bones, mesh deformation, look-at constraints), OR SVG path keyframing / Flubber / MorphSVG.",
+        "antiAliasingRule": "Keep continuous vector rasterization enabled; never bitmap-scale vector rigs."
+      },
+      "pacingAndRetention": {
+        "narrativeSpine": "Worked example / physical metaphor first; build one growing diagram step-by-step across beats",
+        "readHold": "Play physical character gag fast, then hold the reaction beat so the viewer reads it"
+      },
+      "audioAndSfxSync": {
+        "foley": "Tactile pops, bouncy spring swooshes, mechanical clicks, crisp orchestral/synth swells timed to every pop and transformation"
+      },
+      "amateurAntiPatterns": [
+        "Moving all limbs and crowd characters identically on the exact same curve",
+        "Showing a completed complex diagram at t=0 instead of growing it step-by-step",
+        "Stubbing Lottie players with spinning star placeholders instead of parsing real rigged vector JSON/dotLottie assets",
+        "Snapping facial expressions in 1 frame without anticipation/squash"
+      ]
+    },
+    {
+      "id": "manim_3b1b_math_proof",
+      "name": "3Blue1Brown / Manim Mathematical & Algorithmic Proof Animation",
+      "referenceCreators": ["3Blue1Brown (Grant Sanderson / ManimGL)", "Manim Community (ManimCE)", "Reducible", "Polylog"],
+      "primaryPlatforms": ["YouTube", "X/Twitter Engineering Threads", "University / AI Research Explainers"],
+      "targetMaturityLevel": "L4-L5",
+      "aspectRatios": ["16:9", "9:16"],
+      "fpsStandards": [60, 30],
+      "typography": {
+        "latexAndDisplay": "LaTeX MathTex / Tex rendered with color-coded semantic tokens (e.g. input variable = Blue_D, output = Green, error = Red).",
+        "foregroundOffWhite": "#ECECEC"
+      },
+      "colorSystem": {
+        "darkVoidBg": "#000000 / #0A0E17",
+        "blueD": "#58C4DD",
+        "blueE": "#1C758A",
+        "greenC": "#83C167",
+        "yellow": "#FFFF00",
+        "redC": "#FC6255",
+        "textOffWhite": "#ECECEC"
+      },
+      "motionAndPhysics": {
+        "defaultRunTimeSec": 1.0,
+        "smoothRateFuncFormula": "smooth(t) = clip((sigmoid(10*(t - 0.5)) - sigmoid(-5)) / (1 - 2*sigmoid(-5)), 0, 1)",
+        "otherRateFuncs": ["there_and_back", "rush_into", "rush_from", "linear (only constant rotations/tracers)"],
+        "lagRatio": "0.0 (simultaneous) to 0.05-0.25 (overlapping Write/Create stagger within fixed run_time)",
+        "reactiveBinding": "ValueTracker + always_redraw() / updaters so graphs, tangent lines, and area Riemann sums update continuously during parameter sweeps"
+      },
+      "cameraAndLighting": {
+        "cameraClasses": ["MovingCameraScene (self.camera.frame.animate.scale().move_to())", "ThreeDScene (phi/theta/gamma orbital elevation + ambient camera rotation)"],
+        "spatialContinuity": "Infinite dark 2D/3D coordinate plane where the camera pans across proof steps rather than hard-cutting slides"
+      },
+      "vectorAndShaderTech": {
+        "bezierInterpolation": "VMobject cubic Bezier arrays enabling arbitrary geometric Morphs (Transform, ReplacementTransform) and LaTeX token matching (TransformMatchingTex, TransformMatchingShapes)",
+        "writeAndCreate": "Stroke-progress drawing (Create, Write, ShowPassingFlash) across Bezier splines",
+        "gpuShaders": "ManimGL OpenGL + custom GLSL vertex/fragment shaders for 3D surfaces, vector fields, Fourier epicycles, Lorenz attractors, and tens of thousands of simultaneous points at 60fps"
+      },
+      "pacingAndRetention": {
+        "pedagogicalPacing": "Intuition before formalism: show geometric transformation first, then morph matching symbols into the proof equation",
+        "holdBetweenStepsSec": [0.5, 1.5]
+      },
+      "audioAndSfxSync": {
+        "traditional3B1B": "Calm authoritative narration + minimal ambient piano/synth; optional subtle chalk/tick cues on proof steps in short-form X/Reels adaptations"
+      },
+      "amateurAntiPatterns": [
+        "Hard-cutting between static LaTeX slides instead of morphing matching symbols with TransformMatchingTex",
+        "Animating formulas linearly without smooth sigmoid rate_func",
+        "Overcrowding dark planes with overlapping axes labels and unclipped bounding boxes",
+        "Attempting Manim-style multi-point morphs in DOM/Remotion with naive straight-line modulo vertex pairing"
+      ]
+    },
+    {
+      "id": "fireship_fast_cut_code",
+      "name": "Fireship / Fast-Cut Code Explainer & Hybrid Terminal Capture",
+      "referenceCreators": ["Fireship (Jeff Delaney)", "Hyperplexed", "Juxtopposed", "Theo / Developer Changelog Reels"],
+      "primaryPlatforms": ["YouTube", "X/Twitter", "YouTube Shorts", "TikTok"],
+      "targetMaturityLevel": "L2-L4",
+      "aspectRatios": ["16:9", "9:16"],
+      "fpsStandards": [60, 30],
+      "typography": {
+        "codeThemes": ["One Dark Pro", "Dracula", "GitHub Dark"],
+        "syntaxHighlighter": "Shiki / Prism token AST (preserving italic/bold bitflags)",
+        "minCodeSize1080pPx": 23,
+        "boilerplateDimmingOpacity": [0.25, 0.4],
+        "overlayWordsMax": 5
+      },
+      "colorSystem": {
+        "baseBg": "#0D1117 / #1E1E2E",
+        "accentStrategy": "High-contrast neon syntax tokens + sharp red/green diff badges (+N/-M) + zero-clutter dark frame"
+      },
+      "motionAndPhysics": {
+        "cutCadenceSec": [1.0, 2.0],
+        "montageCutSec": [0.13, 0.8],
+        "microZoomPunch": "100% -> 105% snap scale on clause switches to hide jump cuts",
+        "codeRevealModes": ["code-diff (two-state line insertion/deletion)", "code-morph (token-level Magic Move)", "code-highlight (dim inactive lines)", "code-typing (fixed char-per-sec synced to VO)"],
+        "entranceEasing": "Fast acceleration with crisp sudden stop (snappyUi stiffness 520, damping 36 or power3.out 0.15-0.25s)"
+      },
+      "cameraAndLighting": {
+        "framing": "Zoom strictly into the exact 4-12 lines of code under discussion; never show a 50-line IDE screenshot at 12px",
+        "terminalPresentation": "Live/captured CLI output popped on exact spoken cue, inset cleanly when bottom captions are enabled"
+      },
+      "vectorAndShaderTech": {
+        "level2_3": "Shiki token AST morphing + CSS spring pops + crisp cropped terminal/browser captures + meme/icon reaction inserts (0.5-2.0s).",
+        "level4": "Synchronized multi-pane code-morph + live WebGL shader/canvas execution output rendered inline alongside code diff."
+      },
+      "pacingAndRetention": {
+        "narrationWpm": [180, 220],
+        "deadAirPolicy": "Zero breaths, zero pauses, razor-cut waveform gaps",
+        "hookStructure": "Zero greeting; mid-action bold claim in frame 0 (<1.5s)",
+        "prExplainerLengthRules": {
+          "under50LinesSec": [20, 40],
+          "50to200LinesSec": [40, 70],
+          "200to600LinesSec": [70, 110]
+        }
+      },
+      "audioAndSfxSync": {
+        "sfxDensity": "High: every cut, code highlight, terminal output, and meme insert gets a crisp UI click, mechanical clack, whoosh, or sub-bass impact",
+        "musicBed": "Driving synthwave / lo-fi tech / upbeat electronic bed running continuously underneath; major cuts align to beat grid"
+      },
+      "amateurAntiPatterns": [
+        "Showing tiny 12-15px full-screen IDE text unreadable on mobile",
+        "Dumping 40 lines of code at once without dimming inactive boilerplate",
+        "Leaving 0.5-1.0s silent breath gaps in the VO waveform",
+        "Repeating the exact same whoosh sample on all 30 cuts"
+      ]
+    },
+    {
+      "id": "telemetry_hud_fintech_dataviz",
+      "name": "Telemetry HUD / Cyberpunk / Data-Viz / Fintech Charts",
+      "referenceCreators": ["Bloomberg/FT Motion Graphics", "Stripe Press / Telemetry", "Palantir / Anduril Product Films", "Cyberpunk Trading Decks"],
+      "primaryPlatforms": ["Product Launch Keynotes", "X/Twitter Benchmark Threads", "YouTube Finance/Tech Explainers"],
+      "targetMaturityLevel": "L3-L5",
+      "aspectRatios": ["16:9", "9:16"],
+      "fpsStandards": [60],
+      "typography": {
+        "numericInvariant": "font-variant-numeric: tabular-nums mandatory on all ticking counters, order books, and percentages to eliminate horizontal width jitter",
+        "fonts": ["JetBrains Mono", "Space Mono", "Inter / tabular grotesks"],
+        "chartCopyRule": "Direct on-mark annotations only; zero external legends; hero number is largest visual element on screen"
+      },
+      "colorSystem": {
+        "darkTelemetry": { "bg": "#050811", "terminalGreen": "#00FF66", "electricCyan": "#38BDF8", "hotMagenta": "#F43F5E" },
+        "editorialFintech": { "bg": "#F7F4EE", "ink": "#0F172A", "highlightSeries": "1 vivid brand accent", "backgroundSeries": "Muted neutral grey" },
+        "contrastRule": "Highlight one focal data series; mute all comparison series so the insight reads in <1.5s."
+      },
+      "motionAndPhysics": {
+        "countUpDurationSec": [1.2, 1.6],
+        "countUpPostHold": "Hard freeze/hold on target value so viewer registers exact number",
+        "chartBuildOrder": ["1. Frame & axes", "2. Reference baseline", "3. Data curve/bars draw in", "4. Direct annotation pops on peak/target point"],
+        "bezierDataFlow": "Evaluate exact cubic Bezier B(t) + derivative tangent atan2(B'y, B'x) for packet travel with trailing wakes"
+      },
+      "cameraAndLighting": {
+        "cameraDive": "Track across wide grid/chart, then dive into the single outlier metric while rest blurs or falls away",
+        "hudFraming": "Hairline 1px drafting grids, targeting reticles, subtle radial glow bleed, optional CRT/scanline micro-texture"
+      },
+      "vectorAndShaderTech": {
+        "level3": "SVG pathLength=1 curve draws, exact Bezier B(t) packet trajectories, tabular-nums counters, CSS scanline overlays (2-4px repeating linear-gradient).",
+        "level4_5": "Three.js/WebGL wireframe globes, GPU particle streams, custom GLSL fragment shaders (chromatic aberration RGB channel offset, CRT curvature, sin(uv.y * 800.0) scanlines, UnrealBloom), D3/ECharts driven deterministically via GSAP onUpdate."
+      },
+      "pacingAndRetention": {
+        "oneMetricRule": "One hero number or claim per beat; earn the number visually (turn count into skyline/crowd/bar height)",
+        "interruptCadenceSec": [1.8, 3.0]
+      },
+      "audioAndSfxSync": {
+        "foley": "Crisp digital telemetry ticks during count-up (debounced >=0.35s or pitched subtle sweep), sonar ping on threshold crossing, sub-drop impact on final peak value"
+      },
+      "amateurAntiPatterns": [
+        "Showing a 6-widget KPI dashboard grid or pie chart all animating at once",
+        "Animating proportional numbers without tabular-nums causing horizontal text jitter",
+        "Animating curved flowchart packets along straight chord lines between nodes",
+        "Using 2D canvas radial gradients and calling them '60fps GPU WebGL shaders'"
+      ]
+    },
+    {
+      "id": "kinetic_type_shorts_retention",
+      "name": "Kinetic Typography / Shorts / Reels Retention Engineering",
+      "referenceCreators": ["Ali Abdaal / Alex Hormozi (high-craft variants)", "LinkedIn 360Brew / X Phoenix Viral Creators", "HyperFrames Vertical Clips"],
+      "primaryPlatforms": ["YouTube Shorts", "Instagram Reels", "TikTok", "LinkedIn Mobile Feed", "X Video"],
+      "targetMaturityLevel": "L2-L4",
+      "aspectRatios": ["9:16 (1080x1920)", "4:5 (1080x1350)"],
+      "fpsStandards": [60, 30],
+      "typography": {
+        "wordsPerCaptionBurst": { "highEnergy": [1, 3], "conversational": [3, 5], "calm": [4, 6] },
+        "headlineClaimMaxWordsEnglish": 5,
+        "headlineClaimMaxCharsChinese": 8,
+        "portraitCaptionMinPx": 28,
+        "portraitHeroCaptionPxRange": [42, 78],
+        "portraitTitleScaleFactorVsLandscape": 1.35,
+        "wpmTarget": { "spokenAudio": [170, 200], "kineticReadingBand": [180, 240] },
+        "antiJitterInvariant": "Never change fontWeight or transform: scale() on active caption words inside flex rows; highlight via color + subtle pill only."
+      },
+      "colorSystem": {
+        "contrast": "High-contrast opaque ink with crisp text-stroke/drop shadow or sized scrim (30-40% behind text), never full-width ugly black bars",
+        "emphasisRule": "Highlight strictly 1-2 power words per beat in accent color; dim filler words or keep secondary words restrained (80% opacity fade)."
+      },
+      "motionAndPhysics": {
+        "hookVelocity": "Immediate pattern interrupt in frames 0-3 (0-1.5s): scale overshoot 0->110%->100%, color flash, or mid-action live UI",
+        "finalTakeawayHoldSec": [0.4, 0.8],
+        "exitPattern": "Hard kill opacity:0 + visibility:hidden right after group end (-0.12s fade) so stale captions never overlap",
+        "cutToNextBeatSec": [1.0, 2.0]
+      },
+      "cameraAndLighting": {
+        "safeZones1080x1920": {
+          "universalSafeBoxPx": "860x1280 centered",
+          "topClearancePx": ">=220 (HyperFrames YouTube minimum >=168)",
+          "bottomClearancePx": ">=420-450 (HyperFrames 1330-1920 = 590px reserved)",
+          "rightRailClearancePx": ">=160-180 (Shorts/Reels action rail >=150)",
+          "leftMarginPx": ">=60"
+        },
+        "recompositionRule": "Never letterbox/squeeze a 16:9 layout into 9:16; restack vertically to fill >=75% of 9:16 vertical height."
+      },
+      "vectorAndShaderTech": {
+        "level2_3": "Deterministic word-timestamped SVG/HTML kinetic overlays, split-plane 1.0x crisp typography, clean cutout/subject sandwich.",
+        "level4": "Roto-matte text behind speaker (30-55% occlusion sweet spot measured against real matte bounding boxes), GPU motion-blur whip transitions, seamless frame-0 loop."
+      },
+      "pacingAndRetention": {
+        "scrollDecisionWindowSec": [0.8, 1.5],
+        "patternInterruptCadenceSec": [1.5, 3.0],
+        "mutedAutoplaySharePct": [80, 90],
+        "shortsSweetSpotLengthSec": [15, 30],
+        "shortsTargetAvpPct": ">80%",
+        "linkedinSweetSpotLengthSec": [21, 45],
+        "linkedinMedianDwellBaselineSec": [3.5, 6.0],
+        "linkedinTargetDwellSec": ">6.0",
+        "linkedinCaptionRetentionLiftPct": 32,
+        "loopEngineering": "Final clause grammatically/visually wraps into frame 0 opening hook for >100% APV replay"
+      },
+      "audioAndSfxSync": {
+        "transients": "Pop/whoosh/riser aligned to power-word hit (+1 frame peak after visual hit); intentional 0.2-0.4s silence drops before climax"
+      },
+      "amateurAntiPatterns": [
+        "Bouncing and scaling every filler word ('the', 'and', 'a') equally — causes visual fatigue and layout reflow",
+        "Stacking 5-7 dark metric boxes beside a tiny mobile recording ('stacked beat tower')",
+        "Rendering text inside the bottom 420px or right 160px TikTok/Shorts UI overlay zone",
+        "Opening with a 2-second blank logo fade-in instead of frame-0 visual action",
+        "Using diffusion video models (Sora/Runway) to paint text instead of deterministic HTML/SVG/Remotion typography"
+      ]
+    }
+  ],
+  "maturityLevels": [
+    {
+      "level": 1,
+      "id": "L1_static_boxitis",
+      "name": "Static Cards / Slideware ('Boxitis')",
+      "summary": "PowerPoint-in-code: un-staged 2D dark boxes, paragraph text walls, hard cuts or uniform linear/fade transitions, zero camera or lighting hierarchy.",
+      "metrics": {
+        "easingAndSprings": "Linear interpolation or uniform default ease-in-out / fade-in; no mass-spring physics, no anticipation, no follow-through.",
+        "cameraAnd3dRig": "Flat 2D viewport (no perspective, no focal zoom, no parallax planes, no vector continuity across cuts).",
+        "lightingRimsGrain": "Flat 1px/2px solid borders, generic flat drop shadows or none, zero directional rim gradients, zero grain.",
+        "svgAndMorphing": "Static icons or hardcoded strokeDasharray=1000 hacks; zero path morphing.",
+        "webglAndShaders": "None (or unmoving CSS gradient backgrounds).",
+        "visualCanvasPct": [10, 35],
+        "wordCaps": "Unconstrained: 25-65+ simultaneous words (multi-sentence paragraphs, 4-7 stacked metric cards).",
+        "interruptCadenceSec": [4.0, 15.0],
+        "audioSfxMicroSync": "Silent or bare un-normalized TTS + un-ducked background music; zero frame-locked SFX.",
+        "rasterAndDeterminismRules": "Often mixes Math.random(), CSS transitions, or fractional scale() over text."
+      },
+      "canonicalTools": ["Naive LLM-prompted React/Remotion", "Basic template SaaS generators"],
+      "aiAmateurTells": ["Boxitis (nested glowing rounded divs everywhere)", "Text wall paragraphs", "Static dead air between cuts", "Split-column MonitorShell + 3 stacked dark boxes"],
+      "promotionCriteriaToNextLevel": "Replace static paragraphs with <=10-word copy, swap linear/CSS transitions for deterministic springs/ease-out, add word-timed captions and basic stagger."
+    },
+    {
+      "level": 2,
+      "id": "L2_eased_2d_motion",
+      "name": "Eased 2D Motion Graphics",
+      "summary": "Clean 2D typography and UI panels using consistent spring/bezier curves, staggered entrances, and word-timed captions, but still trapped on a flat 2D plane.",
+      "metrics": {
+        "easingAndSprings": "Deterministic Remotion spring() or GSAP power2/3.out; basic sibling staggers (40-80ms); occasional repeated translateY+opacity fatigue.",
+        "cameraAnd3dRig": "Flat 2D containers; maybe simple global 2D scale punch-ins, zero true multi-plane parallax or 3D slab depth.",
+        "lightingRimsGrain": "WCAG-safe high-contrast palettes, simple flat drop shadows, minimal/no multi-tier ambient occlusion or directional keylight.",
+        "svgAndMorphing": "Basic progress bars, simple stroke draw-ons, linear polygon interpolation; zero curved Bezier packet traversal.",
+        "webglAndShaders": "None (or fake 2D canvas radial gradients / CSS channel-shift flickers).",
+        "visualCanvasPct": [40, 60],
+        "wordCaps": "Moderate: 10-25 simultaneous non-caption words; bullet lists or compare columns still present.",
+        "interruptCadenceSec": [2.5, 4.5],
+        "audioSfxMicroSync": "Word-timestamped VO + synced captions + simple per-scene whooshes (often repetitive single sample).",
+        "rasterAndDeterminismRules": "Mostly deterministic, though often applies sinusoidal wobble or fractional scale() directly over text containers."
+      },
+      "canonicalTools": ["Remotion basic compositions", "Motion/Framer Motion 2D", "Basic GSAP timelines"],
+      "aiAmateurTells": ["Uniform translateY+opacity entrance on every shot", "Floating sinusoidal idle wobble on landed text", "Linear chord packet movement across curved SVGs", "CSS transition strings left inside Remotion components"],
+      "promotionCriteriaToNextLevel": "Enforce <=5-word headline budget, split optical 3D stage from 1.0x settled typography, add 3-plane parallax, 135deg rims + 3-tier shadows, Catmull-Rom cursor + focal zoom, and pathLength={1} Bezier flows."
+    },
+    {
+      "level": 3,
+      "id": "L3_tactile_3d_product_film",
+      "name": "Tactile 3D Product Film",
+      "summary": "World-class CSS-3D & SVG deterministic cinematography: 3-plane parallax, 135deg specular rims, Catmull-Rom cursors with focal zoom, exact Bezier B(t) streams, <=5-word overlays, and 1.0x raster-clean typography.",
+      "metrics": {
+        "easingAndSprings": "Role-specialized springs (snappyUi 520/36, heroTilt3D 180/18, cursorGlide 260/26, dollyPush 120/20) + named cubic-beziers; varied non-repeating entrances (word blur, color sweep, radial mask).",
+        "cameraAnd3dRig": "CSS perspective (1100-1400px), split-plane camera isolating 3D optical stage from 1.0x settled HUD/typography, 3-plane parallax (0.2x/0.6x/1.0x/1.3x), Screen Studio focal zoom (1.35x-2.1x), Vector Continuity Z-handoffs.",
+        "lightingRimsGrain": "135deg gradient rim borders, inner top bevels, diagonal specular sheen sweeps, 3-tier contact/ambient/bleed shadows, <=3.5% radial/texture grain.",
+        "svgAndMorphing": "Normalized pathLength={1} self-drawing SVG trajectories, exact cubic Bezier B(t) + tangent-aligned data packets with wakes and arrival sonar rings.",
+        "webglAndShaders": "CSS backdrop-filter blur, radial caustics, and SVG glows; lacks true WebGL fragment shaders, 3D mesh extrusion, or GPU Bokeh DoF.",
+        "visualCanvasPct": [75, 85],
+        "wordCaps": "Strict: <=5 headline words, <=3 kicker/node-pill words, <=2 metric tokens, <=10 simultaneous non-caption overlay words.",
+        "interruptCadenceSec": [1.8, 3.0],
+        "audioSfxMicroSync": "Word-locked VO + >=0.35s debounced event foley (clicks on clicks, pops on badges) + -16 to -14 LUFS mastering + >=23px desktop code readability.",
+        "rasterAndDeterminismRules": "100% deterministic frame math, zero Math.random(), zero CSS transitions, settled typography strictly transform: none (1.0x)."
+      },
+      "canonicalTools": ["Remotion + src/engines/cinematic/**", "HyperFrames 2D/GSAP core", "Screen Studio style pipelines"],
+      "aiAmateurTells": ["CSS-3D cardboard illusion when extreme camera rotations (>15deg) are attempted without real 3D geometry", "Fallback placeholder graphics when product screens or complex vector rigs are absent"],
+      "promotionCriteriaToNextLevel": "Add true WebGL/R3F 3D geometry & GLSL shaders (UnrealBloom, Bokeh DoF), genuine SVG path morphing (Flubber/MorphSVG/Manim), real Lottie/Rive rigged actors, and real browser/map capture baking."
+    },
+    {
+      "level": 4,
+      "id": "L4_shader_morph_physics_cinema",
+      "name": "Shader / SVG-Morph / Physics Cinema",
+      "summary": "True GPU-accelerated graphics & algorithmic morphing: Three.js/R3F 3D worlds, custom GLSL shaders, real SVG path triangulation morphs, Manim/Lottie/Rive rigged characters, and baked real-world captures.",
+      "metrics": {
+        "easingAndSprings": "Closed-form springs + multi-stage linear() detents + Manim smooth sigmoid rate_func + character acting curves (anticipation -> squash -> pose -> overshoot -> settle) with limb phase offsets.",
+        "cameraAnd3dRig": "True 3D camera matrices (Three.js PerspectiveCamera / Manim MovingCameraScene), GPU BokehPass optical Depth of Field, orbit/dive flythroughs, caused object-becomes-world morph transitions.",
+        "lightingRimsGrain": "Physically plausible PBR lighting (warm key + cool rim + environment map rotation, roughness >=0.45), UnrealBloomPass thresholded to highlights, directional capture-tier motion blur.",
+        "svgAndMorphing": "True topological path morphing (Flubber triangulation, GSAP MorphSVG curveMode, Manim TransformMatchingTex), dynamic ValueTracker/always_redraw reactive charts.",
+        "webglAndShaders": "Real GLSL vertex/fragment shaders (holographic grids, CRT/scanline chromatic dispersion, liquid/particle fields, 3D math surfaces) + Three.js/R3F <ThreeCanvas> deterministic clock.",
+        "visualCanvasPct": [85, 95],
+        "wordCaps": "Visual-first <=3-5 overlay words; mathematical symbols or direct chart annotations carried inside the visual world itself.",
+        "interruptCadenceSec": [1.5, 2.5],
+        "audioSfxMicroSync": "Peak-after-picture (+1 frame) sound alignment, rotated multi-take SFX libraries, beat-grid indexed cuts (fps * 60 / BPM), 40-190ms pre-hit move anticipation.",
+        "rasterAndDeterminismRules": "Explicit async buildReady promises (renderer.compileAsync), seeded PRNG for particle/geometry UUIDs, zero NaN shader pixels."
+      },
+      "canonicalTools": ["Remotion + @remotion/three + R3F + GLSL + Flubber/MorphSVG + Lottie", "HyperFrames + Three.js + dotLottie + Shiki + MapLibre", "ManimGL / ManimCE OpenGL", "Rive State Machines"],
+      "aiAmateurTells": ["Unseeded UUIDs or non-deterministic noise across render workers", "Bloom blowing out whole frames or NaN black-frame bugs", "Animation timing drifting from R3F useFrame instead of Remotion useCurrentFrame() / hf-seek"],
+      "promotionCriteriaToNextLevel": "Unify heterogeneous engines (3D/path-tracing + Manim/vector + real capture + rotoscope) under an automated multi-pass optical/audio critic and reference-matching loop."
+    },
+    {
+      "level": 5,
+      "id": "L5_directed_multi_engine_cinema",
+      "name": "Directed Multi-Engine Hybrid Studio Film",
+      "summary": "Production flagship cinema: multi-engine hybrid compositing (raster preview -> path-traced 3D / WebGPU, baked MapLibre/Playwright captures, Manim math, Rive/Lottie acting, rotoscope subject sandwiches) governed by beat/phoneme precision and automated frame-by-frame visual/audio critics.",
+      "metrics": {
+        "easingAndSprings": "Hybrid choreography mixing physical 3D camera inertia, 12fps tactile collage boils where earned, 60fps fluid character/UI dynamics, and sub-frame velocity motion blur.",
+        "cameraAnd3dRig": "Seamless multi-world camera continuity: live browser/map capture -> zoomed 3D hero hardware -> cutaway/exploded simulation -> rotoscope cutout text-behind-subject sandwich (30-55% occlusion).",
+        "lightingRimsGrain": "Opt-in GPU path-traced bounced light, soft area shadows & glass inter-reflections (three-gpu-pathtracer 32-64 spp, 4-6 bounces, stableNoise:true) + matched film grain & LUT grading.",
+        "svgAndMorphing": "Cross-scene object permanence ('Magic Move' carry-across where chart bar becomes terrain or clicked button becomes next world), Shiki AST code morphs, Manim/SVG theorem proofs.",
+        "webglAndShaders": "Multi-pass WebGL/WebGPU EffectComposer + GPU path tracing + deterministic frame-seek simulation pre-baked at setup.",
+        "visualCanvasPct": [85, 100],
+        "wordCaps": "Zero redundant UI labels: narrative carries through live action, direct on-mark labels, and <=3-word punchlines; zero filler text.",
+        "interruptCadenceSec": [1.2, 2.5],
+        "audioSfxMicroSync": "Exact phoneme-locked typography, stem-separated/beat-aligned music (dynamic ducking, bar-line entry/exit, silence-before-climax), bespoke multi-take foley + -14 LUFS / -1 dBTP mastering.",
+        "rasterAndDeterminismRules": "Byte-identical out-of-order seek verification (snapshot at t=4,0,4), multi-worker determinism checks, automated visual critic + pixel-delta + audio-tail QA gates."
+      },
+      "canonicalTools": ["HyperFrames Pro + Path-Traced 3D + MapLibre Bake + Shiki + RVM Matting + Framey/Cook Critic Loop", "Custom Multi-Engine Remotion + R3F + Manim + Playwright + FFmpeg Mastering + Vision Critic"],
+      "aiAmateurTells": ["Over-engineered visual effects masking weak narrative or fake product UI (HyperFrames data shows real-result films get ~10x views over effects-only pieces)"],
+      "promotionCriteriaToNextLevel": "Ceiling of current programmatic cinema; iterate via Cook-style zero-context visual critics against human studio reference reels."
+    }
+  ],
+  "aiAmateurTells": [
+    {
+      "id": "boxitis",
+      "name": "Boxitis (Div/Card Prison)",
+      "symptom": "Every headline, metric, step, or diagram node is wrapped in an opaque/glass dark rounded rectangle stacked in 2-column grids or vertical towers.",
+      "quantitativeTell": ">=3 stacked bordered boxes per beat or >35% of canvas occupied by rectangular card backgrounds.",
+      "rootCause": "LLMs fall back to web SaaS dashboard card layouts instead of spatial motion diagrams or zoomed product surfaces.",
+      "fix": "Use full-canvas 3D slabs, self-drawing SVG Bezier diagrams, or zoomed product captures; limit pills to <=3 words."
+    },
+    {
+      "id": "linear_drift",
+      "name": "Linear Drift & Flat Default Easing",
+      "symptom": "Elements translate/scale at constant speed or share the exact same ease-in-out/power2.out 0.5s curve everywhere.",
+      "quantitativeTell": "Constant frame-to-frame pixel velocity or identical cubic-bezier across entrances, exits, and camera moves.",
+      "rootCause": "Naive interpolate(frame, [0, 30], [0, 100]) or default CSS transitions without spring physics or role-based easing.",
+      "fix": "Assign springs/curves by physical role (snappyUi 520/36, heroTilt3D 180/18, sharpExit accelerate; exits 40-50% shorter than entrances)."
+    },
+    {
+      "id": "static_dead_air",
+      "name": "Static Dead Air",
+      "symptom": "All elements enter in the first 0.5s and sit frozen on screen for 4-15s while TTS finishes.",
+      "quantitativeTell": "Static hold >3.0s or zero pixel/state delta across consecutive sampled frames.",
+      "rootCause": "Voiceover exceeds visual beat count, forcing the scene to pad with nothing happening.",
+      "fix": "Tighten script (~2.2 words/s, ~19 words/scene), stagger revelations across the back half of spoken clauses, and keep interrupt cadence at 1.8-3.0s."
+    },
+    {
+      "id": "floating_idle_wobble",
+      "name": "Floating Sinusoidal Idle Wobble",
+      "symptom": "Titles, cards, and UI panels continuously bob, breathe, or tilt via Math.sin(frame) while the viewer tries to read.",
+      "quantitativeTell": "Continuous non-1.0x scale or rotate oscillation applied to text/UI wrappers after entrance settle (~frame 18 @ 60fps).",
+      "rootCause": "Prompt asks for 'keep frame alive' and AI wobbles foreground typography instead of background light/data.",
+      "fix": "Lock landed typography strictly to transform: none (1.0x); transfer continuous ambient motion outward to 0.2x/0.6x/1.3x parallax caustics, data packets, or cursors."
+    },
+    {
+      "id": "chromium_fractional_scale_blur",
+      "name": "Chromium Fractional-Scale Text Blur",
+      "symptom": "Code terminals and headlines visibly shimmer and blur during playback.",
+      "quantitativeTell": "Parent wrapper around DOM text sits at fractional scale(1.014) or <23px desktop code font size.",
+      "rootCause": "3D camera dolly or sinusoidal zoom wraps DOM typography layers directly.",
+      "fix": "Split-plane camera architecture: put 3D/scale transforms on optical media/diagram plane and render HUD/typography in an isolated 1.0x settled layer."
+    },
+    {
+      "id": "uniform_entrance_fatigue",
+      "name": "Uniform Entrance Fatigue",
+      "symptom": "Every scene and card enters via the exact same translateY(20px) + opacity 0->1.",
+      "quantitativeTell": "100% of scenes share identical entrance transform type.",
+      "rootCause": "Single reusable FadeSlideCard helper pasted into every shot.",
+      "fix": "Alternate word-by-word blur(6px)->0, color-sweep luminance shift, 3D slab tilt settle, radial iris wipes, and Vector Continuity Z-pushes."
+    },
+    {
+      "id": "stubbed_shader_or_lottie_theater",
+      "name": "Stubbed Shader / Morph / Lottie Theater",
+      "symptom": "Files named Shaders.tsx, GlassRefractionShader.tsx, VectorMorphEngine.tsx, or DeterministicLottiePlayer.tsx actually render simple 2D canvas gradients, modulo straight-line polygons, or hardcoded fallback SVGs.",
+      "quantitativeTell": "Zero WebGL context / GLSL compilation, zero Lottie JSON layer parsing, zero Bezier triangulation dependencies in package.json.",
+      "rootCause": "LLM scaffolds impressive-sounding module names without installing or wiring Three.js/R3F/Flubber/Lottie engines.",
+      "fix": "Install real deterministic dependencies (@remotion/three, three, flubber, lottie-web/dotlottie) or mark placeholders honestly until implemented."
+    },
+    {
+      "id": "caption_layout_jitter",
+      "name": "Caption Horizontal Reflow Jitter",
+      "symptom": "Entire caption line jitters left/right every time the active spoken word changes.",
+      "quantitativeTell": "Active word uses larger fontWeight (e.g. 500->800) or transform: scale(1.06) inside a flex-wrapped text flow.",
+      "rootCause": "Highlighting spoken words by altering glyph metrics/advance width.",
+      "fix": "Lock fontWeight identical between spoken and unspoken words; highlight via color + subtle pill background only."
+    },
+    {
+      "id": "h264_compression_banding_loss",
+      "name": "H.264 Gradient Banding & Vanishing 5% Accents",
+      "symptom": "Dark full-screen linear gradients show ugly blocky contour bands and subtle 5% accent glows disappear completely after MP4 export.",
+      "quantitativeTell": "Full-screen linear-gradient on dark ground or accent alpha <=0.05 before H.264 yuv420p encoding.",
+      "rootCause": "8-bit 4:2:0 chroma subsampling crushes subtle dark gradients and ultra-low opacity tints.",
+      "fix": "Use radial local glows + <=3.5% grain over solid dark fills; keep atmospheric accents at 15-25% opacity and focal elements at full saturation."
+    },
+    {
+      "id": "safe_zone_ui_collision",
+      "name": "Vertical Platform Safe-Zone Collision",
+      "symptom": "Captions or CTAs get covered by YouTube Shorts/Reels/TikTok descriptions, handles, or right-side Like/Share buttons.",
+      "quantitativeTell": "Text placed in bottom 420-590px, top 168-220px, or right 150-180px of a 1080x1920 frame.",
+      "rootCause": "Center-bottom web caption defaults or squeezed 16:9 exports.",
+      "fix": "Enforce 1080x1920 universal safe box (860x1280 centered) and restack landscape scenes into vertical sequences."
+    }
+  ],
+  "repoCurrentBaseline": {
+    "packageJsonEngineCheck": {
+      "installedCore": ["remotion ^4.0.0", "@remotion/cli ^4.0.0", "@remotion/media-utils ^4.0.543", "playwright ^1.65.1", "edge-tts-universal ^1.4.0", "ffmpeg-static ^5.3.0"],
+      "missingLevel4Dependencies": ["three / @react-three/fiber / @remotion/three", "gsap", "flubber", "lottie-web / @lottiefiles/dotlottie-web", "@rive-app/canvas", "shiki"]
+    },
+    "layerGrades": [
+      {
+        "target": "src/engines/cinematic/** + src/engines/shots/CinematicShots.tsx",
+        "maturityLevel": 3,
+        "notes": "Genuine Level 3 deterministic engine: 3-plane parallax (0.2x/0.6x/1.3x), split-plane 1.0x HUD vs 3D perspective stage, 135deg specular rims, 3-tier shadows, Catmull-Rom cursor + click ripples, pathLength=1 exact Bezier B(t) packet streams, <=5w headline enforcement."
+      },
+      {
+        "target": "src/compositions/WordTimedEditorialProof.tsx + BrandThemeSolver",
+        "maturityLevel": 2.5,
+        "notes": "Strong Level 2+ typography/audio timing (WCAG solver, word-locked cues, >=0.35s SFX debounce), but older shots lack 3D stage and some timelines pack dense bullets."
+      },
+      {
+        "target": "src/compositions/sprint1_slate/ + HybridProofShort.tsx (per WORLD_ANIMATION_BIBLE.md)",
+        "maturityLevel": 1.5,
+        "notes": "Legacy L1-L2 patterns: rigid 2-column boxitis, 45-65 word overlays, 7-card beat towers, zoomScale: 1.0, fractional scale on text cards."
+      },
+      {
+        "target": "src/engines/visual/Shaders.tsx + GlassRefractionShader.tsx + DepthParallaxStage.tsx",
+        "maturityLevel": 1.5,
+        "notes": "Stubbed/anti-pattern implementations: PlasmaAuraShader uses 2D canvas radial gradients (no WebGL/GLSL); GlassRefractionShader flashes RGB drop-shadows every 3rd frame; DepthParallaxStage uses prohibited CSS transition and sinusoidal text wobble."
+      },
+      {
+        "target": "src/engines/vector/VectorMorphEngine.tsx + DeterministicLottiePlayer.tsx",
+        "maturityLevel": 1.5,
+        "notes": "Stubbed L4 interfaces: VectorMorphEngine does naive modulo straight-line polygon L-segments (no Bezier/Flubber morphing); DeterministicLottiePlayer ignores animationData.layers and renders a static fallback star/circle SVG."
+      }
+    ]
+  }
+}

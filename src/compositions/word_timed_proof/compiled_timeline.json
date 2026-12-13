@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceShots": "src/compositions/word_timed_proof/shots.json",
+  "sourceWords": "public/audio/word_timed_proof/vo_tight.words.json",
+  "fps": 30,
+  "totalFrames": 630,
+  "totalDurationSec": 21,
+  "shots": [
+    {
+      "id": "hook_strike",
+      "kind": "strike-flip",
+      "at": "Most code videos",
+      "sfxRole": "slam",
+      "cues": {
+        "strikeAt": "guess frame",
+        "flipAt": "numbers"
+      },
+      "props": {
+        "kicker": "Audio-First Editing",
+        "oldText": "Guess Frames & Static Card Stacks",
+        "newText": "Lock Every Visual to the Spoken Word",
+        "accentWords": [
+          "Spoken",
+          "Word"
+        ]
+      },
+      "index": 0,
+      "startSec": 0,
+      "endSec": 4.166,
+      "fromFrame": 0,
+      "durationInFrames": 125,
+      "resolvedCues": {
+        "strikeAt": 35,
+        "flipAt": 52
+      }
+    },
+    {
+      "id": "metaphor_compare",
+      "kind": "compare",
+      "at": "REA aligns",
+      "sfxRole": "reveal",
+      "cues": {
+        "rightAt": 14
+      },
+      "props": {
+        "kicker": "Architecture Shift",
+        "headline": "Paragraph Boxes vs. Visual Metaphors",
+        "leftTitle": "Blind Timers",
+        "leftTag": "Legacy",
+        "leftItems": [
+          "Hardcoded frame guesses drift on script edits",
+          "Dense multi-line cards hide key proof",
+          "50-frame timer chimes clash with voice"
+        ],
+        "rightTitle": "Word-Timed Engine",
+        "rightTag": "REA v2.5",
+        "rightItems": [
+          "WordBoundary anchors snap every cut cleanly",
+          "13 responsive metaphors adapt to 16:9 & 9:16",
+          "Rotating SFX debounced >= 0.35s below VO"
+        ]
+      },
+      "index": 1,
+      "startSec": 4.166,
+      "endSec": 7.876,
+      "fromFrame": 125,
+      "durationInFrames": 111,
+      "resolvedCues": {
+        "rightAt": 14
+      }
+    },
+    {
+      "id": "theme_solver",
+      "kind": "pick-list",
+      "at": "Warm editorial",
+      "sfxRole": "pop",
+      "cues": {
+        "pickAt": "contrast checked"
+      },
+      "extraSfx": [
+        {
+          "at": "contrast checked",
+          "role": "switch"
+        }
+      ],
+      "props": {
+        "kicker": "WCAG Theme Solver",
+        "headline": "Mathematical Contrast Across Any Palette",
+        "pickedIndex": 0,
+        "options": [
+          {
+            "title": "Editorial Cream (#F5F4EE)",
+            "detail": "Warm paper ink 16.26:1 & darkened gold accents"
+          },
+          {
+            "title": "Dark Obsidian (#0B1120)",
+            "detail": "Slate surface with sky highlights"
+          },
+          {
+            "title": "Swiss Blueprint (#F4F6FA)",
+            "detail": "Technical drafting cobalt tokens"
+          },
+          {
+            "title": "Cyber Night (#050811)",
+            "detail": "High-contrast void obsidian + cyan"
+          }
+        ]
+      },
+      "index": 2,
+      "startSec": 7.876,
+      "endSec": 11.982,
+      "fromFrame": 236,
+      "durationInFrames": 123,
+      "resolvedCues": {
+        "pickAt": 78
+      }
+    },
+    {
+      "id": "pipeline_roadmap",
+      "kind": "roadmap",
+      "at": "Every strike",
+      "sfxRole": "swipe",
+      "props": {
+        "kicker": "Production Flow",
+        "headline": "Four Deterministic Stages, Zero Guesswork",
+        "activeStepIndex": 2,
+        "steps": [
+          {
+            "title": "Brand Grill",
+            "subtitle": "brand/design.json",
+            "done": true
+          },
+          {
+            "title": "WordBoundary",
+            "subtitle": "rea words --tighten",
+            "done": true
+          },
+          {
+            "title": "Shot Compiler",
+            "subtitle": "at=\"phrase\" anchor",
+            "done": false
+          },
+          {
+            "title": "Contact Sheet",
+            "subtitle": "rea storyboard gate",
+            "done": false
+          }
+        ]
+      },
+      "index": 3,
+      "startSec": 11.982,
+      "endSec": 13.745,
+      "fromFrame": 359,
+      "durationInFrames": 53,
+      "resolvedCues": {}
+    },
+    {
+      "id": "zero_cost_receipt",
+      "kind": "receipt",
+      "at": "receipt",
+      "sfxRole": "reveal",
+      "cues": {
+        "stampAt": "terminal check"
+      },
+      "extraSfx": [
+        {
+          "at": "terminal check",
+          "role": "stamp"
+        }
+      ],
+      "props": {
+        "kicker": "Local-First Stack",
+        "title": "REA Pipeline Stack Cost",
+        "items": [
+          {
+            "label": "Edge TTS WordBoundary",
+            "price": "$0.00"
+          },
+          {
+            "label": "Bundled FFmpeg (-14 LUFS)",
+            "price": "$0.00"
+          },
+          {
+            "label": "13 Metaphor Components",
+            "price": "$0.00"
+          },
+          {
+            "label": "WCAG Contrast & Polish Lint",
+            "price": "$0.00"
+          }
+        ],
+        "totalLabel": "TOTAL API COST",
+        "totalPrice": "$0.00",
+        "stampText": "LOCAL FREE"
+      },
+      "index": 4,
+      "startSec": 13.745,
+      "endSec": 15.219,
+      "fromFrame": 412,
+      "durationInFrames": 45,
+      "resolvedCues": {
+        "stampAt": 24
+      }
+    },
+    {
+      "id": "terminal_checks",
+      "kind": "terminal",
+      "at": "snaps onto",
+      "sfxRole": "switch",
+      "props": {
+        "kicker": "Reproducible CLI",
+        "headline": "Verified Diagnostics, Not Hardcoded Passes",
+        "command": "rea brand audit && rea sync-upstream",
+        "lines": [
+          {
+            "text": "[PASS] Body Ink on Cream Canvas: 16.26:1 (min 7:1)",
+            "tone": "success"
+          },
+          {
+            "text": "[PASS] Scanned 350+ TS/TSX files: 0 Math.random() render calls",
+            "tone": "success"
+          },
+          {
+            "text": "[PASS] Debounced SFX spacing enforced >= 0.35s",
+            "tone": "accent"
+          }
+        ]
+      },
+      "index": 5,
+      "startSec": 15.219,
+      "endSec": 17.301,
+      "fromFrame": 457,
+      "durationInFrames": 62,
+      "resolvedCues": {}
+    },
+    {
+      "id": "storyboard_tracks",
+      "kind": "tracks",
+      "at": "storyboard sheet",
+      "sfxRole": "success",
+      "props": {
+        "kicker": "Pre-Render Verification",
+        "headline": "Inspect Every Cut Before Full Render",
+        "tracks": [
+          {
+            "name": "VO (Tightened -14 LUFS)",
+            "role": "vo",
+            "blocks": [
+              {
+                "startPct": 4,
+                "widthPct": 22,
+                "label": "Hook"
+              },
+              {
+                "startPct": 28,
+                "widthPct": 25,
+                "label": "Compare + Theme"
+              },
+              {
+                "startPct": 55,
+                "widthPct": 41,
+                "label": "Metaphors + Verify"
+              }
+            ]
+          },
+          {
+            "name": "SFX (Debounced >=0.35s)",
+            "role": "sfx",
+            "blocks": [
+              {
+                "startPct": 4,
+                "widthPct": 7,
+                "label": "slam"
+              },
+              {
+                "startPct": 28,
+                "widthPct": 8,
+                "label": "reveal"
+              },
+              {
+                "startPct": 55,
+                "widthPct": 7,
+                "label": "swipe"
+              },
+              {
+                "startPct": 76,
+                "widthPct": 8,
+                "label": "switch"
+              },
+              {
+                "startPct": 88,
+                "widthPct": 8,
+                "label": "open"
+              }
+            ]
+          },
+          {
+            "name": "SHOTS (Word-Locked)",
+            "role": "visual",
+            "blocks": [
+              {
+                "startPct": 4,
+                "widthPct": 22,
+                "label": "strike-flip"
+              },
+              {
+                "startPct": 28,
+                "widthPct": 16,
+                "label": "compare"
+              },
+              {
+                "startPct": 45,
+                "widthPct": 16,
+                "label": "pick-list"
+              },
+              {
+                "startPct": 62,
+                "widthPct": 14,
+                "label": "roadmap"
+              },
+              {
+                "startPct": 77,
+                "widthPct": 19,
+                "label": "terminal + tracks"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 6,
+      "startSec": 17.301,
+      "endSec": 21.007,
+      "fromFrame": 519,
+      "durationInFrames": 111,
+      "resolvedCues": {}
+    }
+  ],
+  "sfx": [
+    {
+      "id": "hook_strike_entry",
+      "role": "slam",
+      "asset": "sfx/library/impact_thud.wav",
+      "sec": 0,
+      "frame": 0,
+      "volume": 0.32,
+      "label": "Shot 1 (strike-flip)"
+    },
+    {
+      "id": "metaphor_compare_entry",
+      "role": "reveal",
+      "asset": "sfx/library/paper_slide.wav",
+      "sec": 4.166,
+      "frame": 125,
+      "volume": 0.32,
+      "label": "Shot 2 (compare)"
+    },
+    {
+      "id": "theme_solver_entry",
+      "role": "pop",
+      "asset": "sfx/library/ui_card_pop.wav",
+      "sec": 7.876,
+      "frame": 236,
+      "volume": 0.32,
+      "label": "Shot 3 (pick-list)"
+    },
+    {
+      "id": "theme_solver_switch_3",
+      "role": "switch",
+      "asset": "sfx/library/ui_toggle_switch.wav",
+      "sec": 10.461,
+      "frame": 314,
+      "volume": 0.32,
+      "label": "contrast checked"
+    },
+    {
+      "id": "pipeline_roadmap_entry",
+      "role": "swipe",
+      "asset": "sfx/library/ui_swipe_click.wav",
+      "sec": 11.982,
+      "frame": 359,
+      "volume": 0.32,
+      "label": "Shot 4 (roadmap)"
+    },
+    {
+      "id": "zero_cost_receipt_entry",
+      "role": "reveal",
+      "asset": "sfx/library/whoosh_subtle.wav",
+      "sec": 13.745,
+      "frame": 412,
+      "volume": 0.32,
+      "label": "Shot 5 (receipt)"
+    },
+    {
+      "id": "zero_cost_receipt_stamp_6",
+      "role": "stamp",
+      "asset": "sfx/library/stamp_press.wav",
+      "sec": 14.561,
+      "frame": 437,
+      "volume": 0.32,
+      "label": "terminal check"
+    },
+    {
+      "id": "terminal_checks_entry",
+      "role": "switch",
+      "asset": "sfx/library/ui_tab_switch.wav",
+      "sec": 15.219,
+      "frame": 457,
+      "volume": 0.32,
+      "label": "Shot 6 (terminal)"
+    },
+    {
+      "id": "storyboard_tracks_entry",
+      "role": "success",
+      "asset": "sfx/library/ui_modal_open.wav",
+      "sec": 17.301,
+      "frame": 519,
+      "volume": 0.32,
+      "label": "Shot 7 (tracks)"
+    }
+  ]
+}

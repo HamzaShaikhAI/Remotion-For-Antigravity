@@ -1,0 +1,530 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceShots": "src/compositions/cinematic_visual/shots.json",
+  "sourceWords": "public/audio/cinematic_visual/vo_tight.words.json",
+  "fps": 30,
+  "totalFrames": 838,
+  "totalDurationSec": 27.933,
+  "shots": [
+    {
+      "id": "hook_hero_3d",
+      "kind": "hero-3d-ui",
+      "at": "Flat slide",
+      "sfxRole": "slam",
+      "cues": {
+        "clickAt": "kill viewer"
+      },
+      "extraSfx": [
+        {
+          "at": "kill viewer",
+          "role": "pop"
+        }
+      ],
+      "props": {
+        "kicker": "01 / HOOK",
+        "headline": "Ditch Flat Cards",
+        "accentWords": [
+          "Flat"
+        ],
+        "contentMode": "studio-ui",
+        "windowTitle": "rea-studio.tsx",
+        "statusBadge": "LIVE 60FPS",
+        "ctaLabel": "Enable 3D Rig",
+        "backdropVariant": "caustic-prism",
+        "floatingChips": [
+          {
+            "label": "60FPS GPU",
+            "anchor": "top-right",
+            "tone": "accent"
+          },
+          {
+            "label": "ZERO JITTER",
+            "anchor": "bottom-left",
+            "tone": "success"
+          }
+        ]
+      },
+      "index": 0,
+      "startSec": 0,
+      "endSec": 2.89,
+      "fromFrame": 0,
+      "durationInFrames": 87,
+      "resolvedCues": {
+        "clickAt": 35
+      }
+    },
+    {
+      "id": "camera_dolly_focus",
+      "kind": "cinematic-focus",
+      "at": "Real launch",
+      "sfxRole": "reveal",
+      "cues": {
+        "focusAt": "3D depth"
+      },
+      "extraSfx": [
+        {
+          "at": "3D depth",
+          "role": "pop"
+        }
+      ],
+      "props": {
+        "kicker": "02 / CAMERA",
+        "headline": "Dolly Camera Depth",
+        "accentWords": [
+          "Camera",
+          "Depth"
+        ],
+        "rigPreset": "screen-studio",
+        "sceneMode": "inspector",
+        "backdropVariant": "orbital-blueprint",
+        "badge": "1.34x FOCUS"
+      },
+      "index": 1,
+      "startSec": 2.89,
+      "endSec": 6.51,
+      "fromFrame": 87,
+      "durationInFrames": 108,
+      "resolvedCues": {
+        "focusAt": 46
+      }
+    },
+    {
+      "id": "packet_flow_stream",
+      "kind": "data-flow-stream",
+      "at": "Every spoken",
+      "sfxRole": "swipe",
+      "cues": {
+        "surgeAt": "live packets"
+      },
+      "extraSfx": [
+        {
+          "at": "live packets",
+          "role": "switch"
+        }
+      ],
+      "props": {
+        "kicker": "03 / FLOW",
+        "headline": "Word-Locked Streams",
+        "accentWords": [
+          "Streams"
+        ],
+        "diagramTitle": "WORD STREAM",
+        "backdropVariant": "caustic-prism",
+        "nodes": [
+          {
+            "id": "script",
+            "label": "Script",
+            "sublabel": "voice.txt",
+            "icon": "01",
+            "tone": "accent"
+          },
+          {
+            "id": "words",
+            "label": "Word Sync",
+            "sublabel": "exact ms",
+            "icon": "02",
+            "tone": "success"
+          },
+          {
+            "id": "camera",
+            "label": "Camera",
+            "sublabel": "3D focus",
+            "icon": "03",
+            "tone": "accent"
+          },
+          {
+            "id": "gpu",
+            "label": "60fps Out",
+            "sublabel": "crisp PNG",
+            "icon": "04",
+            "tone": "success"
+          }
+        ],
+        "edges": [
+          {
+            "from": "script",
+            "to": "words",
+            "label": "WordSync"
+          },
+          {
+            "from": "words",
+            "to": "camera",
+            "label": "Cue Anchor"
+          },
+          {
+            "from": "camera",
+            "to": "gpu",
+            "label": "60fps Out"
+          }
+        ]
+      },
+      "index": 2,
+      "startSec": 6.51,
+      "endSec": 10.106,
+      "fromFrame": 195,
+      "durationInFrames": 108,
+      "resolvedCues": {
+        "surgeAt": 43
+      }
+    },
+    {
+      "id": "visual_ratio_orb",
+      "kind": "kinetic-metric-orb",
+      "at": "Keep eighty",
+      "sfxRole": "pop",
+      "cues": {
+        "lockAt": "visual stage"
+      },
+      "extraSfx": [
+        {
+          "at": "zero cluttered",
+          "role": "stamp"
+        }
+      ],
+      "props": {
+        "kicker": "04 / RATIO",
+        "headline": "Visual First Stage",
+        "accentWords": [
+          "Visual"
+        ],
+        "value": 82,
+        "max": 100,
+        "unit": "%",
+        "metricLabel": "VISUAL CANVAS",
+        "statusTag": "ZERO BULLETS",
+        "tone": "accent",
+        "mode": "orb",
+        "backdropVariant": "orbital-blueprint"
+      },
+      "index": 3,
+      "startSec": 10.106,
+      "endSec": 13.475,
+      "fromFrame": 303,
+      "durationInFrames": 101,
+      "resolvedCues": {
+        "lockAt": 27
+      }
+    },
+    {
+      "id": "spring_beats_bars",
+      "kind": "kinetic-metric-orb",
+      "at": "Smooth spring",
+      "sfxRole": "reveal",
+      "cues": {
+        "lockAt": "static decks"
+      },
+      "props": {
+        "kicker": "05 / PHYSICS",
+        "headline": "Spring Beats Flat",
+        "accentWords": [
+          "Spring"
+        ],
+        "value": 98,
+        "max": 100,
+        "unit": "%",
+        "metricLabel": "SPRING SCORE",
+        "statusTag": "OVERSHOOT SET",
+        "tone": "success",
+        "mode": "orb-bars",
+        "backdropVariant": "studio-grid",
+        "telemetryBars": [
+          {
+            "label": "Spring 3D",
+            "value": 98,
+            "unit": "%",
+            "highlight": true
+          },
+          {
+            "label": "Dolly Push",
+            "value": 94,
+            "unit": "%",
+            "highlight": true
+          },
+          {
+            "label": "Static Card",
+            "value": 18,
+            "unit": "%",
+            "highlight": false
+          }
+        ]
+      },
+      "index": 4,
+      "startSec": 13.475,
+      "endSec": 16.706,
+      "fromFrame": 404,
+      "durationInFrames": 97,
+      "resolvedCues": {
+        "lockAt": 51
+      }
+    },
+    {
+      "id": "cursor_code_spotlight",
+      "kind": "hero-3d-ui",
+      "at": "Interactive cursor",
+      "sfxRole": "swipe",
+      "cues": {
+        "clickAt": "pull viewers"
+      },
+      "extraSfx": [
+        {
+          "at": "pull viewers",
+          "role": "switch"
+        }
+      ],
+      "props": {
+        "kicker": "06 / SPOTLIGHT",
+        "headline": "Cursor Code Focus",
+        "accentWords": [
+          "Cursor",
+          "Focus"
+        ],
+        "contentMode": "code",
+        "windowTitle": "CinematicCameraStage.tsx",
+        "statusBadge": "1.48x ZOOM",
+        "backdropVariant": "studio-grid",
+        "floatingChips": [
+          {
+            "label": "CATMULL-ROM",
+            "anchor": "top-right",
+            "tone": "accent"
+          },
+          {
+            "label": "RACK FOCUS",
+            "anchor": "bottom-right",
+            "tone": "success"
+          }
+        ]
+      },
+      "index": 5,
+      "startSec": 16.706,
+      "endSec": 20.085,
+      "fromFrame": 501,
+      "durationInFrames": 102,
+      "resolvedCues": {
+        "clickAt": 51
+      }
+    },
+    {
+      "id": "wcag_settled_ink",
+      "kind": "kinetic-metric-orb",
+      "at": "Crisp settled",
+      "sfxRole": "pop",
+      "cues": {
+        "lockAt": "contrast"
+      },
+      "props": {
+        "kicker": "07 / RASTER",
+        "headline": "Crisp Settled Ink",
+        "accentWords": [
+          "Crisp"
+        ],
+        "value": 16.2,
+        "max": 21,
+        "decimals": 1,
+        "unit": ":1",
+        "metricLabel": "WCAG CONTRAST",
+        "statusTag": "1.0x LOCK",
+        "tone": "success",
+        "mode": "orb",
+        "backdropVariant": "minimal-silk"
+      },
+      "index": 6,
+      "startSec": 20.085,
+      "endSec": 22.76,
+      "fromFrame": 603,
+      "durationInFrames": 80,
+      "resolvedCues": {
+        "lockAt": 54
+      }
+    },
+    {
+      "id": "debounced_audio_gate",
+      "kind": "kinetic-metric-orb",
+      "at": "motion",
+      "sfxRole": "switch",
+      "cues": {
+        "lockAt": "debounced"
+      },
+      "props": {
+        "kicker": "08 / AUDIO",
+        "headline": "Debounced Sound Gate",
+        "accentWords": [
+          "Debounced"
+        ],
+        "value": 350,
+        "max": 500,
+        "unit": "ms",
+        "metricLabel": "MIN SFX GAP",
+        "statusTag": "0.35s GUARD",
+        "tone": "accent",
+        "mode": "waveform-gauge",
+        "backdropVariant": "caustic-prism"
+      },
+      "index": 7,
+      "startSec": 22.76,
+      "endSec": 24.917,
+      "fromFrame": 683,
+      "durationInFrames": 65,
+      "resolvedCues": {
+        "lockAt": 25
+      }
+    },
+    {
+      "id": "ship_one_command",
+      "kind": "cinematic-focus",
+      "at": "Ship",
+      "sfxRole": "success",
+      "cues": {
+        "focusAt": "one command"
+      },
+      "props": {
+        "kicker": "09 / SHIP",
+        "headline": "Ship Visual Films",
+        "accentWords": [
+          "Visual"
+        ],
+        "rigPreset": "apple-dolly",
+        "sceneMode": "terminal",
+        "backdropVariant": "orbital-blueprint",
+        "command": "rea render CinematicVisual --png",
+        "badge": "60FPS READY"
+      },
+      "index": 8,
+      "startSec": 24.917,
+      "endSec": 27.917,
+      "fromFrame": 748,
+      "durationInFrames": 90,
+      "resolvedCues": {
+        "focusAt": 44
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "hook_hero_3d_entry",
+      "role": "slam",
+      "asset": "sfx/library/impact_thud.wav",
+      "sec": 0,
+      "frame": 0,
+      "volume": 0.32,
+      "label": "Shot 1 (hero-3d-ui)"
+    },
+    {
+      "id": "hook_hero_3d_pop_1",
+      "role": "pop",
+      "asset": "sfx/library/ui_card_pop.wav",
+      "sec": 1.163,
+      "frame": 35,
+      "volume": 0.32,
+      "label": "kill viewer"
+    },
+    {
+      "id": "camera_dolly_focus_entry",
+      "role": "reveal",
+      "asset": "sfx/library/paper_slide.wav",
+      "sec": 2.89,
+      "frame": 87,
+      "volume": 0.32,
+      "label": "Shot 2 (cinematic-focus)"
+    },
+    {
+      "id": "camera_dolly_focus_pop_3",
+      "role": "pop",
+      "asset": "sfx/library/ui_soft_tap.wav",
+      "sec": 4.42,
+      "frame": 133,
+      "volume": 0.32,
+      "label": "3D depth"
+    },
+    {
+      "id": "packet_flow_stream_entry",
+      "role": "swipe",
+      "asset": "sfx/library/ui_swipe_click.wav",
+      "sec": 6.51,
+      "frame": 195,
+      "volume": 0.32,
+      "label": "Shot 3 (data-flow-stream)"
+    },
+    {
+      "id": "packet_flow_stream_switch_5",
+      "role": "switch",
+      "asset": "sfx/library/ui_toggle_switch.wav",
+      "sec": 7.958,
+      "frame": 239,
+      "volume": 0.32,
+      "label": "live packets"
+    },
+    {
+      "id": "visual_ratio_orb_entry",
+      "role": "pop",
+      "asset": "sfx/library/cork_pop.wav",
+      "sec": 10.106,
+      "frame": 303,
+      "volume": 0.32,
+      "label": "Shot 4 (kinetic-metric-orb)"
+    },
+    {
+      "id": "visual_ratio_orb_stamp_7",
+      "role": "stamp",
+      "asset": "sfx/library/stamp_press.wav",
+      "sec": 11.985,
+      "frame": 360,
+      "volume": 0.32,
+      "label": "zero cluttered"
+    },
+    {
+      "id": "spring_beats_bars_entry",
+      "role": "reveal",
+      "asset": "sfx/library/whoosh_subtle.wav",
+      "sec": 13.475,
+      "frame": 404,
+      "volume": 0.32,
+      "label": "Shot 5 (kinetic-metric-orb)"
+    },
+    {
+      "id": "cursor_code_spotlight_entry",
+      "role": "swipe",
+      "asset": "sfx/library/whoosh_fast.wav",
+      "sec": 16.706,
+      "frame": 501,
+      "volume": 0.32,
+      "label": "Shot 6 (hero-3d-ui)"
+    },
+    {
+      "id": "cursor_code_spotlight_switch_10",
+      "role": "switch",
+      "asset": "sfx/library/ui_tab_switch.wav",
+      "sec": 18.395,
+      "frame": 552,
+      "volume": 0.32,
+      "label": "pull viewers"
+    },
+    {
+      "id": "wcag_settled_ink_entry",
+      "role": "pop",
+      "asset": "sfx/library/ui_card_pop.wav",
+      "sec": 20.085,
+      "frame": 603,
+      "volume": 0.32,
+      "label": "Shot 7 (kinetic-metric-orb)"
+    },
+    {
+      "id": "debounced_audio_gate_entry",
+      "role": "switch",
+      "asset": "sfx/library/ui_menu_select.wav",
+      "sec": 22.76,
+      "frame": 683,
+      "volume": 0.32,
+      "label": "Shot 8 (kinetic-metric-orb)"
+    },
+    {
+      "id": "ship_one_command_entry",
+      "role": "success",
+      "asset": "sfx/library/ui_modal_open.wav",
+      "sec": 24.917,
+      "frame": 748,
+      "volume": 0.32,
+      "label": "Shot 9 (cinematic-focus)"
+    }
+  ]
+}

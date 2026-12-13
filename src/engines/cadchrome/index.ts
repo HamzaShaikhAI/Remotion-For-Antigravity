@@ -4,7 +4,7 @@
  * liquid-metal chrome reflections, and 3D industrial brand lockups.
  */
 
-export * from './types.ts';
-export * from './CadTechnicalBlueprint.tsx';
-export * from './LiquidChromeEmblem.tsx';
-export * from './BrandLockup.tsx';
+export * from './types';
+export * from './CadTechnicalBlueprint';
+export * from './LiquidChromeEmblem';
+export * from './BrandLockup';

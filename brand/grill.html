@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>REA Interactive Brand Design Grill</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #101216; color: #f5f5f4; display: grid; grid-template-columns: 380px 1fr; min-height: 100vh; }
+  aside { padding: 24px; border-right: 1px solid #27272a; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+  main { padding: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: background 200ms ease; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+  label { font-size: 12px; color: #a1a1aa; display: block; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button.choice { background: #18181b; color: #e4e4e7; border: 1px solid #3f3f46; border-radius: 10px; padding: 10px; cursor: pointer; text-align: left; font-size: 13px; }
+  button.choice.active { border-color: #f59e0b; background: #27272a; }
+  input[type="color"] { width: 100%; height: 36px; border: 1px solid #3f3f46; border-radius: 8px; background: transparent; cursor: pointer; }
+  input[type="text"], select { width: 100%; padding: 8px 10px; background: #18181b; color: #fff; border: 1px solid #3f3f46; border-radius: 8px; font-size: 13px; }
+  .stage { width: 100%; max-width: 860px; aspect-ratio: 16/9; border-radius: 18px; padding: 40px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { padding: 20px; border-radius: 14px; }
+  pre { background: #09090b; border: 1px solid #27272a; padding: 12px; border-radius: 10px; font-size: 11px; max-height: 180px; overflow: auto; color: #cbd5e1; }
+  .copy-btn { background: #eab308; color: #111; border: none; border-radius: 10px; padding: 12px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>REA Brand Design Grill</h1>
+  <div><label>Brand / Channel Name</label><input id="brandName" type="text" value="REA Studio" /></div>
+  <div>
+    <label>Visual Direction Preset</label>
+    <div class="grid" id="presetGrid"></div>
+  </div>
+  <div class="grid">
+    <div><label>Canvas BG</label><input id="bgPicker" type="color" /></div>
+    <div><label>Accent</label><input id="accentPicker" type="color" /></div>
+  </div>
+  <div>
+    <label>Aspect Ratio Target</label>
+    <select id="ratioSelect">
+      <option value="16:9">16:9 Landscape (YouTube)</option>
+      <option value="9:16">9:16 Vertical (Shorts / Reels)</option>
+      <option value="1:1">1:1 Square</option>
+    </select>
+  </div>
+  <button class="copy-btn" id="copyBtn">Copy brand/design.json</button>
+  <pre id="jsonOut"></pre>
+</aside>
+<main>
+  <div class="stage" id="stagePreview">
+    <div>
+      <div id="pill" style="display:inline-block;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0.06em;">WORD-TIMED SHOT ENGINE</div>
+      <h2 id="headline" style="font-size:44px;margin:16px 0 8px;line-height:1.08;">Zero Guesswork.<br/><span id="accentSpan">Frame-Locked Polish.</span></h2>
+      <p id="sub" style="font-size:18px;margin:0;max-width:560px;">Contrast-audited tokens derived mathematically from your chosen canvas and ink.</p>
+    </div>
+    <div class="cards">
+      <div class="card" id="cardLeft"><strong>Before: Static Box</strong><div style="font-size:14px;margin-top:6px;opacity:0.75;">Paragraph walls &amp; blind timer bells.</div></div>
+      <div class="card" id="cardRight"><strong>After: Metaphor Shots</strong><div style="font-size:14px;margin-top:6px;opacity:0.75;">Cue-snapped diagrams &amp; clean spacing.</div></div>
+    </div>
+  </div>
+</main>
+<script>
+const PRESETS = {
+  "editorialCream": {
+    "id": "editorialCream",
+    "name": "Warm Editorial Cream",
+    "isDark": false,
+    "palette": {
+      "bg": "#F5F4EE",
+      "surface": "#FCFBF7",
+      "ink": "#181715",
+      "inkMuted": "#57534A",
+      "accent": "#C4911C",
+      "accentSecondary": "#8A5F04",
+      "success": "#15803D",
+      "danger": "#B91C1C",
+      "warn": "#B45309",
+      "terminalBg": "#12151C",
+      "terminalInk": "#F4F4F0"
+    },
+    "typography": {
+      "headingFont": "'Playfair Display', 'Georgia', serif",
+      "bodyFont": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+      "monoFont": "'JetBrains Mono', 'Fira Code', monospace",
+      "headingWeight": 800,
+      "bodyWeight": 500
+    },
+    "radii": {
+      "card": 16,
+      "pill": 999,
+      "window": 14
+    }
+  },
+  "darkObsidian": {
+    "id": "darkObsidian",
+    "name": "Obsidian Studio Slate",
+    "isDark": true,
+    "palette": {
+      "bg": "#0B1120",
+      "surface": "#111827",
+      "ink": "#F8FAFC",
+      "inkMuted": "#94A3B8",
+      "accent": "#38BDF8",
+      "accentSecondary": "#0EA5E9",
+      "success": "#22C55E",
+      "danger": "#F43F5E",
+      "warn": "#F59E0B",
+      "terminalBg": "#060913",
+      "terminalInk": "#E2E8F0"
+    },
+    "typography": {
+      "headingFont": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+      "bodyFont": "'Inter', -apple-system, sans-serif",
+      "monoFont": "'JetBrains Mono', 'Fira Code', monospace",
+      "headingWeight": 800,
+      "bodyWeight": 500
+    },
+    "radii": {
+      "card": 16,
+      "pill": 999,
+      "window": 14
+    }
+  },
+  "swissBlueprint": {
+    "id": "swissBlueprint",
+    "name": "Swiss CAD Blueprint",
+    "isDark": false,
+    "palette": {
+      "bg": "#F4F6FA",
+      "surface": "#FFFFFF",
+      "ink": "#0F172A",
+      "inkMuted": "#475569",
+      "accent": "#2563EB",
+      "accentSecondary": "#1D4ED8",
+      "success": "#15803D",
+      "danger": "#DC2626",
+      "warn": "#D97706",
+      "terminalBg": "#0B1120",
+      "terminalInk": "#F1F5F9"
+    },
+    "typography": {
+      "headingFont": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+      "bodyFont": "'Plus Jakarta Sans', 'Inter', sans-serif",
+      "monoFont": "'JetBrains Mono', 'Fira Code', monospace",
+      "headingWeight": 800,
+      "bodyWeight": 500
+    },
+    "radii": {
+      "card": 12,
+      "pill": 999,
+      "window": 10
+    }
+  },
+  "cyberNight": {
+    "id": "cyberNight",
+    "name": "High-Contrast Cyber Night",
+    "isDark": true,
+    "palette": {
+      "bg": "#050811",
+      "surface": "#0F172A",
+      "ink": "#F1F5F9",
+      "inkMuted": "#94A3B8",
+      "accent": "#22D3EE",
+      "accentSecondary": "#06B6D4",
+      "success": "#4ADE80",
+      "danger": "#FB7185",
+      "warn": "#FBBF24",
+      "terminalBg": "#03060D",
+      "terminalInk": "#E2E8F0"
+    },
+    "typography": {
+      "headingFont": "'Space Grotesk', 'Plus Jakarta Sans', sans-serif",
+      "bodyFont": "'Inter', sans-serif",
+      "monoFont": "'JetBrains Mono', monospace",
+      "headingWeight": 800,
+      "bodyWeight": 500
+    },
+    "radii": {
+      "card": 14,
+      "pill": 999,
+      "window": 12
+    }
+  }
+};
+const state = {
+  "schemaVersion": "1.0.0",
+  "brandName": "REA Studio",
+  "preset": "editorialCream",
+  "aspectRatio": "16:9",
+  "palette": {
+    "bg": "#F5F4EE",
+    "surface": "#FCFBF7",
+    "ink": "#181715",
+    "inkMuted": "#57534A",
+    "accent": "#C4911C",
+    "accentSecondary": "#8A5F04",
+    "success": "#15803D",
+    "danger": "#B91C1C",
+    "warn": "#B45309",
+    "terminalBg": "#12151C",
+    "terminalInk": "#F4F4F0"
+  },
+  "typography": {
+    "headingFont": "'Playfair Display', 'Georgia', serif",
+    "bodyFont": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+    "monoFont": "'JetBrains Mono', 'Fira Code', monospace",
+    "headingWeight": 800,
+    "bodyWeight": 500
+  },
+  "radii": {
+    "card": 16,
+    "pill": 999,
+    "window": 14
+  },
+  "motionPolicy": {
+    "landedTitlesHoldStill": true,
+    "maxStaticSec": 3,
+    "settleOverlapPct": 0.35,
+    "sfxDebounceSec": 0.35,
+    "allowAmbientDrift": true,
+    "ambientDriftScale": 0.015
+  },
+  "rules": [
+    "Landed titles stay legible and settled at 1.0x scale after spring arrival; never apply jittery blur-inducing text scale.",
+    "Hold continuous micro-motion on non-text props, progress markers, or soft background warmth so no 3s span hits zero pixel delta.",
+    "Space procedural SFX by >=0.35s and duck background music cleanly under spoken voiceover.",
+    "Never draw browser URL chrome or generic rounded gradients around captured screen UI; spotlight real regions cleanly."
+  ]
+};
+const presetGrid = document.getElementById('presetGrid');
+const bgPicker = document.getElementById('bgPicker');
+const accentPicker = document.getElementById('accentPicker');
+const brandName = document.getElementById('brandName');
+const ratioSelect = document.getElementById('ratioSelect');
+
+function syncInputs() {
+  bgPicker.value = state.palette.bg;
+  accentPicker.value = state.palette.accent;
+  brandName.value = state.brandName || 'REA Studio';
+  ratioSelect.value = state.aspectRatio || '16:9';
+}
+
+function renderPresets() {
+  presetGrid.innerHTML = '';
+  Object.values(PRESETS).forEach((p) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice' + (state.preset === p.id ? ' active' : '');
+    btn.innerHTML = '<div style="font-weight:700">' + p.name + '</div><div style="font-size:11px;opacity:0.7">' + p.palette.bg + ' / ' + p.palette.accent + '</div>';
+    btn.onclick = () => {
+      state.preset = p.id;
+      state.palette = { ...p.palette };
+      state.typography = { ...p.typography };
+      syncInputs();
+      renderPresets();
+      updatePreview();
+    };
+    presetGrid.appendChild(btn);
+  });
+}
+
+function updatePreview() {
+  const stage = document.getElementById('stagePreview');
+  stage.style.background = state.palette.bg;
+  stage.style.color = state.palette.ink;
+  stage.style.fontFamily = state.typography.bodyFont;
+  document.getElementById('headline').style.fontFamily = state.typography.headingFont;
+  document.getElementById('accentSpan').style.color = state.palette.accent;
+  document.getElementById('sub').style.color = state.palette.inkMuted;
+  const pill = document.getElementById('pill');
+  pill.style.background = state.palette.accent + '22';
+  pill.style.color = state.palette.accent;
+  [document.getElementById('cardLeft'), document.getElementById('cardRight')].forEach((c, idx) => {
+    c.style.background = state.palette.surface;
+    c.style.border = '1px solid ' + (idx === 1 ? state.palette.accent : state.palette.inkMuted + '44');
+  });
+  document.getElementById('jsonOut').textContent = JSON.stringify(state, null, 2);
+}
+
+bgPicker.oninput = (e) => { state.palette.bg = e.target.value; updatePreview(); };
+accentPicker.oninput = (e) => { state.palette.accent = e.target.value; updatePreview(); };
+brandName.oninput = (e) => { state.brandName = e.target.value; updatePreview(); };
+ratioSelect.onchange = (e) => { state.aspectRatio = e.target.value; updatePreview(); };
+document.getElementById('copyBtn').onclick = () => {
+  navigator.clipboard.writeText(JSON.stringify(state, null, 2));
+  document.getElementById('copyBtn').textContent = 'Copied brand/design.json!';
+  setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy brand/design.json'; }, 1500);
+};
+syncInputs();
+renderPresets();
+updatePreview();
+</script>
+</body>
+</html>

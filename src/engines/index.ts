@@ -89,6 +89,9 @@ export * from './captions';
 // Engine XXI: Multi-Cloud Serverless Render Matrix
 export * from './cloud';
 
+// Hybrid HyperFrames Compositor & Capture Helpers
+export * from './hybrid/HyperFramesBridge';
+
 // Engine XXII: Deterministic Web Fonts Preloader
 export * from './fonts';
 
@@ -118,6 +121,50 @@ export * from './pixelart';
 
 // Zero-Overflow Typography & Box Clamping Architecture
 export * from './typography';
+
+// Engine XXXI: Semantic Brand Design System & WCAG Theme Solver
+export * from './design';
+
+// Engine XXXII: Responsive Visual Metaphor Shot Library & Word-Timed Movie Engine
+export * from './shots';
+export * from './audio/WordTimingSolver';
+export * from './audio/DebouncedSfxTrack';
+
+// Engine XXXIII: Cinematic Depth, Camera Rig, 3D Showcase & Stream Flow Engines
+export * from './cinematic/AmbientDepthLayers';
+export * from './cinematic/CinematicCameraStage';
+export * from './cinematic/HeroUiDevice3D';
+export * from './cinematic/VisualStreamDiagram';
+export {
+  type CubicBezierTuple,
+  type CinematicSpringConfig,
+  type CinematicSpringPreset,
+  type CinematicBezierPreset,
+  CINEMATIC_SPRINGS,
+  CINEMATIC_BEZIERS,
+  clamp01,
+  lerp,
+  evalCubicBezier,
+  evalCubicBezier2D,
+  evalCubicBezierTangent,
+  evalMultiPointBezier,
+  type AnticipatePushSettleOptions,
+  type AnticipatePushSettleResult,
+  computeAnticipatePushSettle,
+  computeSettledScale,
+  isMotionSettled,
+  type VectorContinuityOptions,
+  computeVectorContinuityScale,
+  type WordBlurRevealState,
+  computeWordBlurReveal,
+  type CameraKeyframe,
+  type FocalCameraState,
+  interpolateFocalTrack,
+  deterministicHash,
+  deterministicPulse,
+  clampWordBoundary,
+  evalManimSmooth,
+} from './cinematic/KineticMotionCurves';
 
 
 

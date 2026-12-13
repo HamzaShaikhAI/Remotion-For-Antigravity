@@ -293,7 +293,6 @@ export const MotionLabViewport: React.FC<MotionLabViewportProps> = ({ activeCont
                     background: 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)',
                     transform: `translateY(${offsetY}px) scaleY(${scaleY})`,
                     boxShadow: '0 0 40px rgba(56, 189, 248, 0.8)',
-                    transition: 'transform 0.05s ease',
                   }}
                 />
               );

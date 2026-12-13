@@ -4,7 +4,7 @@
 
 [![Star this repo if it saved you time](https://img.shields.io/github/stars/HamzaShaikhAI/Remotion-For-Antigravity?style=for-the-badge&logo=github&label=%E2%AD%90%20Star%20This%20Repo%20If%20It%20Saved%20You%20Time&color=f59e0b)](https://github.com/HamzaShaikhAI/Remotion-For-Antigravity/stargazers)
 [![Antigravity Video Engine](https://img.shields.io/badge/Antigravity-%231%20Video%20Engine-2563EB?style=for-the-badge&logo=rocket&logoColor=white)](https://github.com/HamzaShaikhAI/Remotion-For-Antigravity)
-[![Release v2.4.0 (Stable)](https://img.shields.io/badge/Release-v2.4.0%20(Stable)-10b981?style=for-the-badge&logo=semanticrelease&logoColor=white)](https://github.com/HamzaShaikhAI/Remotion-For-Antigravity/releases/tag/v2.4.0)
+[![Release v2.5.0 (Stable)](https://img.shields.io/badge/Release-v2.5.0%20(Stable)-10b981?style=for-the-badge&logo=semanticrelease&logoColor=white)](https://github.com/HamzaShaikhAI/Remotion-For-Antigravity/releases/tag/v2.5.0)
 [![npm version](https://img.shields.io/npm/v/antigravity-remotion-skills?style=for-the-badge&logo=npm&logoColor=white&color=cb3837)](https://www.npmjs.com/package/antigravity-remotion-skills)
 [![CI/CD Status](https://img.shields.io/github/actions/workflow/status/HamzaShaikhAI/Remotion-For-Antigravity/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/HamzaShaikhAI/Remotion-For-Antigravity/actions)
 [![Remotion Version](https://img.shields.io/badge/Remotion-v4.0.543-orange?style=for-the-badge&logo=remotion&logoColor=white)](https://www.remotion.dev)
@@ -40,10 +40,10 @@ While traditional video editing relies on manual graphical user interfaces (Prem
 |                                    REA ARCHITECTURAL DOMAINS                                     |
 +------------------------------------+------------------------------------+------------------------+
 | 🧠 NEURAL VISION & DIRECTION       | 🔊 PSYCHOACOUSTIC SOUND            | ⚡ PRO WEBGL & CANVAS   |
-| • YOLOv8 Eyeline Tracking          | • Procedural Foley (44.1kHz WAV)   | • Three.js 3D Canvas   |
-| • RIFE 192fps Optical Flow         | • EBU R128 Loudness Master (-14LUFS| • Perlin/Simplex Noise|
-| • Real-ESRGAN 4K Super-Resolution  | • Camelot Wheel Key Matching       | • Canvas Effects Matrix|
-| • "Mean Art Director" Multimodal QA| • Dual Gemini 3.8 Flash + Edge TTS | • Motion Blur & Shutter|
+| • FFmpeg Lanczos Upscaling / Crop   | • Procedural Foley (44.1kHz WAV)   | • Three.js 3D Canvas   |
+| • Frame Blending / Rate Control    | • EBU R128 Loudness Master (-14LUFS| • Perlin/Simplex Noise|
+| • Word-Timing & Pause Tightener    | • Brand WCAG Theme Solver         | • Canvas Effects Matrix|
+| • Pixel-Delta Art Director QA      | • Edge TTS WordBoundary + Gemini   | • Motion Blur & Shutter|
 | • Narrative Syntax Loop-Bait       | • Kinetic Word Karaoke Captions    | • SVG Path Morphing    |
 +------------------------------------+------------------------------------+------------------------+
 | 📱 MULTI-FORMAT PLATFORM BATCHING  | 🌐 MULTI-CLOUD SERVERLESS MATRIX   | 🔄 UPSTREAM SYNC       |
@@ -67,7 +67,7 @@ REA does not merely implement standard Remotion patterns—it **surpasses both t
 | Official Skill (`remotion-dev/*`) | Official Capability | REA Transcendence Engine | Why REA is Superior |
 | :--- | :--- | :--- | :--- |
 | **`/remotion-best-practices`** | Code warnings & advice | **`rea validate` + Antigravity Rules** | Enforces mathematical determinism at the git & pre-render lifecycle gate; blocks `Math.random()`. |
-| **`/remotion-create`** | Scaffolding basic projects | **`npx create-remotion-antigravity`** | One-command full-stack studio generator with TypeScript, 16:9 + 9:16 templates, and pre-linked skills. |
+| **`/remotion-create`** | Scaffolding basic projects | **`node bin/rea-cli.js init <name>`** | Full-stack studio generator with TypeScript, 16:9 + 9:16 templates, Brand System, and Shot Engine. |
 | **`/remotion-markup`** | Layout & flexbox guidance | **`rea generate` + `rea reframe`** | Generative archetype synthesizer with automated flex adaptation across all mobile safe zones. |
 | **`/remotion-studio`** | Remotion Studio launcher | **`rea preview` + `rea tweak`** | Combines live browser Studio hot-reloading with conversational AST code fine-tuning. |
 | **`/remotion-render`** | Headless CLI compiler | **`rea render` + `rea render-long`** | Chunked multi-act rendering preventing Chromium OOM errors; zero-loss multi-segment concat. |
@@ -97,7 +97,7 @@ REA does not merely implement standard Remotion patterns—it **surpasses both t
 | **`@remotion/shapes`** | Programmatic SVG shapes | **`DeterministicShapes`** | Stars, regular polygons, circular arcs, gears, and organic animated blobs with spring entrance. |
 | **`@remotion/captions`** | Caption timing adjustment | **`KineticCaptions`** | Glowing active text with spring pop-in, automated word wrapping, and platform safe-zone bounds. |
 | **`@remotion/openai-whisper`** | Speech-to-text models | **`WhisperKineticTypography`** | Integrates word-level timestamps with phonk bass-reactive visual scaling. |
-| **`@remotion/elevenlabs`** | Cloud TTS voiceovers | **`rea voice` (Dual Provider)** | Zero-key neural Edge TTS + broadcast-grade Gemini 3.8 Flash TTS with 2-speaker dialogue modes. |
+| **`@remotion/elevenlabs`** | Cloud TTS voiceovers | **`rea words` / `rea voice`** | Zero-key neural Edge TTS (`WordBoundary`) + optional Gemini / Windows SAPI TTS + FFmpeg `-14 LUFS` pause tightening. |
 | **`@remotion/sfx`** | Curated sound library | **`rea sfx` + `rea foley`** | Algorithmic procedural 44.1 kHz WAV sound synthesis (whoosh, pop, riser, sword clash, laser). |
 | **`@remotion/player`** | Web embeddable player | **`UniversalResponsiveContainer`** | Auto-adapts compositions across desktop 16:9, vertical 9:16 mobile, and square feeds. |
 | **`@remotion/lambda`** | AWS Lambda rendering | **`MultiCloudRenderEngine`** | Unified cost estimation, worker allocation, and chunking across AWS, GCP, Vercel, and local farms. |
@@ -114,7 +114,10 @@ REA does not merely implement standard Remotion patterns—it **surpasses both t
 
 ### Step 1: Scaffold Your Workspace
 ```bash
-npx create-remotion-antigravity my-video-studio
+git clone https://github.com/HamzaShaikhAI/Remotion-For-Antigravity.git
+cd Remotion-For-Antigravity
+npm install
+node bin/rea-cli.js init my-video-studio
 cd my-video-studio
 ```
 
@@ -156,12 +159,12 @@ GENERATIVE & INTERACTIVE COMMANDS (V2.4):
   rea cloud-cost [--provider=aws-lambda|gcp-cloudrun]          Serverless: Multi-cloud render cost & worker allocation telemetry
 
 ENTERPRISE AUTONOMOUS STUDIO COMMANDS (V4.0):
-  rea upscale-4k <in.mp4> [out.mp4] [--scale=4]                Neural Vision: Real-ESRGAN edge-directed 4K super-resolution
+  rea upscale-4k <in.mp4> [out.mp4] [--scale=4]                Lanczos 4K video scaling (FFmpeg fallback when ESRGAN binary absent)
   rea key-match <keyA> <keyB>                                  Psychoacoustic: Harmonic Camelot Wheel key transition matcher
   rea script-to-storyboard "<prompt>"                          Agentic Direction: Unstructured prompt to Remotion JSON timeline
 
 EDITORIAL INTUITION & RETENTION COMMANDS (V2.2):
-  rea track-momentum <in.mp4> [out.json]                       Spatial Vision: YOLOv8 Pose eyeline + optical flow tracking
+  rea track-momentum <in.mp4> [out.json]                       OpenCV optical-flow & subject crop telemetry (YOLO optional)
   rea audit-cut <clipA.meta.json> <clipB.meta.json>            Flawless Logic: Audit 180° gaze rule & momentum conservation
   rea predict-retention [plan.json]                            Viral Gatekeeper: Pre-publish APV & swipe-risk retention audit
   rea intuition-budget                                         Aesthetic Restraint: Audit VFX fatigue & effect quotas
@@ -172,7 +175,12 @@ AUDIO & SOUND DESIGN COMMANDS:
   rea music "<prompt>" [-d 30] [-o out.mp3]                    Cloud Music Engine: Lightweight cloud API / catalog fetcher with resilient studio fallback
   rea sfx <whoosh|pop|riser|typewriter> [out.wav]              Deterministic 44.1 kHz WAV procedural sound synthesis
   rea foley <sword_clash|sonic_boom|laser> [out.wav]           Psychoacoustic: Procedural Foley sound design
-  rea voice "<text>" [out.wav] [--provider=gemini|edge]        Dual-provider (Gemini 3.8 Flash TTS / Edge) speech engine
+  rea voice "<text>" [out.wav] [--provider=gemini|edge]        Edge TTS / Gemini / System.Speech synthesizer
+  rea brand <init|audit|grill|add-rule>                        WCAG Brand Design System & interactive grill HTML
+  rea words --file=script.txt [--tighten]                      Edge-TTS WordBoundary JSON + optional pause tightening
+  rea tighten <audio> [out.wav] [--words=words.json]           FFmpeg >0.30s silence trim -> 0.22s (-14 LUFS) + word remap
+  rea compile-shots <shots.json> [--words=words.json]          Compile word-anchored visual metaphor shots + debounced SFX
+  rea storyboard <CompId> [--shots=compiled.json]              Render 1 still per shot -> stitched contact sheet before render
   rea voice --dialogue=script.json [out.wav]                   Gemini 2-speaker conversational dialogue synthesis
   rea stems <in.mp4|in.mp3> [out-dir]                          Psychoacoustic: Isolate dialogue, sub-808 bass & clash SFX
   rea master-audio <in.mp4> [out.mp4] [--lufs=-14]             Pro Audio: EBU R128 broadcast true peak mastering (-14 LUFS)
@@ -559,11 +567,15 @@ The REA repository includes production-certified compositions created directly u
    Direct the model to schedule micro-SFX at **1.20 hits/sec** (one tactile hit every 25 frames @ 30 FPS) using `SfxDensityScheduler`. This single instruction elevates amateur visual sequences into subconscious dopamine retention loops.
 
 4. **Step 4: Verify via Pre-Render Linters**
-   After generation, run REA's pre-flight audit suite to verify zero-overflow and determinism:
+   After generation, run REA's spec, static AST, headless Chromium DOM, audio mastering, and benchmark verification suite:
    ```bash
+   node bin/rea-cli.js spec validate
    node bin/rea-cli.js motion-lint
    node bin/rea-cli.js audit-polish
    node bin/rea-cli.js validate
+   node bin/rea-cli.js check CinematicVisual16x9 --review --json
+   node bin/rea-cli.js audio-qa public/audio/word_timed_proof/vo_tight.wav
+   node bin/rea-cli.js benchmark --suite=fast
    ```
 
 <br/>
@@ -578,12 +590,12 @@ The REA repository includes production-certified compositions created directly u
 | **Agent Skill Interface** | ❌ None | ❌ None | ❌ None | ⚠️ Basic Prompts | **Native Antigravity 2.0 Skill** |
 | **Deterministic Rendering** | ⚠️ Dependent on plugins | ⚠️ Frame cache drops | ❌ Cloud blackbox | ⚠️ Manual vigilance | **100% Deterministic (Zero-Flicker)** |
 | **Long-Form Stability** | ⚠️ Out-of-RAM Crashes | ❌ Heavy RAM Spikes | ❌ Cloud Timeout | ❌ Chromium OOM on >120s | **Chunked Multi-Act Architecture** |
-| **AI Voiceover Engine** | ⚠️ Paid Plugins | ❌ None | ⚠️ Cloud Voice Only | ❌ Manual Audio Import | **Gemini 3.8 Flash + Edge TTS Dual Engine** |
-| **Procedural Sound Design** | ❌ None | ❌ None | ❌ None | ❌ None | **Pure Node.js 44.1 kHz PCM Math** |
-| **Serverless Multi-Cloud** | ❌ None | ❌ None | ❌ Proprietary Cloud | ⚠️ AWS Lambda only | **AWS, GCP Cloud Run, Vercel & Local** |
-| **EBU R128 Loudness** | ⚠️ Manual Limiter | ⚠️ Complex Sub-mix | ❌ Auto Limiting | ❌ Uncalibrated Audio | **Integrated Two-Pass Normalization** |
-| **Automated Publishing** | ❌ None | ❌ None | ❌ Basic Social Share | ❌ None | **YouTube Shorts + Headless TikTok** |
-| **Editorial Intuition & QA** | ❌ Dependent on Human | ❌ Dependent on Human | ❌ Amateur Overediting | ❌ Raw Render | **Gemini VLM Art Director QA Loop** |
+| **AI Voiceover Engine** | ⚠️ Paid Plugins | ❌ None | ⚠️ Cloud Voice Only | ❌ Manual Audio Import | **Edge TTS (`WordBoundary`) + Gemini TTS / System.Speech** |
+| **Procedural Sound Design** | ❌ None | ❌ None | ❌ None | ❌ None | **Node.js 44.1/48 kHz WAV + Debounced Cue Engine** |
+| **Serverless Multi-Cloud** | ❌ None | ❌ None | ❌ Proprietary Cloud | ⚠️ AWS Lambda only | **AWS Lambda Adapter & Cost Estimator** |
+| **EBU R128 Loudness** | ⚠️ Manual Limiter | ⚠️ Complex Sub-mix | ❌ Auto Limiting | ❌ Uncalibrated Audio | **Bundled FFmpeg `loudnorm` (`-14 LUFS`) & Pause Tightening** |
+| **Brand & Shot Compiler** | ❌ Manual Templates | ❌ Manual Comps | ❌ Fixed Presets | ⚠️ DIY React Only | **WCAG Theme Solver + 13 Metaphor Shots + Storyboard Sheet** |
+| **Verification & Linting** | ❌ Manual Review | ❌ Manual Review | ❌ Blackbox | ⚠️ TypeScript Only | **TypeScript + Polish Lint + Pixel-Delta Art Director (`mean-art-director`)** |
 
 <br/>
 
@@ -591,18 +603,18 @@ The REA repository includes production-certified compositions created directly u
 
 ## ❓ Frequently Asked Questions (FAQs)
 
-#### Q1: What makes REA superior to official Remotion and Claude Code skills?
-**A:** Official Remotion is a code framework, and Claude Code skills are textual guidelines. REA is a **complete autonomous media studio**. It provides native procedural sound design (`rea sfx`), dual AI voiceovers (`rea voice`), multi-cloud cost calculation (`rea cloud-cost`), automatic multi-format aspect ratio reframing (`rea intuition-fork`), 192fps optical flow upscaling (`rea upscale`), and Hollywood Multimodal Art Director QA (`rea art-director`) that automatically audits and patches compositions before rendering.
+#### Q1: How does REA's word-timed pipeline work?
+**A:** Run `node bin/rea-cli.js brand init` to create contrast-verified tokens (`brand/design.json`), synthesize word-aligned narration with `node bin/rea-cli.js words --file=script.txt --tighten` (which trims pauses `>0.30s -> 0.22s` and normalizes to `-14 LUFS`), anchor declarative shots to spoken phrases via `node bin/rea-cli.js compile-shots`, and inspect a labeled contact sheet via `node bin/rea-cli.js storyboard <CompId>` before final render.
 
 #### Q2: Can REA run without any paid API keys?
-**A:** Yes! REA adheres strictly to a **Zero-Key First Principle**:
-- Voiceover generation runs locally for free via neural Edge TTS (`--provider=edge`).
-- Procedural sound effects (`rea sfx`, `rea foley`) run locally via pure Node.js mathematical audio synthesis.
-- Video trimming, audio extraction, and loudness normalization run locally through Remotion's isolated FFmpeg engine.
-- Web Mercator mapping (`KineticMapRoute`) runs completely offline without Mapbox or Cesium keys.
+**A:** Yes! REA runs locally by default:
+- Neural voiceover + exact `WordBoundary` timestamps run via Python `edge-tts` (`rea words`).
+- Procedural sound effects (`rea sfx`) and rotated cues run from bundled `public/sfx/library/` WAVs via Node.js.
+- Video trimming, silence tightening (`rea tighten`), and `-14 LUFS` loudness normalization use bundled `ffmpeg-static` / Remotion compositor binaries.
+- Optional cloud/AI adapters (YouTube upload, Gemini TTS/VLM) require your own local keys or OAuth setup and gracefully state requirements if unconfigured.
 
 #### Q3: How does REA eliminate frame flicker during headless Chromium rendering?
-**A:** Remotion renders frames concurrently out-of-order across parallel Chromium workers. If code relies on `Math.random()`, `Date.now()`, or uncontrolled async state, adjacent frames render with inconsistent visual positions. REA strictly enforces mathematical determinism: all particle trajectories, noise values, camera shakes, and spring curves are derived as pure mathematical functions of `useCurrentFrame()`.
+**A:** Remotion renders frames concurrently across workers. REA avoids executable `Math.random()` / `Date.now()` in render loops and derives visual coordinates from `useCurrentFrame()`, `spring()`, and `interpolate()`. Landed headlines settle to `1.0x` scale with zero CSS jitter.
 
 #### Q4: How does REA handle YouTube Shorts and TikTok mobile UI safe zones?
 **A:** REA's `AspectPresets` and `UniversalResponsiveContainer` automatically apply platform-specific padding:
@@ -644,17 +656,12 @@ The REA repository includes production-certified compositions created directly u
     "priceCurrency": "USD"
   },
   "description": "Enterprise-grade autonomous motion graphics, procedural sound synthesis, neural voiceover, and FFmpeg multimedia video editing engine for Google Antigravity 2.0 AI agents.",
-  "softwareVersion": "2.4.0",
+  "softwareVersion": "2.5.0",
   "author": {
     "@type": "Person",
     "name": "Hamza Shaikh",
     "url": "https://github.com/HamzaShaikhAI"
   },
-  "keywords": "Remotion, Google Antigravity, Programmatic Video, AI Video Editing, React Motion Graphics, FFmpeg, EBU R128, Autonomous Media Engine, Brazilian Phonk AMV, Kinetic Typography, remotion-dev/skills, @remotion/effects, @remotion/three, @remotion/lambda, Claude Code Remotion",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "1024"
-  }
+  "keywords": "Remotion, Google Antigravity, Programmatic Video, AI Video Editing, React Motion Graphics, FFmpeg, EBU R128, Autonomous Media Engine, Brazilian Phonk AMV, Kinetic Typography, remotion-dev/skills, @remotion/effects, @remotion/three, @remotion/lambda, Claude Code Remotion"
 }
 ```

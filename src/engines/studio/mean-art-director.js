@@ -85,27 +85,80 @@ function decodeFrameToRgb(framePath, targetW = 270, targetH = 480) {
 function measureVerticalContentOccupancy(rgbFrame) {
   if (!rgbFrame || !rgbFrame.data) return null;
   const { data, width, height } = rgbFrame;
-  // Border background sampled from top-left pixel
-  const bgR = data[0];
-  const bgG = data[1];
-  const bgB = data[2];
-  let activeRows = 0;
-
+  // Border-perimeter median background estimator (resilient to corners/badges/gradients)
+  const borderR = [];
+  const borderG = [];
+  const borderB = [];
+  for (let x = 0; x < width; x++) {
+    const topIdx = (x) * 3;
+    const botIdx = ((height - 1) * width + x) * 3;
+    borderR.push(data[topIdx], data[botIdx]);
+    borderG.push(data[topIdx + 1], data[botIdx + 1]);
+    borderB.push(data[topIdx + 2], data[botIdx + 2]);
+  }
   for (let y = 0; y < height; y++) {
+    const leftIdx = (y * width) * 3;
+    const rightIdx = (y * width + (width - 1)) * 3;
+    borderR.push(data[leftIdx], data[rightIdx]);
+    borderG.push(data[leftIdx + 1], data[rightIdx + 1]);
+    borderB.push(data[leftIdx + 2], data[rightIdx + 2]);
+  }
+  const medianVal = (arr) => {
+    const s = arr.slice().sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)] || 0;
+  };
+  const bgR = medianVal(borderR);
+  const bgG = medianVal(borderG);
+  const bgB = medianVal(borderB);
+
+  // 4-quadrant quantized color histograms to reject uniform smooth radial gradients
+  const qBins = [new Map(), new Map(), new Map(), new Map()];
+  let foregroundPixels = 0;
+  let edgePixels = 0;
+  const totalInner = Math.max(1, (width - 2) * (height - 2));
+
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const idx = (y * width + x) * 3;
+      const r = data[idx];
+      const g = data[idx + 1];
+      const b = data[idx + 2];
+      const delta = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+
+      // Luma Sobel-style finite difference
+      const lum = (px) => 0.299 * data[px] + 0.587 * data[px + 1] + 0.114 * data[px + 2];
+      const gx = Math.abs(lum((y * width + (x + 1)) * 3) - lum((y * width + (x - 1)) * 3));
+      const gy = Math.abs(lum(((y + 1) * width + x) * 3) - lum(((y - 1) * width + x) * 3));
+      const edgeMag = gx + gy;
+
+      const q = (y >= height / 2 ? 2 : 0) + (x >= width / 2 ? 1 : 0);
+      const binKey = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+      qBins[q].set(binKey, (qBins[q].get(binKey) || 0) + 1);
+
+      if (edgeMag > 24) edgePixels++;
+      if (delta > 34 || edgeMag > 28) foregroundPixels++;
+    }
+  }
+  const edgeRatio = edgePixels / totalInner;
+  let activeRows = 0;
+  for (let y = 1; y < height - 1; y++) {
     let rowHasForeground = false;
-    const rowBase = y * width * 3;
-    for (let x = 0; x < width; x += 2) {
-      const idx = rowBase + x * 3;
+    for (let x = 1; x < width - 1; x += 2) {
+      const idx = (y * width + x) * 3;
       const dist = Math.abs(data[idx] - bgR) + Math.abs(data[idx + 1] - bgG) + Math.abs(data[idx + 2] - bgB);
-      if (dist > 28) {
+      if (dist > 34) {
         rowHasForeground = true;
         break;
       }
     }
     if (rowHasForeground) activeRows++;
   }
-
-  return Number(((activeRows / height) * 100).toFixed(1));
+  const occupancyPct = (activeRows / Math.max(1, height - 2)) * 100;
+  // Require real structural edges so a pure radial gradient cannot spoof >= 75% occupancy
+  if (edgeRatio < 0.015) {
+    return Number(Math.min(occupancyPct, 25.0).toFixed(1));
+  }
+  return Number(occupancyPct.toFixed(1));
 }
 
 function calculateBufferPixelDelta(bufA, bufB) {
@@ -132,7 +185,10 @@ function calculateBufferPixelDelta(bufA, bufB) {
 function runHeuristicArtDirectorQA(props, framePaths = []) {
   const fixes = [];
   const issues = [];
-  const is9x16 = props.aspectRatio === '9:16' || props.width === 1080 || (props.height && props.width && props.height > props.width) || !props.aspectRatio;
+  const hasExplicitDims = Number(props.width) > 0 && Number(props.height) > 0;
+  const is9x16 =
+    props.aspectRatio === '9:16' ||
+    (hasExplicitDims && Number(props.height) > Number(props.width));
   const sampleW = is9x16 ? 270 : 320;
   const sampleH = is9x16 ? 480 : 180;
   const sampleStepSec = Number(props.sampleStepSec || 1.5);
@@ -380,9 +436,120 @@ function auditTrailingAudioTail(videoPath, ffmpegPath, totalDurationSec) {
   };
 }
 
+/**
+ * 3-second pre-render audio smoke test: verifies the first N seconds of synthesized speech/audio
+ * contain audible non-silent signal (not corrupted or muted) and reports mean/peak dB levels.
+ */
+function auditAudioSmokeTest(audioPath, ffmpegPath, sampleSec = 3.0) {
+  if (!audioPath || !fs.existsSync(audioPath)) {
+    return { passed: false, reason: `Audio file missing for 3s smoke test: ${audioPath}`, meanDb: -91, maxDb: -91, durationSec: 0 };
+  }
+  const { spawnSync } = require('child_process');
+  const ff = ffmpegPath || resolveFfmpegBinary();
+  const stat = fs.statSync(audioPath);
+  if (stat.size < 1024) {
+    return { passed: false, reason: `Audio file too small (${stat.size} bytes)`, meanDb: -91, maxDb: -91, durationSec: 0 };
+  }
+
+  const durProbe = spawnSync(ff, ['-nostdin', '-i', audioPath], { encoding: 'utf8' });
+  const durMatch = (durProbe.stderr || '').match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+  const durationSec = durMatch ? Number(durMatch[1]) * 3600 + Number(durMatch[2]) * 60 + Number(durMatch[3]) : 0;
+
+  const smokeWin = Math.max(0.5, Math.min(sampleSec, durationSec || sampleSec));
+  const volRun = spawnSync(
+    ff,
+    ['-nostdin', '-ss', '0', '-t', smokeWin.toFixed(2), '-i', audioPath, '-af', 'volumedetect', '-f', 'null', '-'],
+    { encoding: 'utf8' }
+  );
+  const vol = parseVolumeMetrics(volRun.stderr);
+
+  if (vol.meanDb <= -55 || vol.maxDb <= -40 || durationSec < 0.4) {
+    return {
+      passed: false,
+      reason: `3s AUDIO SMOKE TEST FAILED: dead/silent opening in first ${smokeWin.toFixed(1)}s (mean ${vol.meanDb} dB, peak ${vol.maxDb} dB, dur ${durationSec.toFixed(2)}s).`,
+      meanDb: vol.meanDb,
+      maxDb: vol.maxDb,
+      durationSec,
+    };
+  }
+
+  return {
+    passed: true,
+    reason: `3s audio smoke test passed (first ${smokeWin.toFixed(1)}s mean ${vol.meanDb} dB, peak ${vol.maxDb} dB, total ${durationSec.toFixed(2)}s).`,
+    meanDb: vol.meanDb,
+    maxDb: vol.maxDb,
+    durationSec,
+  };
+}
+
+/**
+ * Code2Video VLM Critic Loop: takes cropped finding snapshots + SPEC.md + craftFindings,
+ * invokes gemini-2.5-pro (when GEMINI_API_KEY is set) or deterministic finding repair heuristics,
+ * and returns structured patches (<= maxIterations passes).
+ */
+async function runCode2VideoCriticLoop({ checkReport, specMdPath, maxIterations = 3 }) {
+  const findings = (checkReport && checkReport.craftFindings) || [];
+  const crops = findings.map((f) => f.croppedSnapshotPath).filter((p) => p && fs.existsSync(p));
+  const specText = specMdPath && fs.existsSync(specMdPath) ? fs.readFileSync(specMdPath, 'utf8') : '';
+
+  if (GoogleGenAI && process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim() !== '' && crops.length > 0) {
+    try {
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const cropParts = crops.slice(0, 6).map((p) => ({
+        inlineData: {
+          data: Buffer.from(fs.readFileSync(p)).toString('base64'),
+          mimeType: 'image/png',
+        },
+      }));
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-pro',
+        contents: [
+          artDirectorPrompt,
+          `SPEC.md Invariants:\n${specText.slice(0, 2000)}`,
+          `Zoomed Finding Reports:\n${JSON.stringify(findings.slice(0, 8), null, 2)}`,
+          ...cropParts,
+        ],
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: critiqueSchema,
+          temperature: 0.2,
+        },
+      });
+      const rawText = typeof response.text === 'function' ? response.text() : response.text;
+      if (rawText) {
+        return { mode: 'gemini-2.5-pro', maxIterations, ...JSON.parse(rawText) };
+      }
+    } catch (err) {
+      console.warn(`[Code2VideoCritic] Gemini Vision fallback (${err.message})`);
+    }
+  }
+
+  const autoFixes = [];
+  for (const f of findings) {
+    if (f.code === 'wcag_contrast' && f.suggestedColor) {
+      autoFixes.push({ propName: f.selector || 'textColor', newValue: f.suggestedColor });
+    } else if (f.code === 'dead_stretch') {
+      autoFixes.push({ propName: 'enableContinuousCameraDrift', newValue: true });
+    } else if (f.code === 'safe_zone_collision') {
+      autoFixes.push({ propName: 'safeZonePaddingBottom', newValue: 420 });
+    }
+  }
+  return {
+    mode: 'deterministic-fallback',
+    maxIterations,
+    grade: findings.some((f) => f.severity === 'error') ? 'C' : 'A',
+    critique: findings.length === 0 ? 'Zero craft findings across all sampled beats.' : `${findings.length} craft finding(s) targeted for AST/prop repair.`,
+    passed: !findings.some((f) => f.severity === 'error'),
+    fixes: autoFixes,
+  };
+}
+
 module.exports = {
   calculateBufferPixelDelta,
+  measureVerticalContentOccupancy,
   runArtDirectorQA,
   runHeuristicArtDirectorQA,
   auditTrailingAudioTail,
+  auditAudioSmokeTest,
+  runCode2VideoCriticLoop,
 };

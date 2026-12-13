@@ -24,10 +24,15 @@ jobs:
       - name: Install Workspace Dependencies
         run: npm install
 
-      - name: Verify TypeScript Typecheck
-        run: npx tsc --noEmit
+      - name: Verify TypeScript Typecheck & Spec / Static AST Gates
+        run: |
+          npx tsc --noEmit
+          node bin/rea-cli.js sync-upstream
+          node bin/rea-cli.js spec validate benchmarks/spec/spec.json
+          node bin/rea-cli.js motion-lint
+          node bin/rea-cli.js audit-polish
 
-      - name: Test REA CLI Help Menu
+      - name: Test REA CLI, P2/P3 Unit & Audio Suites
         run: npm test
 
       - name: Test 'rea install-skill' Global Copy
@@ -115,12 +120,30 @@ jobs:
 
       - name: Project Asset Validation Dry-Run
         run: |
-          # Synthesize deterministic foley soundscapes
+          # Synthesize deterministic foley soundscapes & normalized proof audio
           node scripts/synthesize-density-foley.js
+          node scripts/synthesize-proof-audio.js --force
           # Ensure starter audio asset exists before validation
           node bin/rea-cli.js pick-track --mood=aggressive
           # Pre-flight asset check to catch missing staticFile references
           node bin/rea-cli.js validate
+          # Verify EBU R128 mastering gate on proof track
+          node bin/rea-cli.js audio-qa public/audio/word_timed_proof/vo_tight.wav
+
+      - name: Run Fast Benchmark Suite (Playwright Chromium DOM + Audio Gate)
+        run: |
+          npx remotion browser ensure
+          node bin/rea-cli.js benchmark --suite=fast --out=reports/benchmarks/ci-fast.json
+
+      - name: Upload Benchmark Telemetry Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rea-benchmark-fast
+          path: |
+            reports/benchmarks/ci-fast.json
+            out/benchmarks/BenchShikiCodeExplainer/
+            out/benchmarks/BenchShortsRetention9x16/
 
   version-tagging:
     name: Automated Version Tagging

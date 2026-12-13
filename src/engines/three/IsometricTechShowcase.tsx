@@ -1,3 +1,4 @@
+// @rea-waiver(muted: silent 3D isometric cube unit harness)
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { Deterministic3dCanvas } from './Deterministic3dCanvas';

@@ -1,0 +1,633 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "@stack-scout",
+  "scope": "AI Code-to-Animation Ecosystems, Deterministic Rendering Engines, Capture Pipelines, TTS/SFX Alignment, and Local Skill Contracts",
+  "sourceProvenancePolicy": "Every source entry is explicitly tagged with provenance ('local' for files directly read on disk in this workspace/machine, 'web' for web/academic/repo sources retrieved via search_web).",
+  "ecosystems": [
+    {
+      "id": "anthropic_claude",
+      "name": "Anthropic Claude Ecosystem (Claude Motion Artifacts + Claude Code + Remotion Skills/MCP)",
+      "surfaces": [
+        "Claude Web/Desktop Artifacts (Claude Motion Beta, Team & Enterprise)",
+        "Claude Code CLI with remotion-dev/skills & remotion-dev/claude-code-plugin",
+        "MCP UI Apps (mcp-use/remotion-mcp-app)"
+      ],
+      "primaryEngines": [
+        "Remotion (React/TypeScript)",
+        "Claude Motion seekable code engine (internal Artifacts)",
+        "GSAP / SVG / Three.js"
+      ],
+      "promptWorkflow": [
+        "In Claude Motion (Team/Enterprise): upload data/brief -> generate seekable code animation in Artifacts tab -> conversational edits -> native frame-by-frame MP4 export.",
+        "In Claude Code: scaffold via `npx create-video@latest --skills` or `claude plugin marketplace add remotion-dev/claude-code-plugin` -> invoke `/remotion-best-practices` or `/remotion-create` -> open `npx remotion studio` -> conversational code iteration -> `npx remotion render`."
+      ],
+      "determinismGuarantees": {
+        "mechanism": "Pure function of integer frame (`useCurrentFrame()`, `interpolate()`, `spring()`) in Remotion; seekable internal timeline in Claude Motion.",
+        "forbiddenPatterns": [
+          "Math.random()",
+          "Date.now()",
+          "CSS transition / animation / Tailwind animate-*",
+          "R3F useFrame() delta-time loops"
+        ]
+      },
+      "keyMetrics": {
+        "remotionDevSkillsStarsApprox": 9100,
+        "localRemotionSkillVersion": "4.0.543",
+        "claudeMotionTierRequirement": "Team & Enterprise (Beta); Pro/Free users fall back to external headless-browser capture"
+      },
+      "whySkillsOverMcp": "Remotion officially favors injected Agent Skills (`npx remotion skills add`) over MCP because video creation relies on rapid local file edits, Zod schemas, and Studio hot-reload rather than remote RPC; community bridges like `mcp-use/remotion-mcp-app` serve inline chat previews.",
+      "pros": [
+        "Highest ecosystem maturity for React/TypeScript UI & SaaS videos",
+        "Native Studio visual editing (inline `interpolate()` props, `<Interactive.Div>`, WebMCP tools)",
+        "Remotion 4.0.543 adds `<HtmlInCanvas>`, `<HtmlInCanvasMotionBlur>`, `@remotion/effects` WebGL2/WebGPU stack, and `@remotion/whisper-webgpu`",
+        "Claude Motion gives non-technical Team/Enterprise users zero-setup MP4 export"
+      ],
+      "cons": [
+        "Remotion incurs React reconciliation + Blink DOM layout overhead per frame locally",
+        "Commercial license fee applies beyond Remotion free-tier thresholds (>3 team seats)",
+        "Experimental `<HtmlInCanvas>` requires Chrome 149+ with `#canvas-draw-element` flag for preview",
+        "Claude Motion native MP4 export is gated behind Team/Enterprise plans"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\SKILL.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-markup\\REFERENCE.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-markup\\html-in-canvas.md" },
+        { "provenance": "web", "title": "remotion-dev/skills (GitHub)", "url": "https://github.com/remotion-dev/skills" },
+        { "provenance": "web", "title": "mcp-use/remotion-mcp-app (GitHub)", "url": "https://github.com/mcp-use/remotion-mcp-app" },
+        { "provenance": "web", "title": "Remotion AI Docs", "url": "https://www.remotion.dev/docs/ai" },
+        { "provenance": "web", "title": "Claude Motion Artifacts (Claude Support / Drillup)", "url": "https://claude.com" }
+      ]
+    },
+    {
+      "id": "antigravity_hyperframes",
+      "name": "Google Antigravity (AGY) + HyperFrames Ecosystem",
+      "surfaces": [
+        "HyperFrames CLI (`npx hyperframes`)",
+        "HyperFrames Studio / Desktop App (Framey)",
+        "450-item Registry (`hyperframes-registry`)",
+        "Pro Workflows (`reverse-any-video`, `style-sampling`)"
+      ],
+      "primaryEngines": [
+        "Zero-bundler HTML/CSS + paused GSAP (`window.__timelines`)",
+        "Custom `hf-seek` event protocol for Three.js / WebGPU / p5 / Canvas / dotLottie / anime.js",
+        "Three.js GPU Path Tracer (`three-gpu-pathtracer` + `three-mesh-bvh`)"
+      ],
+      "promptWorkflow": [
+        "Story & Spec First: author `STORYLINES.md` (3 distinct worlds/devices/forms) -> `SPEC.md` (banning vague adjectives, numeric LOOK/MOTION/SHOTS/BANNED spec).",
+        "Reuse from ~450 editable registry blocks/components (`npx hyperframes catalog --query ...` / `add`).",
+        "Author `index.html` + `compositions/*.html` (`<template>` scoped), optionally `*.motion.json` assertions.",
+        "Run `npx hyperframes lint` -> `npx hyperframes check --json` (layout, WCAG contrast, 8fps craft sweep, motion sidecar) -> `npx hyperframes snapshot --review` (beat/seam/360px phone sheets) -> `preview` -> `render` (local, Docker, Cloud, Lambda, or Cloud Run)."
+      ],
+      "determinismGuarantees": {
+        "mechanism": "Headless Chrome `HeadlessExperimental.beginFrame` (preferred) or `screenshot` fallback seeking paused `window.__timelines['<id>']` and dispatching `hf-seek` with `e.detail.waitUntil(promise)`; `Date.now()` and `performance.now()` frozen to seek time.",
+        "forbiddenPatterns": [
+          "Date.now() or unseeded Math.random()",
+          "requestAnimationFrame / setInterval / scheduler.yield() loops",
+          "GSAP `from()` inside sub-compositions (drifts on seek-back; must use `fromTo()`)",
+          "CSS `transform` on GSAP-animated elements or animating `.clip` visibility directly"
+        ]
+      },
+      "keyMetrics": {
+        "registryCatalogSizeApprox": 450,
+        "localSemanticIndexSizeMB": 33,
+        "chromeWorkerMemoryMB": 256,
+        "craftSweepFps": 8,
+        "videoMattingModelSizeMB": 168,
+        "videoMattingCpuSpeedFpsAt1080p": 2,
+        "pathTracingMeasuredSpeedupPenalty": "75x slower than raster (8s 720p Apple M4 Max: 10.8s raster vs 810.5s path-traced @ 32 spp, 6 bounces)",
+        "reverseAnyVideoTurnaroundMin": "20-50 minutes for <1 min clip"
+      },
+      "pros": [
+        "Eliminates React reconciliation & webpack/vite bundler steps; raw HTML/CSS/GSAP lowers LLM error rates and speeds render loops",
+        "Best-in-class automated QA gate (`check --json`): WCAG contrast with `suggestedColor`, 8fps craft lints (`line_unread`, `dead_stretch`, `first_frame_empty`, `film_silent`), `*.motion.json` runtime assertions, and `360px` phone legibility contact sheets",
+        "Built-in `reverse-any-video` (shot cut detection, pixel diffing, HeyGen person re-shooting) and `style-sampling` (Vox, 小Lin说, Kurzgesagt, Fern)",
+        "Supports `--docker --strict` for byte-identical reproducible renders and `--chroma-subsampling 444` for sharp colored UI/code text"
+      ],
+      "cons": [
+        "Advanced features (`reverse-any-video`, `style-sampling`, `cloud render`, HeyGen media catalog beyond free quota) require HyperFrames Pro / HeyGen account & credits",
+        "Sub-composition host ID mismatches cause silent 45s timeouts per scene before blank frames",
+        "Software SwiftShader path-tracing stalls (>60s first shader compile at 320x180) unless `--timeout` / `--player-ready-timeout` are raised",
+        "Lacks React ecosystem component libraries / NPM JSX state sharing"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\SKILL.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\format.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\runtimes.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\motion.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\spec.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\review.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\path-tracing.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes-registry\\SKILL.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes-cli\\references\\lint-validate-inspect.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes-cli\\references\\preview-render.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\style-sampling\\SKILL.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\reverse-any-video\\SKILL.md" },
+        { "provenance": "web", "title": "heygen-com/hyperframes (GitHub, Apache 2.0)", "url": "https://github.com/heygen-com/hyperframes" }
+      ]
+    },
+    {
+      "id": "antigravity_rea_baseline",
+      "name": "Local Baseline: Antigravity Remotion Skills / REA (v2.4.0)",
+      "surfaces": [
+        "REA CLI (`bin/rea-cli.js`)",
+        "Word-Timing & Pause Tightener (`bin/rea-word-timing.js`)",
+        "`remotion-dastras` Skill & Rules (`.gemini/config/skills/remotion-dastras/`)",
+        "Custom Remotion Engines (`src/engines/**`)"
+      ],
+      "primaryEngines": [
+        "Remotion ^4.0.0 + React ^18.2.0",
+        "@remotion/lambda ^4.0.543",
+        "Custom `src/engines/cinematic/` (`CinematicCameraStage`, `AmbientDepthLayers`, `HeroUiDevice3D`, `VisualStreamDiagram`)"
+      ],
+      "promptWorkflow": [
+        "Brand & Theme Audit (`rea brand`) -> Audio-First TTS + WordBoundary timing (`node bin/rea-cli.js words --tighten` via Edge TTS + bundled FFmpeg) -> Declarative `shots.json` compilation (`rea compile-shots`, >=0.35s SFX debounce) -> `rea storyboard` -> `rea motion-lint` -> `rea audit-polish` -> `rea validate` -> `rea render` / `rea render-long` (>120s chunking) -> `rea art-director`."
+      ],
+      "determinismGuarantees": {
+        "mechanism": "Remotion `useCurrentFrame()` + `spring()` + `interpolate()` + procedural PRNG WAV SFX (`rea sfx`) + split-plane 1.0x settled text hygiene (`AGENTS.md` §6 & §8).",
+        "forbiddenPatterns": [
+          "npx remotion direct invocation (must wrap with `rea`, enforced via `hooks/pre-render.json`)",
+          "Math.random() in render loops",
+          "Direct `../public` asset imports (must use `staticFile()`)",
+          "Split-column text cards (`calloutSub`) or >5 words per visual overlay"
+        ]
+      },
+      "keyMetrics": {
+        "packageVersion": "2.4.0",
+        "remotionCoreRange": "^4.0.0",
+        "remotionAuxPackagesVersion": "^4.0.543",
+        "overlayWordCap": 5,
+        "simultaneousNonCaptionWordsCap": 10,
+        "sfxDebounceSec": 0.35,
+        "longFormChunkThresholdSec": 120,
+        "missingModernPackagesInPackageJson": [
+          "@remotion/three",
+          "three",
+          "@remotion/effects",
+          "@remotion/motion-blur",
+          "@remotion/whisper-webgpu",
+          "gsap"
+        ]
+      },
+      "pros": [
+        "Rich bespoke audio pipeline: native Edge-TTS `WordBoundary` capture + FFmpeg silence tightener without external Whisper GPU dependency",
+        "Strong architectural invariants (`<=5` overlay words, split-plane 1.0x text crispness, `pathLength={1}` Bezier rules, >120s `ACTS_MANIFEST` chunking)",
+        "Deterministic zero-dependency procedural WAV SFX generator (`rea sfx`) and bundled FFmpeg/Playwright dependencies"
+      ],
+      "cons": [
+        "Dependency skew in `package.json` (`remotion ^4.0.0` vs `@remotion/lambda ^4.0.543`, missing `@remotion/three`, `@remotion/effects`, `@remotion/motion-blur`, `gsap`)",
+        "React/DOM-only rendering lacks true WebGL/R3F hardware 3D scenes unless `@remotion/three` is added or bridged to HyperFrames/Manim",
+        "Lacks HyperFrames' real-time headless WCAG contrast auto-fixer and `*.motion.json` seek-assertion contract"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\package.json" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\AGENTS.md" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\.gemini\\config\\skills\\remotion-dastras\\SKILL.md" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\.gemini\\config\\skills\\remotion-dastras\\rules\\cinematic-visual-storytelling.md" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\.gemini\\config\\skills\\remotion-dastras\\skills\\cinematic-motion\\SKILL.md" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\bin\\rea-cli.js" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\bin\\rea-word-timing.js" }
+      ]
+    },
+    {
+      "id": "openai_chatgpt_codex",
+      "name": "OpenAI ChatGPT / Code Interpreter & Codex CLI Ecosystem",
+      "surfaces": [
+        "ChatGPT Code Interpreter (sandboxed Python execution for ManimCE/SVG)",
+        "OpenAI Codex CLI (local Remotion, HyperFrames, HTML/GSAP)",
+        "Multi-Agent Academic & MCP Manim Pipelines (`TheoremExplainAgent`, `Code2Video`, `Manimator`, `manim-mcp`)"
+      ],
+      "primaryEngines": [
+        "ManimCE (Python + Cairo / OpenGL + LaTeX + FFmpeg)",
+        "HTML/Tailwind/GSAP + Playwright/Puppeteer (`nexu-io/html-video`, `iart-ai/motion-skills`)",
+        "Remotion / HyperFrames via Codex skills"
+      ],
+      "promptWorkflow": [
+        "Code Interpreter loop: Prompt -> Python ManimCE script -> `manim -pql` execution -> read Python/LaTeX traceback -> auto-patch coordinates/syntax -> emit downloadable MP4/GIF.",
+        "Research Multi-Agent loop (Code2Video / TheoremExplainAgent): Planner Agent (storyboard + narration) -> Coder Agent (Manim scripts + scope-guided auto-fix) -> VLM Critic Agent (visual inspection of rendered frames for overlaps/clipping)."
+      ],
+      "determinismGuarantees": {
+        "mechanism": "Manim renders scene graph mutations across discrete `dt = 1/fps` animation steps (`self.play(...)`, `run_time=...`); Code2Video adds VLM visual layout verification.",
+        "forbiddenPatterns": [
+          "Mixing ManimGL (`3b1b/manim`) and ManimCE syntax in LLM prompts",
+          "Uncalibrated LaTeX bounding boxes causing off-screen overflow without VLM critic pass"
+        ]
+      },
+      "keyMetrics": {
+        "theoremExplainBenchSize": 240,
+        "theoremExplainAgentO3MiniSuccessRatePct": 93.8,
+        "theoremExplainAgentOverallScore": 0.77,
+        "code2VideoBaselineImprovementPct": 40,
+        "code2VideoTeachQuizScore": "88.1 vs 55.0 baseline"
+      },
+      "pros": [
+        "Unmatched for mathematical proofs, geometric transforms, equations (LaTeX), and 3Blue1Brown-style pedagogical rigor",
+        "Self-correcting traceback + VLM critic loops (`Code2Video`) cut spatial layout defects by up to 40%",
+        "ChatGPT Code Interpreter executes and debugs ManimCE scripts zero-install in cloud sandbox"
+      ],
+      "cons": [
+        "Code Interpreter lacks persistent GPU/OpenGL preview, hits sandbox timeouts on multi-minute renders, and struggles with complex UI/browser mockups",
+        "ManimCE Cairo + LaTeX (`tex2pdf`) compilation creates high CPU latency and Python GIL bottlenecks",
+        "LLMs frequently hallucinate ManimGL vs ManimCE APIs unless constrained strictly to ManimCE"
+      ],
+      "sources": [
+        { "provenance": "web", "title": "TheoremExplainAgent (arXiv:2502.19400)", "url": "https://arxiv.org/abs/2502.19400" },
+        { "provenance": "web", "title": "Code2Video (arXiv:2510.01174 / showlab/Code2Video)", "url": "https://arxiv.org/abs/2510.01174" },
+        { "provenance": "web", "title": "Manimator (arXiv:2507.14306)", "url": "https://arxiv.org/abs/2507.14306" },
+        { "provenance": "web", "title": "marcelo-earth/generative-manim (GitHub)", "url": "https://github.com/marcelo-earth/generative-manim" },
+        { "provenance": "web", "title": "OwenPawl/chatgpt-manim (GitHub)", "url": "https://github.com/OwenPawl/chatgpt-manim" },
+        { "provenance": "web", "title": "paulnegz/manim-mcp (GitHub)", "url": "https://github.com/paulnegz/manim-mcp" },
+        { "provenance": "web", "title": "nexu-io/html-video & iart-ai/motion-skills (GitHub)", "url": "https://github.com/iart-ai/motion-skills" }
+      ]
+    },
+    {
+      "id": "cursor_web_agents",
+      "name": "Cursor & Modern Web Agent Video Pipelines",
+      "surfaces": [
+        "Cursor IDE (`.cursorrules` / `.cursor/rules` + `remotion-dev/skills`)",
+        "Revideo (`redotvideo/revideo`) Node/Canvas Automation",
+        "Motion Canvas (`motion-canvas/motion-canvas`) Vite Editor",
+        "Theatre.js (`theatre-js/theatre`) + Three.js/R3F"
+      ],
+      "primaryEngines": [
+        "Remotion (React DOM + Studio)",
+        "Revideo (MIT HTML5 Canvas + TypeScript generators + WebCodecs)",
+        "Motion Canvas (TypeScript ES6 generators + reactive signals + HTML5 Canvas)",
+        "Theatre.js (Keyframed WebGL/DOM Studio + `rafDrivers`)"
+      ],
+      "promptWorkflow": [
+        "Cursor + `.cursorrules` + `npx skills add remotion-dev/skills`: inject deterministic frame invariants -> scaffold -> `npx remotion studio` live browser hot-reload -> natural-language Cmd+I edits -> `npx remotion render`.",
+        "Revideo / Motion Canvas: author TypeScript `makeScene2D` generators (`yield* all(...)`) -> inspect in Vite player (60+ fps) -> batch headless export or PNG sequence -> FFmpeg."
+      ],
+      "determinismGuarantees": {
+        "mechanism": "Motion Canvas / Revideo drive ES6 generator ticks synchronously without browser wall-clock dependence; Theatre.js intercepts rAF via `createRafDriver` for deterministic frame stepping.",
+        "forbiddenPatterns": [
+          "React DOM reflow assumptions inside Canvas-first generators",
+          "Ungated `requestAnimationFrame` in Theatre.js without `rafDrivers`"
+        ]
+      },
+      "keyMetrics": {
+        "motionCanvasLivePreviewFps": "60+ FPS",
+        "revideoLicense": "MIT (no >3 seat commercial fee unlike Remotion)"
+      },
+      "pros": [
+        "Motion Canvas & Revideo bypass Blink DOM layout/reflow completely, delivering peak local 2D/vector/code-walkthrough render speed",
+        "Revideo provides MIT-licensed server-side headless rendering & WebCodecs integration",
+        "Theatre.js bridges artist-tweaked Bezier curves (Studio GUI) with programmatic Three.js/R3F code via deterministic `rafDrivers`"
+      ],
+      "cons": [
+        "Motion Canvas lacks first-class distributed cloud rendering (Lambda/CloudRun) out-of-the-box",
+        "Canvas-first engines cannot directly reuse React/Tailwind/shadcn UI component codebases without DOM rasterization",
+        "Theatre.js requires manual `rafDriver` + headless Playwright harness wiring for CI video export"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\SKILL.md" },
+        { "provenance": "web", "title": "motion-canvas/motion-canvas (GitHub)", "url": "https://github.com/motion-canvas/motion-canvas" },
+        { "provenance": "web", "title": "redotvideo/revideo (GitHub)", "url": "https://github.com/redotvideo/revideo" },
+        { "provenance": "web", "title": "theatre-js/theatre & rafDrivers docs", "url": "https://www.theatrejs.com/docs/latest/manual/rafDrivers" }
+      ]
+    }
+  ],
+  "renderingEngines": [
+    {
+      "id": "remotion",
+      "name": "Remotion (`remotion` + `@remotion/renderer` + `@remotion/lambda`)",
+      "language": "TypeScript / React",
+      "renderBackend": "DOM/CSS/SVG + `<HtmlInCanvas>` / `@remotion/three` via Headless Chromium + FFmpeg",
+      "clockModel": "Pure function of integer frame (`useCurrentFrame()`, `delayRender()`); concurrent multi-tab evaluation",
+      "gpuSupport": "ANGLE (`--gl=angle`, default in v5+) / SwiftShader on ANGLE (`--gl=swangle`) for CI",
+      "observedPerformanceMetrics": {
+        "local1080pThroughput": "~8–16+ FPS typical on modern hardware depending on React/DOM complexity (10s 1080p video ~6–13s)",
+        "ramPerChromiumTab": "~300 MB – 1+ GB depending on React tree & media cache (+30–80 MB for parallel FFmpeg encoding)",
+        "lambdaScaling": "Max 200 concurrent Lambdas; minimum `framesPerLambda` = 5; linear CPU scaling with `memorySizeInMb`"
+      },
+      "strengths": [
+        "React/Tailwind/UI reuse, Zod parameterization, AWS Lambda / Vercel / CloudRun scale, rich official ecosystem (`@remotion/effects`, `@remotion/motion-blur`, `@remotion/whisper-webgpu`)"
+      ],
+      "bottlenecks": [
+        "React reconciliation + Blink DOM layout/reflow per frame; multi-tab RAM contention; AAC muxing bottleneck on Lambda"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-markup\\REFERENCE.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-render\\REFERENCE.md" },
+        { "provenance": "web", "title": "Remotion Concurrency & Benchmark Docs", "url": "https://www.remotion.dev/docs/benchmark" },
+        { "provenance": "web", "title": "Remotion Lambda Docs", "url": "https://www.remotion.dev/docs/lambda" }
+      ]
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames (`heygen-com/hyperframes`)",
+      "language": "HTML / CSS / JS / GSAP",
+      "renderBackend": "Headless Chrome (`HeadlessExperimental.beginFrame` or `screenshot`) + FFmpeg",
+      "clockModel": "Paused `window.__timelines` + `hf-seek` event with `e.detail.waitUntil(promise)` + frozen `Date.now()` / `performance.now()`",
+      "gpuSupport": "Host GPU (`--browser-gpu` auto locally) or software GL (`--no-browser-gpu` / `--docker`); NVENC/VideoToolbox/VAAPI/QSV FFmpeg flag (`--gpu`)",
+      "observedPerformanceMetrics": {
+        "workerMemoryMB": "~256 MB per Chrome worker",
+        "pathTracing8s720pAppleM4Max": "10.8s (raster) vs 810.5s (path-traced, 32 spp, 6 bounces)",
+        "softwareGlFirstCompile": "~60s for path tracer shader at 320x180 (exceeds default 45s ready wait)",
+        "checkSweepRate": "8 FPS full-film craft sweep; 9 default layout/contrast samples"
+      },
+      "strengths": [
+        "Zero build/React overhead, ~450 editable registry blocks, `check --json` WCAG/craft/motion-sidecar gate, `BeginFrame` capture, `--chroma-subsampling 444`, `--docker --strict` reproducibility"
+      ],
+      "bottlenecks": [
+        "No React/NPM runtime bundling; Pro gate on `reverse-any-video`, `style-sampling`, and `cloud render`; host-vs-scene ID mismatches stall 45s"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\SKILL.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\runtimes.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\path-tracing.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes-cli\\references\\preview-render.md" },
+        { "provenance": "web", "title": "heygen-com/hyperframes (GitHub)", "url": "https://github.com/heygen-com/hyperframes" }
+      ]
+    },
+    {
+      "id": "motion_canvas_and_revideo",
+      "name": "Motion Canvas & Revideo (`motion-canvas/motion-canvas`, `redotvideo/revideo`)",
+      "language": "TypeScript (ES6 Generators + Reactive Signals)",
+      "renderBackend": "Direct HTML5 2D/WebGL Canvas -> Image Sequence / WebCodecs / FFmpeg",
+      "clockModel": "Synchronous generator stepping (`yield*`, `createSignal`); decoupled from `requestAnimationFrame`",
+      "gpuSupport": "Canvas 2D / WebGL shaders; Revideo adds headless Node server & WebCodecs paths",
+      "observedPerformanceMetrics": {
+        "liveEditorRate": "60+ FPS vector & code-block preview in Vite",
+        "relativeRenderSpeed": "Fastest local 2D/vector renderer (bypasses Blink DOM layout & React reconciliation)"
+      },
+      "strengths": [
+        "Superior programmatic code walkthroughs, mathematical vector choreography, zero DOM reflow tax, MIT license"
+      ],
+      "bottlenecks": [
+        "Cannot directly embed React/HTML UI mockups natively; Motion Canvas lacks built-in serverless cloud fan-out"
+      ],
+      "sources": [
+        { "provenance": "web", "title": "motion-canvas/motion-canvas", "url": "https://github.com/motion-canvas/motion-canvas" },
+        { "provenance": "web", "title": "redotvideo/revideo", "url": "https://github.com/redotvideo/revideo" }
+      ]
+    },
+    {
+      "id": "manim",
+      "name": "Manim (ManimCE vs ManimGL)",
+      "language": "Python + NumPy + LaTeX",
+      "renderBackend": "Cairo (CPU 2D vector) or ModernGL/OpenGL -> FFmpeg",
+      "clockModel": "Deterministic `Scene.construct()` timeline steps evaluated at fixed `dt = 1/fps`",
+      "gpuSupport": "CPU-bound in ManimCE Cairo default; optional OpenGL renderer (standard in ManimGL)",
+      "observedPerformanceMetrics": {
+        "aiBenchmarkTEB": "93.8% success rate, 0.77 score (`TheoremExplainAgent` + `o3-mini` on 240 STEM theorems)",
+        "aiBenchmarkCode2Video": "Up to 40% gain over baseline; 88.1 vs 55.0 TeachQuiz score"
+      },
+      "strengths": [
+        "Gold standard for 3Blue1Brown-grade equations, vector spaces, coordinate plots, and automated theorem proofs"
+      ],
+      "bottlenecks": [
+        "Slowest render pipeline under Python GIL + `tex2pdf` LaTeX compilation; poor fit for SaaS UI/CSS mockups"
+      ],
+      "sources": [
+        { "provenance": "web", "title": "TheoremExplainAgent (arXiv:2502.19400)", "url": "https://arxiv.org/abs/2502.19400" },
+        { "provenance": "web", "title": "Code2Video (arXiv:2510.01174)", "url": "https://arxiv.org/abs/2510.01174" },
+        { "provenance": "web", "title": "Manim Community", "url": "https://www.manim.community/" }
+      ]
+    },
+    {
+      "id": "theatre_js",
+      "name": "Theatre.js (`theatre-js/theatre`)",
+      "language": "TypeScript / JavaScript",
+      "renderBackend": "Any WebGL / Three.js / R3F / DOM target driven via `sheet.object` keyframes",
+      "clockModel": "Custom `rafDrivers` (`createRafDriver`) intercepting rAF ticks for deterministic stepping",
+      "gpuSupport": "Full Three.js / WebGL / custom GLSL shader control",
+      "observedPerformanceMetrics": {
+        "primaryAdvantage": "Hybrid GUI bezier curve editor + programmatic object binding"
+      },
+      "strengths": [
+        "Unrivaled for choreographing 3D camera splines, lights, and shader uniforms visually then exporting state JSON for deterministic code replay"
+      ],
+      "bottlenecks": [
+        "Not a standalone video renderer; requires pairing with Puppeteer/Playwright/Remotion capture harness"
+      ],
+      "sources": [
+        { "provenance": "web", "title": "theatre-js/theatre (GitHub)", "url": "https://github.com/theatre-js/theatre" },
+        { "provenance": "web", "title": "Theatre.js rafDrivers Manual", "url": "https://www.theatrejs.com/docs/latest/manual/rafDrivers" }
+      ]
+    },
+    {
+      "id": "playwright_cdp_capture",
+      "name": "Custom Playwright / Puppeteer / WebCodecs Frame-Capture Pipelines",
+      "language": "Node.js / TypeScript + CDP + FFmpeg / Mediabunny",
+      "renderBackend": "Headless Chromium + `Page.captureScreenshot` / `HeadlessExperimental.beginFrame` / `Emulation.setVirtualTimePolicy` / WebCodecs `VideoEncoder`",
+      "clockModel": "Virtual time policy override or explicit JS seek hook (`timecut`, `puppeteer-capture`, `hf-seek`)",
+      "gpuSupport": "ANGLE / SwiftShader (`--gl=swangle`) or in-browser WebCodecs hardware encode",
+      "observedPerformanceMetrics": {
+        "antiPattern": "Real-time `Page.startScreencast` drops frames under CPU/WebGL load",
+        "modernSpeedup": "WebCodecs + `Mediabunny`/`mp4box.js` eliminates disk PNG I/O bottleneck (orders of magnitude faster than `ffmpeg.wasm`)"
+      },
+      "strengths": [
+        "Universal bridge to record ANY interactive web app, Three.js scene, GSAP timeline, or Shadertoy canvas deterministically without Remotion React coupling"
+      ],
+      "bottlenecks": [
+        "Raw `page.screenshot()` incurs Node-to-Chrome IPC serialization overhead unless upgraded to `HeadlessExperimental.beginFrame` or WebCodecs"
+      ],
+      "sources": [
+        { "provenance": "web", "title": "Mediabunny WebCodecs Toolkit", "url": "https://mediabunny.dev" },
+        { "provenance": "web", "title": "timecut / puppeteer-capture patterns", "url": "https://github.com/tungs/timecut" }
+      ]
+    },
+    {
+      "id": "three_r3f_webgl",
+      "name": "Three.js / React Three Fiber / WebGPU & GLSL Shaders (`@remotion/three`, `hf-seek`, `three-gpu-pathtracer`)",
+      "language": "TypeScript / GLSL / WGSL",
+      "renderBackend": "WebGL2 / WebGPU inside Headless Chromium (`--gl=angle` or `--gl=swangle` SwiftShader)",
+      "clockModel": "In Remotion: `useCurrentFrame()` inside `<ThreeCanvas>` (R3F `useFrame()` strictly forbidden, `<Sequence layout='none'>`); in HyperFrames: `hf-seek` + `e.detail.waitUntil(promise)` + `window.__hf.buildReady` + `renderer.compileAsync()` + `AnimationMixer.setTime(frame / fps)`",
+      "gpuSupport": "ANGLE hardware GPU locally or `swangle` software fallback in CI/Docker",
+      "observedPerformanceMetrics": {
+        "rasterVsPathTrace": "HyperFrames 8s 720p Apple M4 Max: 10.8s raster vs 810.5s path-traced (32 spp, 6 bounces, 75x slower)",
+        "swiftShaderShaderCompile": "~60s first shader run at 320x180 for path tracer on software GL (exceeds default 45s timeout)",
+        "determinismHazard": "Unseeded Three.js `Math.random()` UUID sorting causes frame seams across distributed workers; NaN pixel turns whole frame black through bloom"
+      },
+      "strengths": [
+        "True hardware-lit 3D geometry, PBR materials, custom GLSL post-processing, and path-traced reflections when earned"
+      ],
+      "bottlenecks": [
+        "Headless GPU context flags (`--gl=angle`/`swangle`), async shader compilation hangs (`scheduler.yield()` traps), and software rasterization latency"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-markup\\3d.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\path-tracing.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\types\\3d.md" },
+        { "provenance": "web", "title": "Remotion Three.js & ANGLE GPU Docs", "url": "https://www.remotion.dev/docs/three" }
+      ]
+    }
+  ],
+  "agenticBenchmarks": [
+    {
+      "id": "theorem_explain_agent",
+      "name": "TheoremExplainAgent & TheoremExplainBench",
+      "domain": "Long-form (5+ min) STEM theorem explainers in Manim",
+      "architecture": "Planner Agent (story + narration) -> Coding Agent (Manim Python scripts)",
+      "metrics": "240 STEM theorems across 68 subfields; o3-mini achieved 93.8% execution success rate and 0.77 overall benchmark score",
+      "source": { "provenance": "web", "title": "arXiv:2502.19400 / TIGER-AI-Lab/TheoremExplainAgent", "url": "https://arxiv.org/abs/2502.19400" }
+    },
+    {
+      "id": "code2video",
+      "name": "Code2Video (MMMC & TeachQuiz)",
+      "domain": "Code-centric educational video generation in Manim",
+      "architecture": "Planner -> Coder (scope-guided auto-fix) -> VLM Critic (anchor visual prompts)",
+      "metrics": "Up to 40% improvement over direct code-gen baselines; TeachQuiz comprehension score 88.1 vs 55.0 baseline",
+      "source": { "provenance": "web", "title": "arXiv:2510.01174 / showlab/Code2Video", "url": "https://arxiv.org/abs/2510.01174" }
+    },
+    {
+      "id": "manimator",
+      "name": "Manimator",
+      "domain": "Research paper to visual explanation pipeline in Manim",
+      "architecture": "Paper ingestion -> LLM scene structuring -> Manim compilation",
+      "metrics": "Automates paper-to-Manim video transformation",
+      "source": { "provenance": "web", "title": "arXiv:2507.14306", "url": "https://arxiv.org/abs/2507.14306" }
+    },
+    {
+      "id": "remotion_dev_skills",
+      "name": "remotion-dev/skills & claude-code-plugin",
+      "domain": "Claude Code / Cursor / Codex skill injection for React video",
+      "architecture": "Modular SKILL.md + sub-reference markdown contracts",
+      "metrics": "~9.1k GitHub stars; local installed skill version 4.0.543",
+      "source": { "provenance": "web", "title": "github.com/remotion-dev/skills", "url": "https://github.com/remotion-dev/skills" }
+    },
+    {
+      "id": "hyperframes_registry",
+      "name": "HyperFrames Registry & Check Pipeline",
+      "domain": "Agent-native HTML/GSAP video assembly & headless verification",
+      "architecture": "Zero-bundler HTML + paused GSAP + ~450 editable registry items + 8fps Playwright/Chrome check",
+      "metrics": "~450 blocks/components; ~33 MB local semantic search index; ~256 MB RAM per Chrome worker",
+      "source": { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes-registry\\SKILL.md" }
+    }
+  ],
+  "audioAndAlignmentStacks": [
+    {
+      "id": "elevenlabs_timestamps",
+      "name": "ElevenLabs TTS (`convertWithTimestamps` / Forced Alignment + `@remotion/elevenlabs`)",
+      "type": "Cloud Neural TTS + Native Timestamps",
+      "nativeWordTimestamps": true,
+      "latencyAndRtf": "75–100ms median model inference (Flash v2.5 / Turbo); ~200–250ms real-world TTFB",
+      "pros": [
+        "Single API call returns audio + character/word-level start/end timestamps natively",
+        "Official `@remotion/elevenlabs` / `Caption` integration"
+      ],
+      "cons": [
+        "Paid API cost and concurrency tier caps",
+        "Requires `ELEVENLABS_API_KEY` and network access"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-markup\\voiceover.md" },
+        { "provenance": "web", "title": "ElevenLabs Speech-to-Text / Timestamps Docs", "url": "https://elevenlabs.io/docs" }
+      ]
+    },
+    {
+      "id": "edge_tts_rea_tightener",
+      "name": "Edge TTS (`edge-tts-universal`) + `WordBoundary` + FFmpeg Silence Tightener (REA Repo)",
+      "type": "Neural Cloud TTS + Native WordBoundary + Local FFmpeg Mastering",
+      "nativeWordTimestamps": true,
+      "latencyAndRtf": "Zero API key cost; fast streaming synthesis + local `silencedetect` + `-14 LUFS` EBU R128 pass",
+      "pros": [
+        "Free high-quality neural voices (`en-US-AndrewNeural`) with native `WordBoundary` events",
+        "Deterministic pause compression + word-timestamp remapping (`bin/rea-word-timing.js`)"
+      ],
+      "cons": [
+        "Requires internet connection to Microsoft Edge TTS endpoint",
+        "Fewer expressive/cloning controls than ElevenLabs"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\bin\\rea-word-timing.js" },
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\.gemini\\config\\skills\\remotion-dastras\\SKILL.md" }
+      ]
+    },
+    {
+      "id": "gemini_flash_tts",
+      "name": "Gemini Flash TTS (`@google/genai`)",
+      "type": "Neural Cloud TTS",
+      "nativeWordTimestamps": false,
+      "latencyAndRtf": "Sub-100ms TTFB",
+      "pros": [
+        "Ultra-low TTFB and expressive prosody via Gemini multimodal models"
+      ],
+      "cons": [
+        "Does not natively emit word-level alignment timestamps in standard TTS payloads; requires secondary WhisperX / Whisper.cpp alignment pass"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\package.json" },
+        { "provenance": "web", "title": "Gemini API TTS Docs", "url": "https://ai.google.dev" }
+      ]
+    },
+    {
+      "id": "whisperx_wav2vec2",
+      "name": "WhisperX + wav2vec2 Phoneme Forced Alignment",
+      "type": "Local/GPU Speech-to-Text + Forced Alignment",
+      "nativeWordTimestamps": true,
+      "latencyAndRtf": "GPU-accelerated batching; snaps raw Whisper segments to exact phoneme boundaries",
+      "pros": [
+        "High temporal accuracy for karaoke captions and beat-locked cuts on arbitrary/mixed audio",
+        "Mitigates Whisper segment drift"
+      ],
+      "cons": [
+        "Heavy Python/PyTorch/CUDA dependency stack"
+      ],
+      "sources": [
+        { "provenance": "web", "title": "m-bain/whisperX (GitHub / arXiv)", "url": "https://github.com/m-bain/whisperX" }
+      ]
+    },
+    {
+      "id": "whisper_cpp_and_remotion_webgpu",
+      "name": "Whisper.cpp / `@remotion/whisper-webgpu` + `mediabunny`",
+      "type": "Local C++/GGML or WebGPU STT",
+      "nativeWordTimestamps": true,
+      "latencyAndRtf": "Whisper.cpp CPU/Metal RTF: 0.05–0.15 (tiny/base), 0.2–0.5 (small/medium)",
+      "pros": [
+        "Zero Python runtime; `@remotion/whisper-webgpu` decodes audio via `mediabunny` to 16kHz `pcm-f32` and emits standardized `Caption[]` JSON"
+      ],
+      "cons": [
+        "`@remotion/whisper-webgpu` requires compatible GPU (no Linux arm64); Whisper hallucinates 'Thank you.' on silence unless filtered via FFmpeg `silencedetect=noise=-35dB:d=0.6`"
+      ],
+      "sources": [
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\remotion-captions\\transcribe-captions.md" },
+        { "provenance": "local", "ref": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\references\\captions.md" },
+        { "provenance": "web", "title": "whisper.cpp & Remotion Whisper docs", "url": "https://www.remotion.dev/docs/whisper-webgpu" }
+      ]
+    }
+  ],
+  "localSkillContractsComparison": [
+    {
+      "skill": "hyperframes",
+      "path": "C:\\Users\\win10\\.agents\\skills\\hyperframes\\SKILL.md",
+      "frameworkTarget": "Plain HTML/CSS + GSAP / hf-seek",
+      "layoutAndSafetyContract": "90% action-safe, 80% title-safe, >=28px text @ 1080p (2.6% short side), WCAG AA 4.5:1/3:1 enforced by `check`, explicit opt-out `data-layout-allow-*` attributes",
+      "motionContract": "Dedicated `motion.md` & `spec.md`: ease by role, 40-50% shorter exits, 30-50% overlap, dead-still landed titles, 3-5 motivated transition types, `*.motion.json` seek assertions, banned dark-void/glow/floating defaults",
+      "mediaAndAudioContract": "Mandatory `data-has-audio='true'` or `muted`; peak 1 frame after visual; `-16 to -14 LUFS` social, `-1 dBTP` ceiling; `hyperframes audio --json` verification"
+    },
+    {
+      "skill": "hyperframes-registry",
+      "path": "C:\\Users\\win10\\.agents\\skills\\hyperframes-registry\\SKILL.md",
+      "frameworkTarget": "HyperFrames HTML/GSAP source registry",
+      "layoutAndSafetyContract": "~450 editable source blocks/components (`compositions/<name>.html`), beat-synced via `hyperframes beats`, re-brandable via `data-variable-values`",
+      "motionContract": "Search-before-build policy (`catalog --query` local words or 33MB `--on-device` semantic tier); gap telemetry via `feedback --search-miss`",
+      "mediaAndAudioContract": "Beat times offset relative to host `data-start`"
+    },
+    {
+      "skill": "style-sampling",
+      "path": "C:\\Users\\win10\\.agents\\skills\\style-sampling\\SKILL.md",
+      "frameworkTarget": "HyperFrames Pro Templates (`templates/<slug>/`)",
+      "layoutAndSafetyContract": "5 curated series (`collage-explainer` Vox, `finance-explainer` 小Lin说, `animated-science-explainer` Kurzgesagt, `3d-brand-explainer` Fern, `3d-true-crime` Fern)",
+      "motionContract": "Series `REMIX.md` grammar + two mandatory human gates (storyboard, draft); strict ban on cloning original creator face/voice/brand",
+      "mediaAndAudioContract": "User's own voice (+ face for presenter style) or HeyGen generation governed by `.hyperframes/credit-limit.json`"
+    },
+    {
+      "skill": "remotion-best-practices",
+      "path": "C:\\Users\\win10\\.gemini\\config\\skills\\remotion-best-practices\\SKILL.md",
+      "frameworkTarget": "Remotion 4.0.543 (React/TypeScript)",
+      "layoutAndSafetyContract": "Modular `<Composition>`, `<Interactive.*>` Studio-editable inline `interpolate()` + `scale`/`translate`/`rotate` shorthands, WebMCP Studio preview",
+      "motionContract": "`useCurrentFrame()`, `Easing.bezier()`, `Easing.spring()`, `output: 'perceptual-scale'`, `<HtmlInCanvasMotionBlur>`, `@remotion/effects` WebGL2/WebGPU, `@remotion/three` `<ThreeCanvas>` (forbids `useFrame()`)",
+      "mediaAndAudioContract": "`@remotion/media` (`<Video>`, `<Audio>`), ElevenLabs `calculateMetadata` duration locking, `@remotion/whisper-webgpu` + `mediabunny` `Caption[]` JSON"
+    },
+    {
+      "skill": "remotion-dastras (REA Repo Baseline)",
+      "path": "c:\\Users\\win10\\Documents\\antigravity-remotion-skills\\.gemini\\config\\skills\\remotion-dastras\\SKILL.md",
+      "frameworkTarget": "Remotion Engine for Antigravity (`bin/rea-cli.js` v2.4.0)",
+      "layoutAndSafetyContract": "`>=75%` motion canvas allocation, `<=5` words overlay headline, `<=3` words pill/node, `<=10` non-caption words total, `1.0x` settled typography, `>=1120px` desktop code panes at `>=23px`",
+      "motionContract": "`src/engines/cinematic/` split-plane 3D camera + Screen Studio Catmull-Rom cursor + `pathLength={1}` Bezier streams + `1.8-3.0s` cadence; `rea motion-lint`, `rea audit-polish`, `rea storyboard`, `rea art-director`",
+      "mediaAndAudioContract": "Audio-first `rea voice` (Edge TTS `WordBoundary`) + `rea words --tighten` (-14 LUFS) + deterministic PRNG `rea sfx` (`>=0.35s` debounce) + `rea smoke-audio` + >120s `rea render-long` chunking"
+    }
+  ]
+}

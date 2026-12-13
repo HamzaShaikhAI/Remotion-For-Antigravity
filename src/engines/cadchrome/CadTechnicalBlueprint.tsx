@@ -1,6 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useVideoConfig } from 'remotion';
-import { AMANI_BLUEPRINT_DATA } from './types.ts';
+import { AMANI_BLUEPRINT_DATA } from './types';
 
 export interface CadTechnicalBlueprintProps {
   frame: number;

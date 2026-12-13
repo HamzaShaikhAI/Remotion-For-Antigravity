@@ -1,7 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useVideoConfig } from 'remotion';
-import { MotionLabCard } from './types.ts';
-import { MotionLabMascot } from './MotionLabMascot.tsx';
+import { MotionLabCard } from './types';
+import { MotionLabMascot } from './MotionLabMascot';
 
 export interface MotionLabBrowserCardProps {
   card: MotionLabCard;

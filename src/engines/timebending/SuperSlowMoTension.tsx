@@ -74,7 +74,6 @@ export const SuperSlowMoTension: React.FC<SuperSlowMoTensionProps> = ({
         style={{
           pointerEvents: 'none',
           background: `radial-gradient(circle, transparent 40%, rgba(0, 0, 0, ${heartbeatVignetteOpacity}))`,
-          transition: 'background 0.1s ease-out',
         }}
       />
 

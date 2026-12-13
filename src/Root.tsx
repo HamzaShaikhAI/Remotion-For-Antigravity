@@ -68,12 +68,47 @@ import {
   AI_DEMO_ACTS_MANIFEST,
   getAiDemoDuration,
 } from './compositions/ai_agent_demo/AiDemoMaster';
+import {
+  WordTimedEditorial16x9,
+  WordTimedEditorialShorts,
+  WORD_TIMED_PROOF_TIMELINE,
+} from './compositions/WordTimedEditorialProof';
+import {
+  CinematicVisual16x9,
+  CinematicVisualShorts,
+  CINEMATIC_VISUAL_TIMELINE,
+} from './compositions/CinematicVisualShowcase';
+import {
+  Video01AndroidOptimizer,
+  Video02AgentForgeWipe,
+  VIDEO01_TIMELINE,
+  VIDEO02_TIMELINE,
+  VIDEO01_ACTS,
+  VIDEO02_ACTS,
+  Short05OppoA57,
+  Short09SecretScanner,
+  SPRINT1_SHORT_PRESETS,
+} from './compositions/sprint1_slate/Sprint1Acts';
+import { BenchSaas3dLaunch } from '../benchmarks/compositions/BenchSaas3dLaunch';
+import { BenchScreenStudioApp } from '../benchmarks/compositions/BenchScreenStudioApp';
+import { BenchShikiCodeExplainer } from '../benchmarks/compositions/BenchShikiCodeExplainer';
+import { BenchFlubberManimProof } from '../benchmarks/compositions/BenchFlubberManimProof';
+import { BenchHyperFramesHybrid } from '../benchmarks/compositions/BenchHyperFramesHybrid';
+import { BenchShortsRetention9x16 } from '../benchmarks/compositions/BenchShortsRetention9x16';
+
+const INCLUDE_LEGACY =
+  typeof process !== 'undefined' &&
+  (process.env?.REA_INCLUDE_LEGACY === '1' || process.env?.REMOTION_INCLUDE_LEGACY === '1');
+const INCLUDE_BENCHMARKS =
+  typeof process === 'undefined' || process.env?.REA_BENCHMARKS !== '0';
 
 export const RemotionRoot: React.FC = () => {
   const reaMasterDuration = (reaMasterTimeline as any)[reaMasterTimeline.length - 1]?.endFrame || 11800;
 
   return (
     <>
+      {INCLUDE_LEGACY && (
+        <Folder name="Legacy-And-External-Media">
       {/* 10.6-Minute Master Engineering Documentary: AgentForge Zero-Trust Runtime (1920x1080 @ 30fps) */}
       <Composition
         id="AgentForgeMasterDoc"
@@ -227,7 +262,6 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1080}
       />
-
       {/* Motion Lab Studio 3D Glassmorphic Bento Showcase (1440x1800, 30s @ 60fps) */}
       <Composition
         id="MotionLabShowcase"
@@ -348,7 +382,6 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-
       {/* 9:16 REA V4.0 Master Cinematic Short (The Paradox of Focus) */}
       <Composition
         id="ParadoxOfFocus"
@@ -408,6 +441,8 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+        </Folder>
+      )}
 
       {/* 16:9 Cinematic Hyperspeed Cyberpunk FPV Drone Dive */}
       <Composition
@@ -469,6 +504,8 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
 
+      {INCLUDE_LEGACY && (
+        <>
       <Composition
         id="HollywoodIntuitionMaster"
         component={HollywoodIntuitionMaster}
@@ -578,6 +615,162 @@ export const RemotionRoot: React.FC = () => {
           />
         ))}
       </Folder>
+
+      {/* Sprint 1 Vertical Shorts (Next-10 Slate: 9:16 1080x1920 @ 30fps) */}
+      <Composition
+        id="Short05OppoA57"
+        component={Short05OppoA57}
+        durationInFrames={SPRINT1_SHORT_PRESETS.oppo_short05.durationInFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={SPRINT1_SHORT_PRESETS.oppo_short05.props}
+      />
+      <Composition
+        id="Short09SecretScanner"
+        component={Short09SecretScanner}
+        durationInFrames={SPRINT1_SHORT_PRESETS.secret_short09.durationInFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={SPRINT1_SHORT_PRESETS.secret_short09.props}
+      />
+
+      {/* Sprint 1 Long-Form Flagship #1: Android AI Optimizer (1920x1080 @ 30fps, 5 Acts) */}
+      <Composition
+        id="Video01AndroidOptimizer"
+        component={Video01AndroidOptimizer}
+        durationInFrames={VIDEO01_TIMELINE.totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Folder name="Video01-Segments">
+        {VIDEO01_ACTS.map((seg) => (
+          <Composition
+            key={seg.id}
+            id={seg.id}
+            component={seg.comp}
+            durationInFrames={VIDEO01_TIMELINE.acts.find((a) => a.act === seg.act)?.durationFrames || 300}
+            fps={30}
+            width={1920}
+            height={1080}
+          />
+        ))}
+      </Folder>
+
+      {/* Sprint 1 Long-Form Flagship #2: AgentForge Permission Firewall (1920x1080 @ 30fps, 5 Acts) */}
+      <Composition
+        id="Video02AgentForgeWipe"
+        component={Video02AgentForgeWipe}
+        durationInFrames={VIDEO02_TIMELINE.totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Folder name="Video02-Segments">
+        {VIDEO02_ACTS.map((seg) => (
+          <Composition
+            key={seg.id}
+            id={seg.id}
+            component={seg.comp}
+            durationInFrames={VIDEO02_TIMELINE.acts.find((a) => a.act === seg.act)?.durationFrames || 300}
+            fps={30}
+            width={1920}
+            height={1080}
+          />
+        ))}
+      </Folder>
+        </>
+      )}
+      <Folder name="Word-Timed-Editorial-Proof">
+        <Composition
+          id="WordTimedEditorial16x9"
+          component={WordTimedEditorial16x9}
+          durationInFrames={WORD_TIMED_PROOF_TIMELINE.totalFrames}
+          fps={WORD_TIMED_PROOF_TIMELINE.fps}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="WordTimedEditorialShorts"
+          component={WordTimedEditorialShorts}
+          durationInFrames={WORD_TIMED_PROOF_TIMELINE.totalFrames}
+          fps={WORD_TIMED_PROOF_TIMELINE.fps}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Cinematic-Visual-Showcase">
+        <Composition
+          id="CinematicVisual16x9"
+          component={CinematicVisual16x9}
+          durationInFrames={CINEMATIC_VISUAL_TIMELINE.totalFrames}
+          fps={CINEMATIC_VISUAL_TIMELINE.fps}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="CinematicVisualShorts"
+          component={CinematicVisualShorts}
+          durationInFrames={CINEMATIC_VISUAL_TIMELINE.totalFrames}
+          fps={CINEMATIC_VISUAL_TIMELINE.fps}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      {INCLUDE_BENCHMARKS && (
+        <Folder name="Benchmarks">
+          <Composition
+            id="BenchSaas3dLaunch"
+            component={BenchSaas3dLaunch}
+            durationInFrames={1500}
+            fps={60}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="BenchScreenStudioApp"
+            component={BenchScreenStudioApp}
+            durationInFrames={1200}
+            fps={60}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="BenchShikiCodeExplainer"
+            component={BenchShikiCodeExplainer}
+            durationInFrames={1500}
+            fps={60}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="BenchFlubberManimProof"
+            component={BenchFlubberManimProof}
+            durationInFrames={1800}
+            fps={60}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="BenchHyperFramesHybrid"
+            component={BenchHyperFramesHybrid}
+            durationInFrames={1200}
+            fps={60}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="BenchShortsRetention9x16"
+            component={BenchShortsRetention9x16}
+            durationInFrames={1320}
+            fps={60}
+            width={1080}
+            height={1920}
+          />
+        </Folder>
+      )}
     </>
   );
 };

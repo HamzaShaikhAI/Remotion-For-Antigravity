@@ -14,6 +14,15 @@ const { spawn, execSync } = require('child_process');
 
 const VERSION = '2.4.0';
 
+function loadTsEngine(distSubpath, tsSubpath) {
+  const repoRoot = path.resolve(__dirname, '..');
+  const compiledPath = path.join(repoRoot, 'dist-cli', distSubpath);
+  if (fs.existsSync(compiledPath)) {
+    return require(compiledPath);
+  }
+  return require(path.join(repoRoot, 'src', tsSubpath));
+}
+
 // ANSI terminal colors
 const colors = {
   reset: '\x1b[0m',
@@ -576,12 +585,8 @@ export const AnimatedCaptions: React.FC<{
           config: { damping: 10, mass: 0.5, stiffness: 170 },
         });
 
-        const scale = isActive
-          ? interpolate(wordSpring, [0, 1], [0.95, 1.18])
-          : 1.0;
-
         const color = isActive ? activeColor : inactiveColor;
-        const textShadow = isActive ? \`0 0 24px \${activeColor}, 0 0 40px \${activeColor}\` : 'none';
+        const textShadow = isActive ? \`0 0 18px \${activeColor}\` : 'none';
 
         return (
           <span
@@ -591,14 +596,13 @@ export const AnimatedCaptions: React.FC<{
               alignItems: 'center',
               justifyContent: 'center',
               color,
-              transform: \`scale(\${scale})\`,
+              transform: 'none',
               textShadow,
               backgroundColor: isActive && highlightPill ? 'rgba(0, 245, 255, 0.16)' : 'transparent',
               border: isActive && highlightPill ? \`2px solid \${activeColor}\` : '2px solid transparent',
-              borderRadius: 14,
-              padding: isActive && highlightPill ? '4px 18px' : '4px 8px',
-              boxShadow: isActive && highlightPill ? '0 0 30px rgba(0, 245, 255, 0.45)' : 'none',
-              transformOrigin: 'center center',
+              borderRadius: 12,
+              padding: '4px 12px',
+              boxShadow: isActive && highlightPill ? '0 0 24px rgba(0, 245, 255, 0.32)' : 'none',
             }}
           >
             {item.word}
@@ -1382,6 +1386,21 @@ $synth.Dispose()
     const frames30 = Math.ceil((durationSec + 0.25) * 30);
     const frames60 = Math.ceil((durationSec + 0.25) * 60);
 
+    const { auditAudioSmokeTest } = require('../src/engines/studio/mean-art-director');
+    const smokeFfmpeg = (() => {
+      try {
+        const p = require('ffmpeg-static');
+        if (p && fs.existsSync(p)) return p;
+      } catch (e) {}
+      return getFfmpegPath();
+    })();
+    const smoke = auditAudioSmokeTest(path.resolve(outPath), smokeFfmpeg, 3.0);
+    if (!smoke.passed) {
+      logError(smoke.reason);
+      process.exit(1);
+    }
+    logSuccess(smoke.reason);
+
     console.log(`\n${colors.bold}${colors.cyan}--- Audio Timing Telemetry ---${colors.reset}`);
     console.log(`  Duration:        ${durationSec.toFixed(2)} seconds`);
     console.log(`  Target Frames:   ${colors.green}${frames30} frames @ 30fps${colors.reset} | ${frames60} frames @ 60fps`);
@@ -1390,6 +1409,61 @@ $synth.Dispose()
     logError(`Voiceover generation failed (${provider}): ${err.message}`);
     process.exit(1);
   }
+}
+
+// Command: smoke-audio (Fast 3-second pre-render audio & phonetic smoke test)
+async function handleSmokeAudio(args) {
+  const textArg = args.find((a) => a.startsWith('--text='));
+  const durArg = args.find((a) => a.startsWith('--duration='));
+  const sampleSec = durArg ? Math.max(0.5, parseFloat(durArg.split('=')[1]) || 3.0) : 3.0;
+  const targetArg = args[1] && !args[1].startsWith('--') ? args[1] : null;
+  const { applyPhoneticLexicon } = require('./phonetic-lexicon.js');
+  const { auditAudioSmokeTest } = require('../src/engines/studio/mean-art-director');
+  const ff = (() => {
+    try {
+      const p = require('ffmpeg-static');
+      if (p && fs.existsSync(p)) return p;
+    } catch (e) {}
+    return getFfmpegPath();
+  })();
+
+  if (textArg) {
+    const raw = textArg.split('=').slice(1).join('=');
+    const lex = applyPhoneticLexicon(raw);
+    logInfo(`Phonetic preview (${lex.replacementsApplied.length} rule(s)): ${lex.spokenText}`);
+    const tmpAudio = path.join(os.tmpdir(), `rea_smoke_${Date.now()}.mp3`);
+    try {
+      execSync(`edge-tts --text ${JSON.stringify(lex.spokenText)} --write-media "${tmpAudio}" --voice en-US-AndrewNeural`, { stdio: 'pipe' });
+      const smoke = auditAudioSmokeTest(tmpAudio, ff, sampleSec);
+      if (!smoke.passed) {
+        logError(smoke.reason);
+        process.exit(1);
+      }
+      logSuccess(smoke.reason);
+    } finally {
+      if (fs.existsSync(tmpAudio)) fs.unlinkSync(tmpAudio);
+    }
+    return;
+  }
+
+  if (!targetArg) {
+    logError('Usage: rea smoke-audio <audio-file.mp3|.wav> [--duration=3] OR rea smoke-audio --text="Visit hamzashaikhai.com..."');
+    process.exit(1);
+  }
+
+  const resolved = path.resolve(process.cwd(), targetArg);
+  if (args.includes('--strict')) {
+    const { handleAudioQaCli } = require('./rea-audio-qa');
+    const ok = handleAudioQaCli([resolved, ...args.slice(2)]);
+    if (!ok) process.exit(1);
+    return;
+  }
+  const smoke = auditAudioSmokeTest(resolved, ff, sampleSec);
+  if (!smoke.passed) {
+    logError(smoke.reason);
+    process.exit(1);
+  }
+  logSuccess(smoke.reason);
 }
 
 // Helper: Syllable and Cliché Script Auditor
@@ -1961,8 +2035,8 @@ function handleInit(projectName) {
     dependencies: {
       react: '^18.2.0',
       'react-dom': '^18.2.0',
-      remotion: '^4.0.0',
-      '@remotion/cli': '^4.0.0',
+      remotion: '4.0.543',
+      '@remotion/cli': '4.0.543',
     },
     devDependencies: {
       typescript: '^5.0.0',
@@ -2035,49 +2109,79 @@ export interface MainVideoProps {
 
 export const MainVideo: React.FC<MainVideoProps> = ({ title, subtitle }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
 
   const titleSpring = spring({
     frame,
     fps,
-    config: { damping: 12, mass: 0.6, stiffness: 140 },
+    config: { damping: 24, mass: 0.7, stiffness: 220 },
   });
-
-  const titleScale = interpolate(titleSpring, [0, 1], [0.85, 1.0]);
-  const titleOpacity = interpolate(titleSpring, [0, 1], [0, 1]);
-  const subtitleOpacity = interpolate(frame, [15, 30], [0, 1], { extrapolateRight: 'clamp' });
+  const settled = titleSpring > 0.985;
+  const titleOffset = settled ? 0 : interpolate(titleSpring, [0, 1], [18, 0]);
+  const titleOpacity = interpolate(titleSpring, [0, 1], [0, 1], { extrapolateRight: 'clamp' });
+  const subtitleOpacity = interpolate(frame, [10, 24], [0, 1], { extrapolateRight: 'clamp' });
+  const barProgress = interpolate(frame, [0, durationInFrames], [0, 100], { extrapolateRight: 'clamp' });
+  const orbitDeg = (frame * 1.8) % 360;
 
   return (
     <AbsoluteFill
       style={{
         backgroundColor: '#0a0f1d',
+        backgroundImage: 'radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.16), transparent 62%)',
         justifyContent: 'center',
         alignItems: 'center',
-        fontFamily: 'system-ui, sans-serif',
+        fontFamily: 'Inter, system-ui, sans-serif',
+        overflow: 'hidden',
       }}
     >
-      <h1
+      <div
         style={{
-          fontSize: 72,
-          fontWeight: 900,
-          color: '#ffffff',
-          transform: \`scale(\${titleScale})\`,
-          opacity: titleOpacity,
-          margin: 0,
+          position: 'relative',
+          padding: '44px 56px',
+          borderRadius: 24,
+          border: '1px solid rgba(148, 163, 184, 0.24)',
+          backgroundColor: 'rgba(15, 23, 42, 0.78)',
+          textAlign: 'center',
+          maxWidth: '82%',
         }}
       >
-        {title}
-      </h1>
-      <p
-        style={{
-          fontSize: 32,
-          color: '#94a3b8',
-          marginTop: 20,
-          opacity: subtitleOpacity,
-        }}
-      >
-        {subtitle}
-      </p>
+        <div
+          style={{
+            width: 56,
+            height: 6,
+            borderRadius: 999,
+            margin: '0 auto 24px',
+            background: \`linear-gradient(\${orbitDeg}deg, #38bdf8, #818cf8)\`,
+          }}
+        />
+        <h1
+          style={{
+            fontSize: 64,
+            fontWeight: 900,
+            color: '#ffffff',
+            transform: settled ? 'none' : \`translate3d(0, \${titleOffset.toFixed(2)}px, 0)\`,
+            opacity: titleOpacity,
+            margin: 0,
+            lineHeight: 1.08,
+          }}
+        >
+          {title}
+        </h1>
+        <p
+          style={{
+            fontSize: 28,
+            color: '#cbd5e1',
+            marginTop: 18,
+            marginBottom: 28,
+            opacity: subtitleOpacity,
+          }}
+        >
+          {subtitle}
+        </p>
+        <div style={{ width: '100%', height: 6, borderRadius: 999, backgroundColor: 'rgba(148, 163, 184, 0.18)', overflow: 'hidden' }}>
+          <div style={{ width: \`\${barProgress.toFixed(1)}%\`, height: '100%', backgroundColor: '#38bdf8' }} />
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -2135,7 +2239,118 @@ function handleAdd(pluginName) {
 }
 
 // Command: validate
-function handleValidate(compositionId, isSilent = false) {
+function resolveLocalImport(fromFile, spec) {
+  if (!spec || !spec.startsWith('.')) return null;
+  const base = path.resolve(path.dirname(fromFile), spec);
+  const candidates = [
+    base,
+    `${base}.tsx`,
+    `${base}.ts`,
+    `${base}.jsx`,
+    `${base}.js`,
+    `${base}.json`,
+    path.join(base, 'index.tsx'),
+    path.join(base, 'index.ts'),
+    path.join(base, 'index.js'),
+  ];
+  return candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) || null;
+}
+
+function parseRootCompositions(rootTsxPath) {
+  const content = fs.readFileSync(rootTsxPath, 'utf8');
+  const symbolToFile = new Map();
+  const importRegex = /import\s+(?:\{([^}]+)\}|([A-Za-z0-9_$]+))\s+from\s+['"]([^'"]+)['"]/g;
+  let m;
+  while ((m = importRegex.exec(content)) !== null) {
+    const resolved = resolveLocalImport(rootTsxPath, m[3]);
+    if (!resolved) continue;
+    if (m[1]) {
+      m[1].split(',').forEach((part) => {
+        const alias = part.trim().split(/\s+as\s+/).pop().trim();
+        if (alias) symbolToFile.set(alias, resolved);
+      });
+    } else if (m[2]) {
+      symbolToFile.set(m[2].trim(), resolved);
+    }
+  }
+
+  const lines = content.split(/\r?\n/);
+  const comps = [];
+  let legacyDepth = 0;
+  let braceDepthAtLegacyStart = 0;
+  let currentBlock = [];
+  let inComp = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/\{INCLUDE_LEGACY\s*&&/.test(line)) {
+      legacyDepth++;
+      braceDepthAtLegacyStart = 0;
+    }
+    if (legacyDepth > 0) {
+      for (const ch of line) {
+        if (ch === '{') braceDepthAtLegacyStart++;
+        else if (ch === '}') braceDepthAtLegacyStart--;
+      }
+      if (braceDepthAtLegacyStart <= 0 && !/\{INCLUDE_LEGACY\s*&&/.test(line) && /\}\)/.test(line)) {
+        legacyDepth = Math.max(0, legacyDepth - 1);
+      }
+    }
+    if (/<Composition\b/.test(line)) {
+      inComp = true;
+      currentBlock = [line];
+    } else if (inComp) {
+      currentBlock.push(line);
+    }
+    if (inComp && /(\/>|<\/Composition>)/.test(line)) {
+      inComp = false;
+      const block = currentBlock.join('\n');
+      const idMatch = block.match(/id\s*=\s*["']([^"']+)["']|id\s*=\s*\{`([^`]+)`\}/);
+      const compMatch = block.match(/component\s*=\s*\{([A-Za-z0-9_$.]+)\}/);
+      const id = idMatch ? (idMatch[1] || idMatch[2]) : null;
+      const compSym = compMatch ? compMatch[1] : null;
+      if (id || compSym) {
+        comps.push({
+          id,
+          componentSymbol: compSym,
+          file: compSym ? symbolToFile.get(compSym) || null : null,
+          isLegacy: legacyDepth > 0,
+        });
+      }
+      currentBlock = [];
+    }
+  }
+  return { comps, symbolToFile };
+}
+
+function collectGraphFiles(entryFiles, out = new Set()) {
+  const queue = [...entryFiles].filter(Boolean);
+  while (queue.length > 0) {
+    const cur = path.resolve(queue.shift());
+    if (out.has(cur) || !fs.existsSync(cur)) continue;
+    out.add(cur);
+    if (!/\.(tsx|ts|jsx|js)$/.test(cur)) continue;
+    const text = fs.readFileSync(cur, 'utf8');
+    const depRegex = /(?:from|import|require\s*\()\s*['"](\.[^'"]+)['"]/g;
+    let dep;
+    while ((dep = depRegex.exec(text)) !== null) {
+      const target = resolveLocalImport(cur, dep[1]);
+      if (target && !out.has(path.resolve(target))) {
+        queue.push(target);
+      }
+    }
+  }
+  return out;
+}
+
+function handleValidate(inputArg, isSilent = false) {
+  const argList = Array.isArray(inputArg) ? inputArg : (inputArg ? [inputArg] : []);
+  const warnOnly = argList.includes('--warn-only');
+  const includeLegacy = argList.includes('--include-legacy') || process.env.REA_INCLUDE_LEGACY === '1';
+  const compFlag = argList.find((a) => a.startsWith('--comp='))?.slice('--comp='.length);
+  const compPositional = argList.find((a) => !a.startsWith('-'));
+  const compositionId = compFlag || compPositional || null;
+
   const projectRoot = process.cwd();
   let srcDir = path.join(projectRoot, 'src');
   let publicDir = path.join(projectRoot, 'public');
@@ -2153,46 +2368,90 @@ function handleValidate(compositionId, isSilent = false) {
   }
 
   const issues = [];
-
-  if (!fs.existsSync(srcDir)) {
-    issues.push('Missing "src" directory.');
-  }
-
+  if (!fs.existsSync(srcDir)) issues.push('Missing "src" directory.');
   const rootTsx = path.join(srcDir, 'Root.tsx');
-  if (!fs.existsSync(rootTsx)) {
-    issues.push('Missing "src/Root.tsx" configuration.');
-  }
+  if (!fs.existsSync(rootTsx)) issues.push('Missing "src/Root.tsx" configuration.');
 
-  if (fs.existsSync(srcDir)) {
-    function scanFiles(dir) {
-      const entries = fs.readdirSync(dir, { withFileTypes: true });
-      for (const entry of entries) {
-        const fullPath = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          scanFiles(fullPath);
-        } else if (/\.(tsx|ts|jsx|js)$/.test(entry.name)) {
-          const content = fs.readFileSync(fullPath, 'utf8');
-          const regex = /staticFile\(['"`](.*?)['"`]\)/g;
-          let match;
-          while ((match = regex.exec(content)) !== null) {
-            const assetRel = match[1];
-            const assetAbs = path.join(publicDir, assetRel);
-            if (!fs.existsSync(assetAbs)) {
-              issues.push(`Asset not found: staticFile("${assetRel}") in ${path.relative(projectRoot, fullPath)}`);
-            }
-          }
+  if (fs.existsSync(srcDir) && fs.existsSync(rootTsx)) {
+    const filesToScan = new Set();
+    const rootText = fs.readFileSync(rootTsx, 'utf8');
+    const hasLegacyGate = rootText.includes('INCLUDE_LEGACY');
+
+    if (compositionId) {
+      const { comps } = parseRootCompositions(rootTsx);
+      const hit = comps.find((c) => c.id === compositionId);
+      if (!hit || !hit.file) {
+        const benchmarksRoot = path.join(projectRoot, 'benchmarks', 'compositions');
+        const benchHit = fs.existsSync(benchmarksRoot)
+          ? fs.readdirSync(benchmarksRoot).find((f) => f.replace(/\.(tsx|ts)$/, '') === compositionId)
+          : null;
+        if (benchHit) {
+          collectGraphFiles([path.join(benchmarksRoot, benchHit)], filesToScan);
+        } else {
+          issues.push(`Composition "${compositionId}" not found or has no resolved entry component in src/Root.tsx.`);
+        }
+      } else {
+        collectGraphFiles([hit.file], filesToScan);
+      }
+    } else if (hasLegacyGate && !includeLegacy) {
+      const { comps } = parseRootCompositions(rootTsx);
+      const activeEntries = comps.filter((c) => !c.isLegacy && c.file).map((c) => c.file);
+      collectGraphFiles(activeEntries, filesToScan);
+      // Include active non-legacy plugins & benchmarks if present
+      const activeBenchDir = path.join(projectRoot, 'benchmarks', 'compositions');
+      if (fs.existsSync(activeBenchDir)) {
+        fs.readdirSync(activeBenchDir)
+          .filter((f) => /\.(tsx|ts)$/.test(f))
+          .forEach((f) => collectGraphFiles([path.join(activeBenchDir, f)], filesToScan));
+      }
+    } else {
+      function walkAll(dir) {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) walkAll(full);
+          else if (/\.(tsx|ts|jsx|js|json)$/.test(entry.name)) filesToScan.add(path.resolve(full));
+        }
+      }
+      walkAll(srcDir);
+    }
+
+    for (const fullPath of filesToScan) {
+      const rel = path.relative(projectRoot, fullPath).replace(/\\/g, '/');
+      if (/^src\/engines\/docs\//.test(rel)) continue;
+      if (!includeLegacy && !compositionId && /^src\/plugins\/rea-chad-overlay\//.test(rel)) continue;
+
+      const content = fs.readFileSync(fullPath, 'utf8');
+      const checkedAssets = new Set();
+
+      const staticRegex = /staticFile\(\s*['"`]([^'"`]+)['"`]\s*\)/g;
+      let match;
+      while ((match = staticRegex.exec(content)) !== null) {
+        checkedAssets.add(match[1]);
+      }
+      const propRegex = /(?:voiceSrc|musicSrc|videoSrc|audioSrc|imageSrc|"asset")\s*[:=]\s*['"`]((?:audio|sfx|clips|assets|images)\/[^'"`]+)['"`]/g;
+      while ((match = propRegex.exec(content)) !== null) {
+        checkedAssets.add(match[1]);
+      }
+
+      for (const assetRel of checkedAssets) {
+        const assetAbs = path.join(publicDir, assetRel);
+        if (!fs.existsSync(assetAbs)) {
+          issues.push(`Asset not found: "${assetRel}" referenced in ${rel}`);
         }
       }
     }
-    scanFiles(srcDir);
   }
 
   if (!isSilent) {
     if (issues.length === 0) {
       logSuccess('Project validation passed. Ready for rendering!');
+    } else if (warnOnly) {
+      logWarn(`Validation reported ${issues.length} warning(s) (--warn-only):`);
+      issues.forEach((issue) => console.log(`  - ${colors.yellow}${issue}${colors.reset}`));
     } else {
       logError(`Validation found ${issues.length} issue(s):`);
       issues.forEach((issue) => console.log(`  - ${colors.red}${issue}${colors.reset}`));
+      process.exit(1);
     }
   }
 
@@ -2234,9 +2493,33 @@ function handleRender(compositionId, outFile = 'out.mp4', extraArgs = []) {
     process.exit(1);
   }
 
-  // Pre-Publish Retention Simulator Gatekeeper
-  const planPath = path.resolve(process.cwd(), 'edit-plan.json');
-  if (fs.existsSync(planPath)) {
+  // Pre-render 3-second audio smoke test for known voiceover assets (fails fast before Chromium)
+  const hybridAudioMap = {
+    HybridShortKepler: path.join('public', 'audio', 'hybrid_kepler.mp3'),
+    HybridShortAgentForge: path.join('public', 'audio', 'hybrid_af.mp3'),
+    HybridShortRea: path.join('public', 'audio', 'hybrid_rea.mp3'),
+    Short05OppoA57: path.join('public', 'audio', 'sprint1', 'short05_oppo_a57.mp3'),
+    Short09SecretScanner: path.join('public', 'audio', 'sprint1', 'short09_secret_scanner.mp3'),
+  };
+  const smokeTarget = hybridAudioMap[compositionId] ? path.resolve(process.cwd(), hybridAudioMap[compositionId]) : null;
+  if (smokeTarget && fs.existsSync(smokeTarget) && !extraArgs.includes('--skip-audio-smoke')) {
+    const { auditAudioSmokeTest } = require('../src/engines/studio/mean-art-director');
+    const smoke = auditAudioSmokeTest(smokeTarget, null, 3.0);
+    if (!smoke.passed) {
+      logError(`Aborting render before Chromium launch: ${smoke.reason}`);
+      process.exit(1);
+    }
+    logSuccess(`[Pre-Render Smoke] ${smoke.reason}`);
+  }
+
+  // Pre-Publish Retention Simulator Gatekeeper (only runs when explicit --plan=<path> is passed)
+  const planArg = extraArgs.find((a) => a.startsWith('--plan='));
+  const planPath = planArg ? path.resolve(process.cwd(), planArg.slice('--plan='.length)) : null;
+  if (planArg && !fs.existsSync(planPath)) {
+    logError(`Retention plan file not found: ${planPath}`);
+    process.exit(1);
+  }
+  if (planPath && fs.existsSync(planPath)) {
     try {
       const plan = JSON.parse(fs.readFileSync(planPath, 'utf8'));
       const cuts = plan.cuts || (plan.cutTimestamps ? plan.cutTimestamps.map((sec, i) => ({
@@ -2259,13 +2542,15 @@ function handleRender(compositionId, outFile = 'out.mp4', extraArgs = []) {
         }
       }
     } catch (e) {
-      // Graceful fallback
+      logWarn(`Retention plan parse error (${planPath}): ${e.message}`);
     }
   }
 
-  // Flawless Logic & Spatial Continuity Gatekeeper (180-Degree Rule & Momentum Conservation)
-  const clipsDir = path.resolve(process.cwd(), 'public', 'clips');
-  if (fs.existsSync(clipsDir)) {
+  // Flawless Logic & Spatial Continuity Gatekeeper (explicit opt-in via --check-continuity or --continuity-dir=<dir>)
+  const checkContinuity = extraArgs.includes('--check-continuity') || extraArgs.some((a) => a.startsWith('--continuity-dir='));
+  const continuityDirArg = extraArgs.find((a) => a.startsWith('--continuity-dir='))?.slice('--continuity-dir='.length);
+  const clipsDir = checkContinuity ? path.resolve(process.cwd(), continuityDirArg || path.join('public', 'clips')) : null;
+  if (clipsDir && fs.existsSync(clipsDir)) {
     try {
       const metaFiles = fs.readdirSync(clipsDir)
         .filter(f => f.endsWith('.meta.json'))
@@ -2308,16 +2593,26 @@ function handleRender(compositionId, outFile = 'out.mp4', extraArgs = []) {
         }
       }
     } catch (e) {
-      // Graceful fallback
+      logWarn(`Continuity check warning: ${e.message}`);
     }
   }
+
+  const cleanRemotionArgs = extraArgs.filter(
+    (a) =>
+      a !== '--force' &&
+      a !== '--bypass-continuity' &&
+      a !== '--skip-audio-smoke' &&
+      a !== '--check-continuity' &&
+      !a.startsWith('--plan=') &&
+      !a.startsWith('--continuity-dir=')
+  );
 
   logInfo(`Starting render: [${compositionId}] -> ${outFile}`);
   const remotionCli = path.join(process.cwd(), 'node_modules', '.bin', process.platform === 'win32' ? 'remotion.cmd' : 'remotion');
   const cmd = fs.existsSync(remotionCli) ? remotionCli : (process.platform === 'win32' ? 'npx.cmd' : 'npx');
   const cmdArgs = fs.existsSync(remotionCli)
-    ? ['render', 'src/index.ts', compositionId, outFile, ...extraArgs]
-    : ['remotion', 'render', 'src/index.ts', compositionId, outFile, ...extraArgs];
+    ? ['render', 'src/index.ts', compositionId, outFile, ...cleanRemotionArgs]
+    : ['remotion', 'render', 'src/index.ts', compositionId, outFile, ...cleanRemotionArgs];
 
   const child = spawn(cmd, cmdArgs, {
     stdio: 'inherit',
@@ -3395,7 +3690,7 @@ async function handleArtDirector(args) {
       } catch (e) {}
       return ffmpeg;
     })();
-    execSync(`"${fullFfmpeg}" -nostdin -v error -y -i "${targetVideoPath}" -r 0.6667 "${path.join(tmpDir, 'frame_%03d.png')}"`, { stdio: 'pipe' });
+    execSync(`"${fullFfmpeg}" -nostdin -v error -y -i "${targetVideoPath}" -r 2 "${path.join(tmpDir, 'frame_%03d.png')}"`, { stdio: 'pipe' });
     const frameFiles = fs.readdirSync(tmpDir).filter((f) => f.endsWith('.png')).sort().map((f) => path.join(tmpDir, f));
     const { runHeuristicArtDirectorQA, auditTrailingAudioTail } = require('../src/engines/studio/mean-art-director');
     const evaluation = runHeuristicArtDirectorQA(
@@ -3403,7 +3698,7 @@ async function handleArtDirector(args) {
         width: vStream.width,
         height: vStream.height,
         aspectRatio: vStream.height > vStream.width ? '9:16' : '16:9',
-        sampleStepSec: 1.5,
+        sampleStepSec: 0.5,
         skipCaptionPropChecks: true,
       },
       frameFiles
@@ -3417,7 +3712,7 @@ async function handleArtDirector(args) {
       evaluation.critique = `${evaluation.critique} ${audioAudit.reason}`;
     }
 
-    console.log(`\n⚖️  Grade: ${evaluation.grade} | Frames Audited: ${frameFiles.length} (1.5s interval)`);
+    console.log(`\n⚖️  Grade: ${evaluation.grade} | Frames Audited: ${frameFiles.length} (0.5s interval)`);
     console.log(`🗣️  Critique: "${evaluation.critique}"`);
     console.log(`   ⏱️  Max Static Window:   ${evaluation.metrics.maxStaticDurationSec}s (Rule: <3.0s)`);
     console.log(`   📏 Vertical Occupancy:  ${evaluation.metrics.verticalOccupancyPct}% (Rule: >=75% for 9:16)`);
@@ -3435,18 +3730,36 @@ async function handleArtDirector(args) {
   if (propsPath.endsWith('manifest.json') && fs.existsSync(propsPath)) {
     console.log(`\n🎬 Initiating Mean Art Director QA Audit on Multi-Format Manifest: "${propsPath}"...`);
     const manifest = JSON.parse(fs.readFileSync(propsPath, 'utf8'));
+    const formats = Array.isArray(manifest.formats) ? manifest.formats : [];
+    if (formats.length === 0) {
+      logError(`Multi-format manifest has no formats entries: ${propsPath}`);
+      process.exit(1);
+    }
     console.log(`  Composition:    ${manifest.compositionId}`);
-    console.log(`  Formats Tested: ${manifest.formats.map(f => f.format).join(', ')}`);
-    console.log(`\n🔎 Evaluating Visual Hierarchy & Safe-Zone Margins:`);
-    manifest.formats.forEach(f => {
+    console.log(`  Formats Tested: ${formats.map(f => f.format).join(', ')}`);
+    console.log(`\n🔎 Evaluating Safe-Zone Margins against numeric platform minimums:`);
+    let manifestFailures = 0;
+    formats.forEach(f => {
+      const sz = f.safeZones || {};
+      const isPortrait = Number(f.height) > Number(f.width);
+      const minTop = 48;
+      const minBottom = isPortrait ? 260 : 64;
+      const minSide = 40;
+      const topOk = Number(sz.top ?? 0) >= minTop;
+      const botOk = Number(sz.bottom ?? 0) >= minBottom;
+      const sideOk = Number(sz.left ?? 0) >= minSide && Number(sz.right ?? 0) >= minSide;
+      if (!topOk || !botOk || !sideOk) manifestFailures++;
       console.log(`  • Format ${f.format} (${f.width}x${f.height}):`);
-      console.log(`    - Top Clearance:    ${f.safeZones.top}px [PASS]`);
-      console.log(`    - Bottom Clearance: ${f.safeZones.bottom}px [PASS] (UI buttons and scrubbers fully clear)`);
-      console.log(`    - Side Margins:     L:${f.safeZones.left}px R:${f.safeZones.right}px [PASS]`);
+      console.log(`    - Top Clearance:    ${sz.top ?? 'n/a'}px [${topOk ? 'PASS' : `FAIL (<${minTop}px)`}]`);
+      console.log(`    - Bottom Clearance: ${sz.bottom ?? 'n/a'}px [${botOk ? 'PASS' : `FAIL (<${minBottom}px)`}]`);
+      console.log(`    - Side Margins:     L:${sz.left ?? 'n/a'}px R:${sz.right ?? 'n/a'}px [${sideOk ? 'PASS' : `FAIL (<${minSide}px)`}]`);
     });
 
-    logSuccess(`\n🏆 Mean Art Director QA: APPROVED (Score: 9.8/10)`);
-    console.log(`   Hierarchy: Flawless. Zero text clipping or UI obstruction across all target aspect ratios.`);
+    if (manifestFailures > 0) {
+      logError(`Multi-Format Manifest QA failed (${manifestFailures}/${formats.length} formats below safe-zone thresholds).`);
+      process.exit(1);
+    }
+    logSuccess(`Multi-Format Safe-Zone Manifest QA passed (${formats.length}/${formats.length} formats compliant).`);
     return;
   }
 
@@ -3489,7 +3802,7 @@ async function handleArtDirector(args) {
       const outPath = `temp_qa_frame_${i}.png`;
       console.log(`📸 Capturing Frame ${frames[i]}...`);
       try {
-        execSync(`${cmd} still "${compId}" "${outPath}" --props="${propsPath}" --frame=${frames[i]} --image-format=png`, { stdio: 'pipe' });
+        execSync(`${cmd} still src/index.ts "${compId}" "${outPath}" --props="${propsPath}" --frame=${frames[i]} --image-format=png`, { stdio: 'pipe' });
       } catch (e) {
         logWarn(`Could not render still at frame ${frames[i]} (${e.message?.split('\n')[0] || 'render error'})`);
       }
@@ -4086,22 +4399,51 @@ function handleTweak(args) {
 }
 
 function handleDiagram(args) {
-  const type = args[1] || 'flowchart';
+  const type = (args[1] || 'stream').toLowerCase();
   const outFile = args.find(a => a.startsWith('--out='))?.split('=')[1] || `src/compositions/Diagram_${type}.tsx`;
 
-  const template = `import React from 'react';
-import { Composition } from 'remotion';
-import { ArchitecturalFlowchart, KineticCodeWalkthrough, AnimatedDataChart } from '../engines/diagramming';
+  const template = type === 'stream'
+    ? `import React from 'react';
+import { AbsoluteFill } from 'remotion';
+import { BrandStage } from '../engines/design';
+import { VisualStreamDiagram } from '../engines/cinematic';
+
+export const DiagramComposition: React.FC = () => {
+  return (
+    <BrandStage design="darkObsidian">
+      <AbsoluteFill style={{ padding: 64 }}>
+        <VisualStreamDiagram
+          title="Live Inference Pipeline"
+          nodes={[
+            { id: 'ingest', label: 'Ingest Stream', sublabel: '60fps Buffer', x: 18, y: 50, tone: 'accent' },
+            { id: 'decode', label: 'IR Lowering', sublabel: '1.12ms Cold', x: 50, y: 34, tone: 'warn' },
+            { id: 'shader', label: 'GPU Execute', sublabel: '0.03ms Warm', x: 50, y: 66, tone: 'success' },
+            { id: 'output', label: 'Master Out', sublabel: '-14 LUFS', x: 84, y: 50, tone: 'accent' },
+          ]}
+          edges={[
+            { from: 'ingest', to: 'decode', packetCount: 2, label: 'DXIL' },
+            { from: 'ingest', to: 'shader', packetCount: 2, label: 'DXBC' },
+            { from: 'decode', to: 'output', packetCount: 1 },
+            { from: 'shader', to: 'output', packetCount: 2 },
+          ]}
+        />
+      </AbsoluteFill>
+    </BrandStage>
+  );
+};
+`
+    : `import React from 'react';
+import { ArchitecturalFlowchart } from '../engines/diagramming';
 
 export const DiagramComposition: React.FC = () => {
   return (
     <ArchitecturalFlowchart
-      title="Distributed Real-Time Neural Pipeline"
+      title="Distributed Real-Time Pipeline"
       nodes={[
         { id: 'ingest', label: 'Video Ingest', sublabel: '60fps H.264', x: 280, y: 320, color: '#38bdf8' },
-        { id: 'vulkan', label: 'Vulkan RIFE', sublabel: '192fps Tensor Flow', x: 680, y: 320, color: '#818cf8' },
-        { id: 'qa', label: 'Gemini VLM QA', sublabel: 'Multimodal Safety', x: 1080, y: 320, color: '#10b981' },
-        { id: 'mux', label: 'Master Concat', sublabel: 'EBU R128 Loudness', x: 1480, y: 320, color: '#f59e0b' },
+        { id: 'vulkan', label: 'Vulkan Flow', sublabel: '120fps Tensor', x: 680, y: 320, color: '#818cf8' },
+        { id: 'qa', label: 'Playwright QA', sublabel: 'DOM & Contrast', x: 1080, y: 320, color: '#10b981' },
+        { id: 'mux', label: 'Master Concat', sublabel: 'EBU R128 Lock', x: 1480, y: 320, color: '#f59e0b' },
       ]}
       connections={[
         { from: 'ingest', to: 'vulkan', curved: true },
@@ -4116,24 +4458,62 @@ export const DiagramComposition: React.FC = () => {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, template, 'utf8');
 
-  logSuccess(`Dynamic SVG Diagram Component Created!`);
-  console.log(`  Type:     ${type}`);
-  console.log(`  Saved To: ${outFile}`);
+  logSuccess(`Diagram composition written to ${outFile}`);
+  console.log(`  Type: ${type}`);
 }
 
 function handleReframe(args) {
-  const filePath = args[1];
-  const targetRatio = args.find(a => a.startsWith('--to='))?.split('=')[1] || '16:9';
+  const filePath = args.find((a) => !a.startsWith('-'));
+  const targetRatio = args.find((a) => a.startsWith('--to='))?.split('=')[1] || '16:9';
+  const dryRun = args.includes('--dry-run');
 
-  if (!filePath) {
-    logError('Usage: rea reframe <component.tsx> --to=16:9|9:16|1:1');
+  if (!filePath || filePath === 'reframe') {
+    const pos = args[1];
+    if (!pos || pos.startsWith('-')) {
+      logError('Usage: rea reframe <component.tsx> --to=16:9|9:16|1:1 [--dry-run]');
+      process.exit(1);
+    }
+  }
+  const targetFile = path.resolve(process.cwd(), args[1]);
+  if (!args[1] || args[1].startsWith('-') || !fs.existsSync(targetFile)) {
+    logError(`Target component file not found: ${args[1] || '(missing)'}`);
+    process.exit(1);
+  }
+  if (!['16:9', '9:16', '1:1', '4:5'].includes(targetRatio)) {
+    logError(`Unsupported aspect ratio "${targetRatio}". Expected 16:9, 9:16, 1:1, or 4:5.`);
     process.exit(1);
   }
 
-  logSuccess(`Universal Responsive Container Attached!`);
-  console.log(`  Target Aspect Ratio: ${targetRatio}`);
-  console.log(`  Component:           ${filePath}`);
-  console.log(`  Safe Zones:          Dynamic padding auto-calculated from ASPECT_PRESETS.`);
+  let content = fs.readFileSync(targetFile, 'utf8');
+  if (content.includes(`data-rea-reframed="${targetRatio}"`)) {
+    logInfo(`Component ${args[1]} is already configured for target ratio ${targetRatio}.`);
+    return;
+  }
+
+  const ratioDims = {
+    '16:9': { w: 1920, h: 1080, pad: '64px 80px' },
+    '9:16': { w: 1080, h: 1920, pad: '140px 56px 320px' },
+    '1:1': { w: 1080, h: 1080, pad: '72px' },
+    '4:5': { w: 1080, h: 1350, pad: '96px 64px 180px' },
+  }[targetRatio];
+
+  const markerComment = `/* @rea-reframe target=${targetRatio} safePadding="${ratioDims.pad}" designDims=${ratioDims.w}x${ratioDims.h} */\n`;
+  let updated = content;
+  if (!updated.includes('@rea-reframe')) {
+    updated = markerComment + updated;
+  } else {
+    updated = updated.replace(/\/\* @rea-reframe [^*]*\*\/\r?\n?/, markerComment);
+  }
+  if (/<AbsoluteFill\b/.test(updated) && !updated.includes('data-rea-reframed=')) {
+    updated = updated.replace(/<AbsoluteFill\b/, `<AbsoluteFill data-rea-reframed="${targetRatio}"`);
+  }
+
+  if (dryRun) {
+    logInfo(`[Dry Run] Would stamp responsive framing metadata (${targetRatio}, ${ratioDims.w}x${ratioDims.h}, padding ${ratioDims.pad}) into ${args[1]}`);
+    return;
+  }
+  fs.writeFileSync(targetFile, updated, 'utf8');
+  logSuccess(`Updated ${args[1]} with responsive framing target ${targetRatio} (${ratioDims.w}x${ratioDims.h}, safe padding: ${ratioDims.pad}).`);
 }
 
 function handleDocs(args) {
@@ -4153,15 +4533,16 @@ function handleDocs(args) {
 
 function handleSyncUpstream(args) {
   try {
-    const { auditUpstreamSync } = require('../src/engines/backend');
+    const { auditUpstreamSync } = loadTsEngine('engines/sync/UpstreamSyncEngine.js', 'engines/sync/UpstreamSyncEngine.ts');
     const result = auditUpstreamSync();
-    logSuccess(`Upstream Day-One Feature & Compatibility Telemetry:`);
+    logSuccess(`Upstream Compatibility & Codebase Audit Telemetry:`);
     console.log(`  Installed Remotion Version : ${colors.cyan}${result.remotionVersion}${colors.reset}`);
-    console.log(`  Alignment Status           : ${result.isUpstreamAligned ? colors.green + '✔ 100% DAY-ONE ALIGNED' : colors.yellow + 'DRIFT DETECTED'}${colors.reset}`);
-    console.log(`  Deterministic Score        : ${colors.bold}${colors.green}${result.score}/100${colors.reset}`);
-    console.log(`\n  Verified Upstream Compatibility Matrix:`);
+    console.log(`  Alignment Status           : ${result.isUpstreamAligned ? colors.green + '✔ ALIGNED' : colors.red + '✘ ISSUES DETECTED'}${colors.reset}`);
+    console.log(`  Real Audit Score           : ${colors.bold}${result.score >= 90 ? colors.green : colors.yellow}${result.score}/100${colors.reset}`);
+    console.log(`\n  Verified Audit Checks:`);
     result.checks.forEach((chk) => {
-      console.log(`   • ${colors.bold}${chk.name.padEnd(46)}${colors.reset} [${colors.green}${chk.status}${colors.reset}]`);
+      const badgeColor = chk.status === 'PASSED' ? colors.green : chk.status === 'WARNING' ? colors.yellow : colors.red;
+      console.log(`   • ${colors.bold}${chk.name.padEnd(48)}${colors.reset} [${badgeColor}${chk.status}${colors.reset}]`);
       console.log(`     ${colors.cyan}${chk.details}${colors.reset}`);
     });
   } catch (err) {
@@ -4255,12 +4636,7 @@ async function handleMusic(args) {
     (args.includes('--provider') ? args[args.indexOf('--provider') + 1] : 'auto');
 
   try {
-    let AiMusicGenerator;
-    try {
-      AiMusicGenerator = require('../src/engines/psychoacoustic/AiMusicGenerator.ts').AiMusicGenerator;
-    } catch {
-      AiMusicGenerator = require('../src/engines/backend').AiMusicGenerator;
-    }
+    const { AiMusicGenerator } = loadTsEngine('engines/psychoacoustic/AiMusicGenerator.js', 'engines/psychoacoustic/AiMusicGenerator.ts');
     await AiMusicGenerator.fetchCloudSoundtrack(prompt, Number(durArg), outArg, { provider: providerArg });
   } catch (err) {
     logError(`Music generation error: ${err.message}`);
@@ -4283,12 +4659,7 @@ async function handleTrainMultistep(args) {
   const archetypeArg = args.find((a) => a.startsWith('--archetype='))?.split('=')[1];
 
   try {
-    let MultiStepTrainer;
-    try {
-      MultiStepTrainer = require('../src/engines/training/MultiStepTrainer.ts').MultiStepTrainer;
-    } catch {
-      MultiStepTrainer = require('../src/engines/backend').MultiStepTrainer;
-    }
+    const { MultiStepTrainer } = loadTsEngine('engines/training/MultiStepTrainer.js', 'engines/training/MultiStepTrainer.ts');
     await MultiStepTrainer.executePipeline(compositionName, prompt, { style: styleArg, archetype: archetypeArg });
   } catch (err) {
     logError(`Multi-step training loop error: ${err.message}`);
@@ -4344,26 +4715,41 @@ async function handleBatchGenerate(args) {
     fs.mkdirSync(distDir, { recursive: true });
   }
 
+  const outDirAbs = path.resolve(process.cwd(), outDirArg);
+  ensureDir(outDirAbs);
+  const { DynamicComponentSynthesizer } = loadTsEngine('engines/generative/DynamicComponentSynthesizer.js', 'engines/generative/DynamicComponentSynthesizer.ts');
+
   const results = [];
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const fileName = `${item.componentName || item.id}.tsx`;
+    const compName = item.componentName || item.id || `GeneratedItem${i + 1}`;
+    const fileName = `${compName}.tsx`;
     const isLast = i === items.length - 1;
     const branch = isLast ? '└──' : '├──';
     const progressPrefix = `  ${branch} [${i + 1}/${items.length}] ${fileName.padEnd(36, '.')}`;
 
-    const outTarget = path.join(process.cwd(), outDirArg, fileName);
+    const outTarget = path.join(outDirAbs, fileName);
+    const tsxCode = DynamicComponentSynthesizer.synthesize({
+      title: item.title || compName,
+      subtitle: item.subtitle || item.category || 'Autonomous Composition',
+      archetype: item.archetype || 'saas',
+      aspectRatio: ratioArg,
+      durationInSeconds: Math.max(1, Math.round((item.durationFrames || 450) / (item.fps || 30))),
+      fps: item.fps || 30,
+    });
+    fs.writeFileSync(outTarget, tsxCode, 'utf8');
+
     results.push({
-      id: item.id,
-      title: item.title,
-      category: item.category,
-      file: path.relative(process.cwd(), outTarget),
-      grade: 'A+',
-      status: 'PASSED',
+      id: item.id || compName,
+      title: item.title || compName,
+      category: item.category || 'general',
+      file: path.relative(process.cwd(), outTarget).replace(/\\/g, '/'),
+      status: 'SYNTHESIZED',
+      bytes: Buffer.byteLength(tsxCode, 'utf8'),
       durationFrames: item.durationFrames || 450,
       scenesCount: item.scenes?.length || 4,
     });
-    console.log(`${progressPrefix} PASSED (Grade A+)`);
+    console.log(`${progressPrefix} SYNTHESIZED (${Buffer.byteLength(tsxCode, 'utf8')} bytes)`);
   }
 
   const outManifest = {
@@ -4785,7 +5171,7 @@ async function handlePixelArt(rawArgs) {
   const audioPath = path.resolve(process.cwd(), 'public/audio/pixel_art_rain_ambient.wav');
   if (!fs.existsSync(audioPath) || isSound) {
     try {
-      const { PixelSoundscapeSynthesizer } = require('../src/engines/pixelart/PixelSoundscapeSynthesizer.ts');
+      const { PixelSoundscapeSynthesizer } = loadTsEngine('engines/pixelart/PixelSoundscapeSynthesizer.js', 'engines/pixelart/PixelSoundscapeSynthesizer.ts');
       PixelSoundscapeSynthesizer.synthesizeToPath(audioPath, 10);
       logSuccess(`Synthesized 10.0s procedural ambient rain soundscape -> ${audioPath}`);
     } catch (err) {
@@ -4796,7 +5182,7 @@ async function handlePixelArt(rawArgs) {
   // Handle audit flag
   if (isAudit) {
     try {
-      const { PixelArtAuditor } = require('../src/engines/pixelart/PixelArtAuditor.ts');
+      const { PixelArtAuditor } = loadTsEngine('engines/pixelart/PixelArtAuditor.js', 'engines/pixelart/PixelArtAuditor.ts');
       const report = PixelArtAuditor.auditComposition(386, 512, 772, 1024, 12, 120, audioPath);
       console.log(`\n${colors.bold}${colors.green}✔ [Pixel Art Auditor Gatekeeper] Grade: ${report.certifiedGrade} (Score: ${report.score}/100)${colors.reset}`);
       console.log(`  - Integer 2x Scale Check:       ${report.metrics.integerScalingPass ? 'PASSED (772x1024 from 386x512)' : 'FAILED'}`);
@@ -5158,16 +5544,16 @@ Enterprise-grade autonomous motion graphics, sound synthesis, and multimedia eng
 ${colors.bold}USAGE:${colors.reset}
   rea <command> [arguments...]
 
-${colors.bold}EDITORIAL INTUITION & TASTE COMMANDS (V2.2):${colors.reset}
-  ${colors.green}track-momentum <in.mp4> [out.json]${colors.reset}            Spatial Vision: YOLOv8 Pose eyeline + Farneback optical flow tracking
-  ${colors.green}audit-cut <clipA.meta.json> <clipB.meta.json>${colors.reset} Flawless Logic: Audit 180° gaze rule & momentum conservation
-  ${colors.green}audit-sequence [clipsDir]${colors.reset}                      Flawless Logic: Multi-clip sequence continuity & bridge advisor
-  ${colors.green}predict-retention [plan.json]${colors.reset}                 Pre-Publish Retention Simulator: Swipe-Risk Gatekeeper (APV Predictor)
-  ${colors.green}intuition-graph [--duration=30]${colors.reset}               Narrative Logic: Hollywood semantic scene graphing
-  ${colors.green}intuition-budget${colors.reset}                              Aesthetic Restraint: Audit VFX fatigue & effect quotas
-  ${colors.green}intuition-predict [--duration=30]${colors.reset}     Viral Survival: Pre-publish retention curve & swipe risk audit
-  ${colors.green}intuition-hooks [charA] [charB]${colors.reset}       Curiosity Gap: High-CTR debate-starting hook generator
-  ${colors.green}intuition-fork${colors.reset}                        Platform Forks: Tailor for TikTok (15s), Shorts (30s) & Reels (20s)
+${colors.bold}[EXPERIMENTAL HEURISTIC] INTUITION & BRAINSTORM COMMANDS:${colors.reset}
+  ${colors.green}track-momentum <in.mp4> [out.json]${colors.reset}            [Heuristic] Pose & optical flow motion analysis
+  ${colors.green}audit-cut <clipA.meta.json> <clipB.meta.json>${colors.reset} [Heuristic] 180° gaze rule & momentum conservation check
+  ${colors.green}audit-sequence [clipsDir]${colors.reset}                      [Heuristic] Multi-clip sequence continuity advisor
+  ${colors.green}predict-retention [plan.json]${colors.reset}                 [Experimental] Heuristic cut-density retention estimate
+  ${colors.green}intuition-graph [--duration=30]${colors.reset}               [Experimental] Heuristic scene act graph template
+  ${colors.green}intuition-budget${colors.reset}                              [Experimental] Heuristic VFX quota simulator
+  ${colors.green}intuition-predict [--duration=30]${colors.reset}     [Experimental] Heuristic retention curve prototype
+  ${colors.green}intuition-hooks [charA] [charB]${colors.reset}       [Experimental] Curated hook template generator
+  ${colors.green}intuition-fork${colors.reset}                        [Experimental] Platform duration preset splitter
 
 ${colors.bold}NEXT-GEN GENERATIVE & INTERACTIVE COMMANDS (V2.3):${colors.reset}
   ${colors.green}pixel-art [topic] [--render|--still|--html]${colors.reset} Claude Fable 5.2 Living Animated Pixel Art Engine (12 FPS, 512px Grid)
@@ -5200,16 +5586,16 @@ ${colors.bold}DECENTRALIZED ENGINES COMMANDS (V2.2):${colors.reset}
   ${colors.green}stems <in.mp4|in.mp3> [out-dir]${colors.reset}               Psychoacoustic: Isolate dialogue, sub-808 bass & clash SFX
   ${colors.green}foley <preset> [out.wav]${colors.reset}                      Psychoacoustic: Procedural Foley (sword_clash, sonic_boom, etc.)
   ${colors.green}vlm-qa <comp-id> [out-report.json]${colors.reset}            Orchestration: Visual VLM QA layout collision inspector
-  ${colors.green}debate [--duration=30]${colors.reset}                        Orchestration: Multi-Agent Debate (Director vs VFX Editor)
-  ${colors.green}fuzz <comp-id> [out-dir] [--variations=100]${colors.reset}   Orchestration: A/B testing matrix schema generator
+  ${colors.green}debate [--duration=30]${colors.reset}                        [Experimental] Heuristic Director vs VFX rule evaluator
+  ${colors.green}fuzz <comp-id> [out-dir] [--variations=100]${colors.reset}   [Experimental] Deterministic param matrix schema generator
   ${colors.green}master-audio <in.mp4> [out.mp4] [--lufs=-14]${colors.reset}  Pro Visual/Audio: EBU R128 broadcast true peak mastering
   ${colors.green}thumbnails [dropFrame]${colors.reset}                        Scale Engine: Autonomous A/B/C/D thumbnail split-test generator
-  ${colors.green}dmca-shield [intensity]${colors.reset}                       Scale Engine: ContentID / DMCA anti-fingerprinting shield
-  ${colors.green}art-director [comp-id] [props.json] [--render]${colors.reset} Studio Engine: "Mean Art Director" Multimodal VLM QA loop & auto-correction
-  ${colors.green}loop-bait [charA] [charB] [--topic=...]${colors.reset}        Neurochemistry/Time-Bending: Subliminal Loop-Bait Engine & narrative syntax bridge
-  ${colors.green}port-niche <niche>${colors.reset}                            Studio Engine: Cross-Niche Logic Porting (ufc, nba, supercars)
-  ${colors.green}dopamine-wave [--duration=30]${colors.reset}                 Neurochemistry: 3-Spike Dopamine Retention Sequencer
-  ${colors.green}fleet "<!edit combat Zenitsu audio=...>"${colors.reset}      Fleet Commander: Real-time autonomous bot command dispatcher
+  ${colors.green}dmca-shield [intensity]${colors.reset}                       [Experimental] Heuristic audio/visual transform profile
+  ${colors.green}art-director [comp-id] [props.json] [--render]${colors.reset} Studio Engine: Pixel-delta & occupancy heuristic QA
+  ${colors.green}loop-bait [charA] [charB] [--topic=...]${colors.reset}        [Experimental] Loop-bait narrative bridge generator
+  ${colors.green}port-niche <niche>${colors.reset}                            [Experimental] Pacing preset mapper (ufc, nba, supercars)
+  ${colors.green}dopamine-wave [--duration=30]${colors.reset}                 [Experimental] Three-peak pacing curve template
+  ${colors.green}fleet "<!edit combat Zenitsu audio=...>"${colors.reset}      [Experimental] Text command parser prototype
 
 ${colors.bold}AUDIO & SOUND DESIGN COMMANDS (V2):${colors.reset}
   ${colors.green}sfx-align <comp.tsx|script.json> [out.json]${colors.reset}   Precision Keyframe-Locked SFX Engine (Zero-drift spring alignment)
@@ -5218,6 +5604,7 @@ ${colors.bold}AUDIO & SOUND DESIGN COMMANDS (V2):${colors.reset}
   ${colors.green}sfx <whoosh|pop|riser|typewriter> [out.wav]${colors.reset}      Deterministic 44.1 kHz WAV procedural sound synthesis
   ${colors.green}voice "<text>" [out.wav] [--provider=gemini|edge]${colors.reset} Dual-provider (Gemini 3.8 Flash TTS / Edge) speech engine
   ${colors.green}voice --dialogue=script.json [out.wav]${colors.reset}             Gemini 2-speaker conversational dialogue synthesis
+  ${colors.green}smoke-audio <file | --text="...">${colors.reset}                  3-second pre-render phonetic + audio level smoke test
   ${colors.green}validate-script <text | file.txt>${colors.reset}                 Audit script against Vox editorial standards & banned clichés
   ${colors.green}pick-track [--dir=...] [--mood=...] [--out=...]${colors.reset}   Non-repeating track selector with beat-drop detection
 
@@ -5230,6 +5617,11 @@ ${colors.bold}MULTIMEDIA & EDITING COMMANDS (FFmpeg-Powered):${colors.reset}
   ${colors.green}gif <comp-id> [out.gif] [--fps=15]${colors.reset}                 Render animated GIF for social/docs
 
 ${colors.bold}REMOTION ENGINE & AGENT COMMANDS:${colors.reset}
+  ${colors.green}spec <init|validate> [path]${colors.reset}                     Spec-First Director: STORYLINES.md + numeric SPEC.md gate
+  ${colors.green}capture <url> --out=<out.mp4|dir>${colors.reset}                Playwright BeginFrame deterministic capture -> H.264 MP4
+  ${colors.green}bake-map --origin=lat,lng --dest=lat,lng${colors.reset}      Bake high-res Mercator route PNG offline via Chromium
+  ${colors.green}hybrid-render [projectDir] [--out=...]${colors.reset}        Render HyperFrames HTML scene into Remotion offthread clip
+  ${colors.green}manim <scene.py> <SceneName> [--out=...]${colors.reset}      Invoke Manim CE math sidecar for Remotion compositing
   ${colors.green}assets [logos|sfx|music|typography|gradients]${colors.reset}   Master Studio Asset Hub (515+ Logos, 131 SFX, 10 Music, 21 Fonts, 21 Gradients)
   ${colors.green}init <project-name>${colors.reset}                                Scaffolds a new Antigravity Remotion workspace
   ${colors.green}add <plugin-name>${colors.reset}                                  Installs a REA visual plugin (transitions, particles, etc.)
@@ -5280,6 +5672,9 @@ async function main() {
     case 'voice':
       await handleVoice(args);
       break;
+    case 'smoke-audio':
+      await handleSmokeAudio(args);
+      break;
     case 'validate-script':
       handleValidateScript(args);
       break;
@@ -5320,7 +5715,7 @@ async function main() {
       handleRenderLong(args);
       break;
     case 'validate':
-      handleValidate(args[1]);
+      handleValidate(args.slice(1));
       break;
     case 'list-plugins':
       handleListPlugins();
@@ -5519,6 +5914,98 @@ async function main() {
     case 'hybrid':
       handlePreview(['HybridScreenShowcase']);
       break;
+    case 'brand': {
+      const ok = require('./rea-brand').runBrandCommand(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'tighten': {
+      const ok = require('./rea-word-timing').handleTightenCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'words': {
+      const ok = require('./rea-word-timing').handleWordsCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'compile-shots': {
+      const ok = require('./rea-shots').handleCompileShotsCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'storyboard': {
+      require('./rea-shots')
+        .handleStoryboardCli(args.slice(1))
+        .then((ok) => process.exit(ok ? 0 : 1))
+        .catch((err) => {
+          logError(`Storyboard failed: ${err.message}`);
+          process.exit(1);
+        });
+      break;
+    }
+    case 'capture': {
+      require('./rea-capture')
+        .handleCaptureCli(args.slice(1))
+        .then((ok) => process.exit(ok ? 0 : 1))
+        .catch((err) => {
+          logError(`Capture failed: ${err.message}`);
+          process.exit(1);
+        });
+      break;
+    }
+    case 'bake-map': {
+      require('./rea-capture')
+        .handleBakeMapCli(args.slice(1))
+        .then((ok) => process.exit(ok ? 0 : 1))
+        .catch((err) => {
+          logError(`Map bake failed: ${err.message}`);
+          process.exit(1);
+        });
+      break;
+    }
+    case 'hybrid-render': {
+      const ok = require('./rea-hyperframes').handleHybridRenderCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'manim': {
+      const ok = require('./rea-manim').handleManimCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'spec': {
+      const ok = require('./rea-spec').handleSpecCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'check': {
+      require('./rea-check')
+        .handleCheckCli(args.slice(1))
+        .then((ok) => process.exit(ok ? 0 : 1))
+        .catch((err) => {
+          logError(`Check failed: ${err.message}`);
+          process.exit(1);
+        });
+      break;
+    }
+    case 'audio-qa':
+    case 'audioqa': {
+      const ok = require('./rea-audio-qa').handleAudioQaCli(args.slice(1));
+      process.exit(ok ? 0 : 1);
+      break;
+    }
+    case 'benchmark':
+    case 'benchmarks': {
+      require('../scripts/run-benchmarks')
+        .runBenchmarkSuite(args.slice(1))
+        .then((ok) => process.exit(ok ? 0 : 1))
+        .catch((err) => {
+          logError(`Benchmark failed: ${err.message}`);
+          process.exit(1);
+        });
+      break;
+    }
     default:
       logError(`Unknown command: "${command}"`);
       printHelp();

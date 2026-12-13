@@ -107,8 +107,17 @@ export const MANDATORY_PHONETIC_DICTIONARY: Record<string, LexiconEntry> = {
     notes: 'Broadcast audio loudness standard (-16 LUFS)',
   },
   'LUFS': {
-    spoken: 'loofs',
-    ssmlSub: '<sub alias="loofs">LUFS</sub>',
+    spoken: 'luffs',
+    ssmlSub: '<sub alias="luffs">LUFS</sub>',
+  },
+  'TTS': {
+    spoken: 'T.T.S.',
+    ssmlSub: '<sub alias="T.T.S.">TTS</sub>',
+    notes: 'Text-to-speech synthesis',
+  },
+  'off-thread video': {
+    spoken: 'off-thread video',
+    ssmlSub: '<sub alias="off-thread video">off-thread video</sub>',
   },
   'AST': {
     spoken: 'A S T',
@@ -120,8 +129,8 @@ export const MANDATORY_PHONETIC_DICTIONARY: Record<string, LexiconEntry> = {
     ssmlSub: '<sub alias="Agent Forge">AgentForge</sub>',
   },
   'OffthreadVideo': {
-    spoken: 'Off thread Video',
-    ssmlSub: '<sub alias="Off thread Video">OffthreadVideo</sub>',
+    spoken: 'off-thread video',
+    ssmlSub: '<sub alias="off-thread video">OffthreadVideo</sub>',
     notes: 'Remotion high-performance off-thread video layer',
   },
   'FFmpeg': {
@@ -131,6 +140,82 @@ export const MANDATORY_PHONETIC_DICTIONARY: Record<string, LexiconEntry> = {
   'OBS': {
     spoken: 'O B S',
     ssmlSub: '<sub alias="O B S">OBS</sub>',
+  },
+  'Android AI Optimizer': {
+    spoken: 'Android A.I. Optimizer',
+    ssmlSub: '<sub alias="Android A.I. Optimizer">Android AI Optimizer</sub>',
+  },
+  'agensi.io': {
+    spoken: 'uh-jen-see dot I O',
+    ssmlSub: '<sub alias="uh-jen-see dot I O">agensi.io</sub>',
+  },
+  'Agensi': {
+    spoken: 'Uh-jen-see',
+    ssmlSub: '<sub alias="Uh-jen-see">Agensi</sub>',
+  },
+  'Oppo A57': {
+    spoken: 'Opp-oh A fifty seven',
+    ssmlSub: '<sub alias="Opp-oh A fifty seven">Oppo A57</sub>',
+  },
+  'ColorOS': {
+    spoken: 'Color O S',
+    ssmlSub: '<sub alias="Color O S">ColorOS</sub>',
+  },
+  'Shizuku': {
+    spoken: 'Shee-zoo-koo',
+    ssmlSub: '<sub alias="Shee-zoo-koo">Shizuku</sub>',
+  },
+  'Termux': {
+    spoken: 'Ter-mux',
+    ssmlSub: '<sub alias="Ter-mux">Termux</sub>',
+  },
+  'UAD-NG': {
+    spoken: 'U A D N G',
+    ssmlSub: '<sub alias="U A D N G">UAD-NG</sub>',
+  },
+  'AppOps': {
+    spoken: 'App Ops',
+    ssmlSub: '<sub alias="App Ops">AppOps</sub>',
+  },
+  'ADB': {
+    spoken: 'A D B',
+    ssmlSub: '<sub alias="A D B">ADB</sub>',
+  },
+  'Glama': {
+    spoken: 'Glah-mah',
+    ssmlSub: '<sub alias="Glah-mah">Glama</sub>',
+  },
+  'dex2oat': {
+    spoken: 'dex two oh at',
+    ssmlSub: '<sub alias="dex two oh at">dex2oat</sub>',
+  },
+  'JSON-LD': {
+    spoken: 'Jason L D',
+    ssmlSub: '<sub alias="Jason L D">JSON-LD</sub>',
+  },
+  'Cloudflare': {
+    spoken: 'Cloud-flare',
+    ssmlSub: '<sub alias="Cloud-flare">Cloudflare</sub>',
+  },
+  '.env': {
+    spoken: 'dot env',
+    ssmlSub: '<sub alias="dot env">.env</sub>',
+  },
+  'SKILL.md': {
+    spoken: 'skill dot M D',
+    ssmlSub: '<sub alias="skill dot M D">SKILL.md</sub>',
+  },
+  'PermissionManager': {
+    spoken: 'Permission Manager',
+    ssmlSub: '<sub alias="Permission Manager">PermissionManager</sub>',
+  },
+  'matchInputs': {
+    spoken: 'match inputs',
+    ssmlSub: '<sub alias="match inputs">matchInputs</sub>',
+  },
+  'delete-all': {
+    spoken: 'delete all',
+    ssmlSub: '<sub alias="delete all">delete-all</sub>',
   },
 };
 

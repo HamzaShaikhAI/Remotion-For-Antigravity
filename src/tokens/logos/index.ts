@@ -1,7 +1,7 @@
-export * from './catalog.ts';
-export * from './BrandLogo.tsx';
+export * from './catalog';
+export * from './BrandLogo';
 
-import { LOGO_DEFINITIONS, BrandLogoName } from './catalog.ts';
+import { LOGO_DEFINITIONS, BrandLogoName } from './catalog';
 
 /**
  * Get all available logos in a specific category

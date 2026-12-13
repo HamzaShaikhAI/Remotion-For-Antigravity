@@ -41,7 +41,6 @@ export const ContrastAdaptiveTypography: React.FC<ContrastAdaptiveTypographyProp
         fontWeight: 900,
         textShadow: shadow,
         WebkitTextStroke: stroke,
-        transition: 'text-shadow 0.05s ease-out',
         ...style,
       }}
     >

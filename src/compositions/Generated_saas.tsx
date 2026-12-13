@@ -1,3 +1,4 @@
+// @rea-waiver(muted: silent SaaS layout unit harness)
 import React from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 

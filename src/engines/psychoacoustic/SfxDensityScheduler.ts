@@ -1,4 +1,4 @@
-import { MicroSfxEngine, MicroSfxPreset, SfxCue } from './MicroSfxEngine.ts';
+import { MicroSfxEngine, MicroSfxPreset, SfxCue } from './MicroSfxEngine';
 
 export interface DensityScheduleOptions {
   totalFrames: number;

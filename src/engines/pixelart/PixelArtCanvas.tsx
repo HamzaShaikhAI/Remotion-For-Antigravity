@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useCurrentFrame, useVideoConfig, staticFile, Img } from 'remotion';
-import type { SliderControls, RainParticle, SplashRing, FireflyParticle } from './types.ts';
+import type { SliderControls, RainParticle, SplashRing, FireflyParticle } from './types';
 
 interface PixelArtCanvasProps {
   sliders?: Partial<SliderControls>;

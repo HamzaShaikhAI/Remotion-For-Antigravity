@@ -83,9 +83,8 @@ export const WhisperKineticTypography: React.FC<WhisperKineticTypographyProps> =
           config: { damping: 9, stiffness: 260 },
         });
 
-        const scale = isCurrent ? 1.0 + scaleSpring * 0.28 : 1.0;
+        const settledScale = relFrame >= 12 ? 1.0 : Math.max(1.0, Math.min(1.22, 1.0 + (1 - scaleSpring) * 0.18));
         const color = isCurrent ? activeColor : inactiveColor;
-        const rotation = isCurrent ? Math.sin(frame * 0.4) * 4 : 0;
 
         return (
           <span
@@ -94,8 +93,7 @@ export const WhisperKineticTypography: React.FC<WhisperKineticTypographyProps> =
               display: 'inline-block',
               fontSize: `${fontSize}px`,
               color,
-              transform: `scale(${scale.toFixed(3)}) rotate(${rotation.toFixed(1)}deg)`,
-              transition: 'color 0.08s ease-out',
+              transform: isCurrent && relFrame < 12 ? `scale(${settledScale.toFixed(3)})` : 'none',
               textShadow: isCurrent
                 ? `0 0 24px ${activeColor}88, 0 4px 16px rgba(0,0,0,0.9)`
                 : '0 4px 12px rgba(0,0,0,0.85)',
@@ -109,7 +107,7 @@ export const WhisperKineticTypography: React.FC<WhisperKineticTypographyProps> =
                 style={{
                   display: 'inline-block',
                   marginLeft: '8px',
-                  transform: `scale(${1.0 + Math.sin(frame * 0.5) * 0.2})`,
+                  transform: relFrame < 12 ? `scale(${settledScale.toFixed(3)})` : 'none',
                 }}
               >
                 {item.emoji}

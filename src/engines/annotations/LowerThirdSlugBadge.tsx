@@ -11,6 +11,8 @@ export interface LowerThirdSlugBadgeProps {
   fullUrl?: string;
   headline?: string;
   subline?: string;
+  showQr?: boolean;
+  ctaPillText?: string;
   startFrame?: number;
   durationInFrames?: number;
   badgeIcon?: 'github' | 'star' | 'terminal' | 'verified';
@@ -94,20 +96,23 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
   fullUrl = 'https://github.com/HamzaShaikhAI/Remotion-For-Antigravity',
   headline = 'OPEN SOURCE ARCHITECTURE',
   subline = 'Star on GitHub • Clone & Run in 60s',
+  showQr,
+  ctaPillText = 'Link in Pinned Comment',
   startFrame = 1800, // 30.0s @ 60fps
   durationInFrames = 300, // Exact 5.0 seconds (300 frames)
   badgeIcon = 'github',
-  positionBottom = 360, // >=360px bottom clearance avoids YouTube Shorts chrome overlap
+  positionBottom = 340, // >=320px bottom clearance avoids YouTube Shorts chrome overlap
   rightSafeMargin,
-  maxWidth = 860,
+  maxWidth = 886,
   accentColor = '#38BDF8',
   theme = 'dark-glass',
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
-  const effectiveRightSafe = rightSafeMargin ?? (isVertical ? 140 : 0);
-  const effectiveBottom = isVertical ? Math.max(positionBottom, 360) : positionBottom;
+  const shouldRenderQr = showQr ?? !isVertical;
+  const effectiveRightSafe = rightSafeMargin ?? (isVertical ? 150 : 0);
+  const effectiveBottom = isVertical ? Math.max(positionBottom, 340) : positionBottom;
   const cardWidth = effectiveRightSafe > 0
     ? Math.min(maxWidth, Math.max(540, width - effectiveRightSafe - 44))
     : Math.min(maxWidth, 820);
@@ -198,12 +203,12 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
         />
 
         {/* Left Section: Icon + Headline + Slug */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20, zIndex: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: isVertical ? 14 : 20, zIndex: 10, flex: 1, minWidth: 0 }}>
           {/* GitHub / Star Badge Icon */}
           <div
             style={{
-              width: 58,
-              height: 58,
+              width: 54,
+              height: 54,
               borderRadius: 16,
               backgroundColor: theme === 'editorial' ? '#0F172A' : 'rgba(255, 255, 255, 0.08)',
               border: `1px solid ${accentColor}66`,
@@ -211,6 +216,7 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               boxShadow: `0 0 20px ${accentColor}44`,
+              flexShrink: 0,
             }}
           >
             {badgeIcon === 'github' ? (
@@ -225,7 +231,7 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
           </div>
 
           {/* Text Stack */}
-          <div>
+          <div style={{ minWidth: 0, flex: 1 }}>
             {/* Top Pill / Headline */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
               <div
@@ -235,6 +241,7 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
                   borderRadius: '50%',
                   backgroundColor: accentColor,
                   boxShadow: `0 0 10px ${accentColor}`,
+                  flexShrink: 0,
                 }}
               />
               <span
@@ -255,11 +262,12 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
             <div
               style={{
                 fontFamily: 'JetBrains Mono, monospace',
-                fontSize: 22,
+                fontSize: isVertical ? 17 : 22,
                 fontWeight: 800,
                 color: theme === 'editorial' ? '#0F172A' : '#FFFFFF',
                 letterSpacing: '-0.02em',
                 lineHeight: 1.2,
+                overflowWrap: 'anywhere',
               }}
             >
               {repositorySlug}
@@ -280,43 +288,68 @@ export const LowerThirdSlugBadge: React.FC<LowerThirdSlugBadgeProps> = ({
           </div>
         </div>
 
-        {/* Right Section: Scannable Vector QR Code Matrix */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 14,
-            backgroundColor: '#FFFFFF',
-            padding: '10px 14px',
-            borderRadius: 16,
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
-            zIndex: 10,
-          }}
-        >
-          <svg width={21 * qrCellSize} height={21 * qrCellSize} viewBox="0 0 21 21">
-            {qrMatrix.map((row, r) =>
-              row.map((active, c) =>
-                active ? <rect key={`${r}_${c}`} x={c} y={r} width={1} height={1} fill="#0F172A" /> : null
-              )
-            )}
-          </svg>
-
+        {/* Right Section: Bold Pinned-Comment CTA Pill on Shorts, or Vector QR on Desktop 16:9 */}
+        {shouldRenderQr ? (
           <div
             style={{
               display: 'flex',
-              flexDirection: 'column',
-              fontFamily: 'JetBrains Mono, monospace',
-              fontSize: 10,
-              fontWeight: 800,
-              color: '#0F172A',
-              lineHeight: 1.25,
+              alignItems: 'center',
+              gap: 14,
+              backgroundColor: '#FFFFFF',
+              padding: '10px 14px',
+              borderRadius: 16,
+              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+              zIndex: 10,
+              flexShrink: 0,
             }}
           >
-            <span>SCAN</span>
-            <span>FOR</span>
-            <span style={{ color: '#0284C7' }}>CODE</span>
+            <svg width={21 * qrCellSize} height={21 * qrCellSize} viewBox="0 0 21 21">
+              {qrMatrix.map((row, r) =>
+                row.map((active, c) =>
+                  active ? <rect key={`${r}_${c}`} x={c} y={r} width={1} height={1} fill="#0F172A" /> : null
+                )
+              )}
+            </svg>
+
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: 10,
+                fontWeight: 800,
+                color: '#0F172A',
+                lineHeight: 1.25,
+              }}
+            >
+              <span>SCAN</span>
+              <span>FOR</span>
+              <span style={{ color: '#0284C7' }}>CODE</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '14px 20px',
+              borderRadius: 14,
+              backgroundColor: accentColor,
+              color: '#030712',
+              fontFamily: 'Plus Jakarta Sans, Inter, sans-serif',
+              fontSize: 17,
+              fontWeight: 900,
+              letterSpacing: '-0.01em',
+              whiteSpace: 'nowrap',
+              boxShadow: `0 10px 26px ${accentColor}55`,
+              zIndex: 10,
+              flexShrink: 0,
+            }}
+          >
+            {ctaPillText}
+          </div>
+        )}
       </div>
     </div>
   );

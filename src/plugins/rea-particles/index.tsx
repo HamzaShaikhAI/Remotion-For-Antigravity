@@ -75,7 +75,6 @@ export const NeonEmbers: React.FC<{ count?: number; interactive?: boolean }> = (
               backgroundColor: p.color,
               boxShadow: `0 0 ${p.size * 3}px ${p.color}, 0 0 ${p.size * 6}px ${p.color}`,
               opacity: p.opacity,
-              transition: 'left 0.05s linear, top 0.05s linear',
             }}
           />
         );

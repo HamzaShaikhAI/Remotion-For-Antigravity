@@ -1,6 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useVideoConfig } from 'remotion';
-import { MotionLabCategory } from './types.ts';
+import { MotionLabCategory } from './types';
 
 export interface MotionLabNavProps {
   currentCategory: MotionLabCategory;
@@ -212,7 +212,6 @@ export const MotionLabNav: React.FC<MotionLabNavProps> = ({
                   fontWeight: isActive ? 800 : 700,
                   color: isActive ? '#14121e' : 'rgba(30, 28, 46, 0.6)',
                   letterSpacing: 1.5,
-                  transition: 'all 0.3s ease',
                   cursor: 'pointer',
                 }}
               >

@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import fs from 'fs-extra';
+import fs from 'fs';
 import path from 'path';
 
 export interface AudioTelemetryMeta {
@@ -7,6 +7,7 @@ export interface AudioTelemetryMeta {
   prompt: string;
   durationSec: number;
   bpm: number;
+  bpmSource: 'assumed-grid' | 'measured-ffprobe';
   fps: number;
   engine: 'google-lyria-3.5';
   transients: number[];
@@ -51,7 +52,7 @@ export class GoogleLyriaMusicEngine {
 
     const ai = new GoogleGenAI({ apiKey });
     const resolvedPath = path.resolve(process.cwd(), outPath);
-    fs.ensureDirSync(path.dirname(resolvedPath));
+    fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
 
     try {
       // Call Google's Lyria 3.5 model for full-length song generation
@@ -112,6 +113,7 @@ export class GoogleLyriaMusicEngine {
           prompt,
           durationSec,
           bpm,
+          bpmSource: 'assumed-grid',
           fps,
           engine: 'google-lyria-3.5',
           transients,

@@ -5,9 +5,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { applyPhoneticLexicon } = require('./phonetic-lexicon');
-const { runHeuristicArtDirectorQA } = require('../src/engines/studio/mean-art-director');
+const { runHeuristicArtDirectorQA, auditAudioSmokeTest } = require('../src/engines/studio/mean-art-director');
 
-// 1. Test Phonetic Lexicon
+// 1. Test Phonetic Lexicon (brand + Wave 3 TTS/off-thread/LUFS fixes)
 const raw = 'Visit hamzashaikhai.com to clone Remotion-For-Antigravity, KeplerBridge, and AgentForge by @HamzaShaikhAI.';
 const lex = applyPhoneticLexicon(raw);
 assert.equal(lex.visualText, raw);
@@ -19,7 +19,11 @@ assert.match(lex.spokenText, /by hum-zah shake A\.I\.$/);
 assert.ok(lex.replacementsApplied.length >= 4);
 const repoLex = applyPhoneticLexicon('github.com/HamzaShaikhAI/KeplerBridge');
 assert.match(repoLex.spokenText, /github dot com slash hum-zah shake A\.I\. slash Kepler Bridge/);
-console.log('PASS phonetic lexicon:', lex.spokenText);
+const wave3Lex = applyPhoneticLexicon('Phonetic TTS uses OffthreadVideo and -14 LUFS mastering with off-thread video compositing.');
+assert.match(wave3Lex.spokenText, /Phonetic T\.T\.S\. uses off-thread video and -14 luffs mastering with off-thread video compositing\./);
+const slateLex = applyPhoneticLexicon('Android AI Optimizer frees Oppo A57 RAM via ADB, UAD-NG, and Shizuku alongside agensi.io skills.');
+assert.match(slateLex.spokenText, /Android A\.I\. Optimizer frees Opp-oh A fifty seven RAM via A D B, U A D N G, and Shee-zoo-koo alongside uh-jen-see dot I O skills\./);
+console.log('PASS phonetic lexicon:', lex.spokenText, '| slate:', slateLex.spokenText);
 
 // 2. Test 3s static pixel-delta rejection + <75% vertical viewport occupancy rejection using raw PPM frames
 const tmpDir = path.join(os.tmpdir(), 'rea_qa_test_' + Date.now());
@@ -71,6 +75,37 @@ try {
   );
   assert.equal(goodEval.passed, true);
   console.log('PASS dynamic >=75% vertical approval:', goodEval.metrics);
+
+  // 3. Test 3-second pre-render audio smoke test (rejects silent WAV, passes real speech asset)
+  const silentWav = path.join(tmpDir, 'silent_3s.wav');
+  const sr = 16000;
+  const numSamples = sr * 3;
+  const wavBuf = Buffer.alloc(44 + numSamples * 2, 0);
+  wavBuf.write('RIFF', 0);
+  wavBuf.writeUInt32LE(36 + numSamples * 2, 4);
+  wavBuf.write('WAVEfmt ', 8);
+  wavBuf.writeUInt32LE(16, 16);
+  wavBuf.writeUInt16LE(1, 20);
+  wavBuf.writeUInt16LE(1, 22);
+  wavBuf.writeUInt32LE(sr, 24);
+  wavBuf.writeUInt32LE(sr * 2, 28);
+  wavBuf.writeUInt16LE(2, 32);
+  wavBuf.writeUInt16LE(16, 34);
+  wavBuf.write('data', 36);
+  wavBuf.writeUInt32LE(numSamples * 2, 40);
+  fs.writeFileSync(silentWav, wavBuf);
+
+  const badAudio = auditAudioSmokeTest(silentWav, null, 3.0);
+  assert.equal(badAudio.passed, false);
+  assert.match(badAudio.reason, /3s AUDIO SMOKE TEST FAILED/);
+  console.log('PASS 3s silent audio rejection:', badAudio.reason);
+
+  const realAudio = path.resolve(__dirname, '..', 'public', 'audio', 'hybrid_kepler.mp3');
+  if (fs.existsSync(realAudio)) {
+    const okAudio = auditAudioSmokeTest(realAudio, null, 3.0);
+    assert.equal(okAudio.passed, true);
+    console.log('PASS 3s real audio smoke test:', okAudio.reason);
+  }
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

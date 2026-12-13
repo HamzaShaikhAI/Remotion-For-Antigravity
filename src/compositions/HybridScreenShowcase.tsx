@@ -13,9 +13,9 @@ import {
   HybridScreenCompositor,
   ScreenCallout,
   CameraKeyframe,
-} from '../engines/visual/HybridScreenCompositor.tsx';
-import { LowerThirdSlugBadge } from '../engines/annotations/LowerThirdSlugBadge.tsx';
-import { SafeTextContainer } from '../engines/typography/SafeTextContainer.tsx';
+} from '../engines/visual/HybridScreenCompositor';
+import { LowerThirdSlugBadge } from '../engines/annotations/LowerThirdSlugBadge';
+import { SafeTextContainer } from '../engines/typography/SafeTextContainer';
 
 // ---------------------------------------------------------------------------
 // Camera Keyframe Timeline (Smooth spring pan-and-scan)

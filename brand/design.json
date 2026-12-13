@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "brandName": "REA Studio",
+  "preset": "editorialCream",
+  "aspectRatio": "16:9",
+  "palette": {
+    "bg": "#F5F4EE",
+    "surface": "#FCFBF7",
+    "ink": "#181715",
+    "inkMuted": "#57534A",
+    "accent": "#C4911C",
+    "accentSecondary": "#8A5F04",
+    "success": "#15803D",
+    "danger": "#B91C1C",
+    "warn": "#B45309",
+    "terminalBg": "#12151C",
+    "terminalInk": "#F4F4F0"
+  },
+  "typography": {
+    "headingFont": "'Playfair Display', 'Georgia', serif",
+    "bodyFont": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+    "monoFont": "'JetBrains Mono', 'Fira Code', monospace",
+    "headingWeight": 800,
+    "bodyWeight": 500
+  },
+  "radii": {
+    "card": 16,
+    "pill": 999,
+    "window": 14
+  },
+  "motionPolicy": {
+    "landedTitlesHoldStill": true,
+    "maxStaticSec": 3,
+    "settleOverlapPct": 0.35,
+    "sfxDebounceSec": 0.35,
+    "allowAmbientDrift": true,
+    "ambientDriftScale": 0.015
+  },
+  "rules": [
+    "Landed titles stay legible and settled at 1.0x scale after spring arrival; never apply jittery blur-inducing text scale.",
+    "Hold continuous micro-motion on non-text props, progress markers, or soft background warmth so no 3s span hits zero pixel delta.",
+    "Space procedural SFX by >=0.35s and duck background music cleanly under spoken voiceover.",
+    "Never draw browser URL chrome or generic rounded gradients around captured screen UI; spotlight real regions cleanly."
+  ]
+}

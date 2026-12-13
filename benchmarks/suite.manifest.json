@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "generatedBy": "antigravity-remotion-skills P4 benchmark harness",
+  "thresholds": {
+    "determinismSeekSha256Match": true,
+    "minSampleRenderFps": 8.0,
+    "maxHeapMb": 450,
+    "maxStaticHoldSec": 3.0,
+    "maxWcagFailures": 0,
+    "maxOverlapFailures": 0,
+    "maxSafeZoneFailures": 0,
+    "audioLufsMin": -16.0,
+    "audioLufsMax": -14.0,
+    "audioMaxTruePeakDbtp": -1.0,
+    "audioMaxTrailingSilenceSecShorts": 0.25
+  },
+  "suites": {
+    "fast": [
+      "BenchShikiCodeExplainer",
+      "BenchShortsRetention9x16"
+    ],
+    "full": [
+      "BenchSaas3dLaunch",
+      "BenchScreenStudioApp",
+      "BenchShikiCodeExplainer",
+      "BenchFlubberManimProof",
+      "BenchHyperFramesHybrid",
+      "BenchShortsRetention9x16"
+    ]
+  },
+  "benchmarks": [
+    {
+      "id": "BenchSaas3dLaunch",
+      "style": "Style 1 + 4 (3D Hardware/SaaS Hero + Effects Matrix)",
+      "level": "Level 5",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationInFrames": 1500,
+      "audioAsset": "public/audio/cinematic_visual/vo_tight.wav",
+      "maxStaticHoldSec": 3.0
+    },
+    {
+      "id": "BenchScreenStudioApp",
+      "style": "Style 2 (Screen Studio Spline Cursor + Focal Push-In)",
+      "level": "Level 4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationInFrames": 1200,
+      "audioAsset": "public/audio/word_timed_proof/vo_tight.wav",
+      "maxStaticHoldSec": 3.0
+    },
+    {
+      "id": "BenchShikiCodeExplainer",
+      "style": "Style 3 (Fireship-Tempo Shiki Code Morph + Synced Captions)",
+      "level": "Level 4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationInFrames": 1500,
+      "audioAsset": "public/audio/word_timed_proof/vo_tight.wav",
+      "maxStaticHoldSec": 3.0
+    },
+    {
+      "id": "BenchFlubberManimProof",
+      "style": "Style 4 + 5 (Flubber SVG Morphs + Manim Math Curve + Bezier Flows)",
+      "level": "Level 4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationInFrames": 1800,
+      "audioAsset": "public/audio/cinematic_visual/vo_tight.wav",
+      "maxStaticHoldSec": 3.0
+    },
+    {
+      "id": "BenchHyperFramesHybrid",
+      "style": "Style 6 (HyperFrames Hybrid Stage + Optical Parallax)",
+      "level": "Level 5",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationInFrames": 1200,
+      "audioAsset": "public/audio/cinematic_visual/vo_tight.wav",
+      "maxStaticHoldSec": 3.0
+    },
+    {
+      "id": "BenchShortsRetention9x16",
+      "style": "Style 7 + 8 (9:16 Safe-Zone + Lottie Vector + Zero-Reflow Captions)",
+      "level": "Level 5",
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "durationInFrames": 1320,
+      "audioAsset": "public/audio/word_timed_proof/vo_tight.wav",
+      "maxStaticHoldSec": 3.0,
+      "shorts": true
+    }
+  ]
+}

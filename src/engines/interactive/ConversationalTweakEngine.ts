@@ -1,5 +1,5 @@
 import fs from 'fs';
-import path from 'path';
+import ts from 'typescript';
 
 export interface TweakResult {
   filePath: string;
@@ -7,60 +7,132 @@ export interface TweakResult {
   changes: string[];
   originalContent: string;
   updatedContent: string;
+  astDiagnostics: string[];
 }
 
+const IMPACTED_COLOR_KEYS = new Set(['accentColor', 'color', 'borderColor', 'stroke']);
+
+/**
+ * TypeScript Compiler AST-powered visual/physics tweak engine.
+ * Parses TSX into a full TypeScript AST and transforms exact property assignments
+ * without fragile string regexes, then validates output with ts.transpileModule.
+ */
 export class ConversationalTweakEngine {
-  /**
-   * Applies colloquial design tweaks directly to a Remotion component file.
-   */
   public static applyTweak(filePath: string, instruction: string, dryRun = false): TweakResult {
     if (!fs.existsSync(filePath)) {
       throw new Error(`Component file not found: ${filePath}`);
     }
 
     const content = fs.readFileSync(filePath, 'utf8');
-    let updated = content;
+    const sourceFile = ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const changes: string[] = [];
     const lower = instruction.toLowerCase();
 
-    // 1. Font weight adjustments (e.g., "make font bolder", "lighter font")
-    if (lower.includes('bolder') || lower.includes('bold font') || lower.includes('heavy font')) {
-      if (updated.includes('fontWeight: 400') || updated.includes('fontWeight: 500') || updated.includes('fontWeight: 600') || updated.includes('fontWeight: 700')) {
-        updated = updated.replace(/fontWeight:\s*['"]?(400|500|600|700)['"]?/g, 'fontWeight: 900');
-        changes.push('Updated typography fontWeight to 900 (ultra-bold)');
-      }
-    } else if (lower.includes('lighter font') || lower.includes('thinner font')) {
-      updated = updated.replace(/fontWeight:\s*['"]?(800|900|bold)['"]?/g, 'fontWeight: 400');
-      changes.push('Reduced typography fontWeight to 400 (regular)');
-    }
-
-    // 2. Spring timing shifts (e.g., "shift entrance spring by 5 frames", "delay spring by 10 frames")
+    const wantBold = lower.includes('bolder') || lower.includes('bold font') || lower.includes('heavy font');
+    const wantLight = lower.includes('lighter font') || lower.includes('thinner font') || lower.includes('regular font');
     const shiftMatch = lower.match(/(?:shift|delay)\s+(?:entrance|spring|animation)\s+by\s+(\d+)\s+frames?/);
-    if (shiftMatch) {
-      const shiftAmount = parseInt(shiftMatch[1], 10);
-      updated = updated.replace(/frame:\s*frame/g, `frame: frame - ${shiftAmount}`);
-      changes.push(`Shifted animation entrance timing by ${shiftAmount} frames`);
-    }
+    const shiftFrames = shiftMatch ? parseInt(shiftMatch[1], 10) : null;
 
-    // 3. Background color / theme changes (e.g., "dark charcoal", "pitch black", "emerald", "indigo")
-    if (lower.includes('dark charcoal') || lower.includes('charcoal theme')) {
-      updated = updated.replace(/backgroundColor:\s*['"][^'"]+['"]/g, "backgroundColor: '#121214'");
-      changes.push("Changed background theme to dark charcoal ('#121214')");
-    } else if (lower.includes('pitch black') || lower.includes('pure black')) {
-      updated = updated.replace(/backgroundColor:\s*['"][^'"]+['"]/g, "backgroundColor: '#000000'");
-      changes.push("Changed background theme to pure black ('#000000')");
-    } else if (lower.includes('emerald') || lower.includes('cyberpunk green')) {
-      updated = updated.replace(/#38bdf8/g, '#10b981').replace(/#3b82f6/g, '#059669');
-      changes.push('Shifted color palette accents to Emerald Cyberpunk');
-    }
+    const bgTarget = lower.includes('dark charcoal') || lower.includes('charcoal theme')
+      ? '#121214'
+      : lower.includes('pitch black') || lower.includes('pure black')
+        ? '#000000'
+        : null;
+    const wantEmerald = lower.includes('emerald') || lower.includes('cyberpunk green');
+    const wantSnappy = lower.includes('snappier') || lower.includes('stiffer');
+    const wantBouncy = lower.includes('bounc') || lower.includes('elastic');
 
-    // 4. Spring damping & stiffness physics (e.g., "snappier springs", "bouncy springs", "stiffer")
-    if (lower.includes('snappier') || lower.includes('stiffer')) {
-      updated = updated.replace(/stiffness:\s*\d+/g, 'stiffness: 180').replace(/damping:\s*\d+/g, 'damping: 18');
-      changes.push('Updated spring physics config: stiffness: 180, damping: 18 (snappy response)');
-    } else if (lower.includes('bounc') || lower.includes('elastic')) {
-      updated = updated.replace(/stiffness:\s*\d+/g, 'stiffness: 100').replace(/damping:\s*\d+/g, 'damping: 8');
-      changes.push('Updated spring physics config: stiffness: 100, damping: 8 (high elasticity bounce)');
+    const recordChange = (msg: string) => {
+      if (!changes.includes(msg)) changes.push(msg);
+    };
+
+    const transformer: ts.TransformerFactory<ts.SourceFile> = (context) => {
+      const visit: ts.Visitor = (node) => {
+        if (ts.isPropertyAssignment(node)) {
+          const propName = ts.isIdentifier(node.name) || ts.isStringLiteral(node.name) ? node.name.text : '';
+
+          if (propName === 'fontWeight' && (wantBold || wantLight)) {
+            const targetWeight = wantBold ? 900 : 400;
+            recordChange(`AST updated fontWeight -> ${targetWeight}`);
+            return ts.factory.updatePropertyAssignment(
+              node,
+              node.name,
+              ts.factory.createNumericLiteral(targetWeight)
+            );
+          }
+
+          if (propName === 'frame' && shiftFrames !== null && ts.isIdentifier(node.initializer) && node.initializer.text === 'frame') {
+            recordChange(`AST shifted spring frame by ${shiftFrames} frames`);
+            return ts.factory.updatePropertyAssignment(
+              node,
+              node.name,
+              ts.factory.createBinaryExpression(
+                ts.factory.createIdentifier('frame'),
+                ts.factory.createToken(ts.SyntaxKind.MinusToken),
+                ts.factory.createNumericLiteral(shiftFrames)
+              )
+            );
+          }
+
+          if (propName === 'backgroundColor' && bgTarget && ts.isStringLiteralLike(node.initializer)) {
+            recordChange(`AST updated backgroundColor -> '${bgTarget}'`);
+            return ts.factory.updatePropertyAssignment(
+              node,
+              node.name,
+              ts.factory.createStringLiteral(bgTarget, true)
+            );
+          }
+
+          if (wantEmerald && IMPACTED_COLOR_KEYS.has(propName) && ts.isStringLiteralLike(node.initializer)) {
+            const txt = node.initializer.text.toLowerCase();
+            if (txt === '#38bdf8' || txt === '#3b82f6') {
+              const nextHex = txt === '#38bdf8' ? '#10b981' : '#059669';
+              recordChange(`AST shifted ${propName} ${txt} -> ${nextHex}`);
+              return ts.factory.updatePropertyAssignment(
+                node,
+                node.name,
+                ts.factory.createStringLiteral(nextHex, true)
+              );
+            }
+          }
+
+          if (propName === 'stiffness' && (wantSnappy || wantBouncy)) {
+            const val = wantSnappy ? 220 : 110;
+            recordChange(`AST tuned spring stiffness -> ${val}`);
+            return ts.factory.updatePropertyAssignment(node, node.name, ts.factory.createNumericLiteral(val));
+          }
+
+          if (propName === 'damping' && (wantSnappy || wantBouncy)) {
+            const val = wantSnappy ? 22 : 10;
+            recordChange(`AST tuned spring damping -> ${val}`);
+            return ts.factory.updatePropertyAssignment(node, node.name, ts.factory.createNumericLiteral(val));
+          }
+        }
+        return ts.visitEachChild(node, visit, context);
+      };
+      return (sf) => ts.visitNode(sf, visit) as ts.SourceFile;
+    };
+
+    const result = ts.transform(sourceFile, [transformer]);
+    const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
+    const updated = changes.length > 0 ? printer.printFile(result.transformed[0]) : content;
+    result.dispose();
+
+    const transpileCheck = ts.transpileModule(updated, {
+      fileName: filePath,
+      reportDiagnostics: true,
+      compilerOptions: {
+        jsx: ts.JsxEmit.ReactJSX,
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.ESNext,
+      },
+    });
+    const astDiagnostics = (transpileCheck.diagnostics || []).map((d) =>
+      ts.flattenDiagnosticMessageText(d.messageText, ' ')
+    );
+
+    if (astDiagnostics.length > 0) {
+      throw new Error(`AST tweak syntax check failed for ${filePath}: ${astDiagnostics.join('; ')}`);
     }
 
     if (!dryRun && changes.length > 0) {
@@ -73,6 +145,7 @@ export class ConversationalTweakEngine {
       changes,
       originalContent: content,
       updatedContent: updated,
+      astDiagnostics,
     };
   }
 }

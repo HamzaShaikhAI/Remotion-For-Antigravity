@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "engine": "edge-tts-wordboundary",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "durationSec": 27.284,
+  "preserveRanges": [
+    {
+      "start": 2.57,
+      "end": 2.87
+    }
+  ],
+  "words": [
+    {
+      "word": "Flat",
+      "start": 0.1,
+      "end": 0.463
+    },
+    {
+      "word": "slide",
+      "start": 0.475,
+      "end": 0.775
+    },
+    {
+      "word": "cards",
+      "start": 0.787,
+      "end": 1.149
+    },
+    {
+      "word": "kill",
+      "start": 1.163,
+      "end": 1.401
+    },
+    {
+      "word": "viewer",
+      "start": 1.413,
+      "end": 1.688
+    },
+    {
+      "word": "attention",
+      "start": 1.7,
+      "end": 2.2
+    },
+    {
+      "word": "Real",
+      "start": 2.97,
+      "end": 3.295
+    },
+    {
+      "word": "launch",
+      "start": 3.308,
+      "end": 3.545
+    },
+    {
+      "word": "films",
+      "start": 3.558,
+      "end": 3.896
+    },
+    {
+      "word": "glide",
+      "start": 3.908,
+      "end": 4.233
+    },
+    {
+      "word": "through",
+      "start": 4.245,
+      "end": 4.408
+    },
+    {
+      "word": "3D",
+      "start": 4.42,
+      "end": 5.02
+    },
+    {
+      "word": "depth",
+      "start": 5.033,
+      "end": 5.358
+    },
+    {
+      "word": "and",
+      "start": 5.37,
+      "end": 5.47
+    },
+    {
+      "word": "camera",
+      "start": 5.482,
+      "end": 5.857
+    },
+    {
+      "word": "focus",
+      "start": 5.87,
+      "end": 6.457
+    },
+    {
+      "word": "Every",
+      "start": 6.59,
+      "end": 6.859
+    },
+    {
+      "word": "spoken",
+      "start": 6.871,
+      "end": 7.284
+    },
+    {
+      "word": "word",
+      "start": 7.296,
+      "end": 7.559
+    },
+    {
+      "word": "streams",
+      "start": 7.571,
+      "end": 7.946
+    },
+    {
+      "word": "live",
+      "start": 7.958,
+      "end": 8.221
+    },
+    {
+      "word": "packets",
+      "start": 8.234,
+      "end": 8.684
+    },
+    {
+      "word": "across",
+      "start": 8.696,
+      "end": 9.083
+    },
+    {
+      "word": "your",
+      "start": 9.096,
+      "end": 9.196
+    },
+    {
+      "word": "system",
+      "start": 9.208,
+      "end": 9.508
+    },
+    {
+      "word": "pipeline",
+      "start": 9.521,
+      "end": 10.083
+    },
+    {
+      "word": "Keep",
+      "start": 10.186,
+      "end": 10.422
+    },
+    {
+      "word": "eighty",
+      "start": 10.434,
+      "end": 10.609
+    },
+    {
+      "word": "percent",
+      "start": 10.622,
+      "end": 10.985
+    },
+    {
+      "word": "visual",
+      "start": 10.997,
+      "end": 11.372
+    },
+    {
+      "word": "stage",
+      "start": 11.385,
+      "end": 11.81
+    },
+    {
+      "word": "with",
+      "start": 11.822,
+      "end": 11.972
+    },
+    {
+      "word": "zero",
+      "start": 11.985,
+      "end": 12.335
+    },
+    {
+      "word": "cluttered",
+      "start": 12.347,
+      "end": 12.685
+    },
+    {
+      "word": "bullet",
+      "start": 12.697,
+      "end": 12.985
+    },
+    {
+      "word": "walls",
+      "start": 12.997,
+      "end": 13.409
+    },
+    {
+      "word": "Smooth",
+      "start": 13.555,
+      "end": 13.927
+    },
+    {
+      "word": "spring",
+      "start": 13.94,
+      "end": 14.253
+    },
+    {
+      "word": "physics",
+      "start": 14.265,
+      "end": 14.652
+    },
+    {
+      "word": "outpace",
+      "start": 14.677,
+      "end": 15.165
+    },
+    {
+      "word": "static",
+      "start": 15.177,
+      "end": 15.564
+    },
+    {
+      "word": "decks",
+      "start": 15.577,
+      "end": 15.877
+    },
+    {
+      "word": "on",
+      "start": 15.89,
+      "end": 16.052
+    },
+    {
+      "word": "every",
+      "start": 16.065,
+      "end": 16.29
+    },
+    {
+      "word": "beat",
+      "start": 16.302,
+      "end": 16.652
+    },
+    {
+      "word": "Interactive",
+      "start": 16.786,
+      "end": 17.358
+    },
+    {
+      "word": "cursor",
+      "start": 17.37,
+      "end": 17.77
+    },
+    {
+      "word": "spotlights",
+      "start": 17.782,
+      "end": 18.382
+    },
+    {
+      "word": "pull",
+      "start": 18.395,
+      "end": 18.67
+    },
+    {
+      "word": "viewers",
+      "start": 18.683,
+      "end": 19.096
+    },
+    {
+      "word": "right",
+      "start": 19.107,
+      "end": 19.357
+    },
+    {
+      "word": "into",
+      "start": 19.37,
+      "end": 19.508
+    },
+    {
+      "word": "the",
+      "start": 19.52,
+      "end": 19.595
+    },
+    {
+      "word": "code",
+      "start": 19.607,
+      "end": 20.02
+    },
+    {
+      "word": "Crisp",
+      "start": 20.165,
+      "end": 20.478
+    },
+    {
+      "word": "settled",
+      "start": 20.49,
+      "end": 20.827
+    },
+    {
+      "word": "typography",
+      "start": 20.84,
+      "end": 21.552
+    },
+    {
+      "word": "holds",
+      "start": 21.565,
+      "end": 21.878
+    },
+    {
+      "word": "contrast",
+      "start": 21.89,
+      "end": 22.64
+    },
+    {
+      "word": "motion",
+      "start": 22.84,
+      "end": 23.29
+    },
+    {
+      "word": "and",
+      "start": 23.513,
+      "end": 23.575
+    },
+    {
+      "word": "debounced",
+      "start": 23.589,
+      "end": 24.014
+    },
+    {
+      "word": "sound",
+      "start": 24.026,
+      "end": 24.264
+    },
+    {
+      "word": "effects",
+      "start": 24.276,
+      "end": 24.864
+    },
+    {
+      "word": "Ship",
+      "start": 24.997,
+      "end": 25.279
+    },
+    {
+      "word": "visual-first",
+      "start": 25.291,
+      "end": 25.878
+    },
+    {
+      "word": "stories",
+      "start": 25.892,
+      "end": 26.279
+    },
+    {
+      "word": "in",
+      "start": 26.291,
+      "end": 26.378
+    },
+    {
+      "word": "one",
+      "start": 26.392,
+      "end": 26.529
+    },
+    {
+      "word": "command",
+      "start": 26.541,
+      "end": 27.041
+    }
+  ],
+  "tightenedFrom": "C:\\Users\\win10\\.gemini\\antigravity\\worktrees\\e910c004-f718-4bd9-b9d2-fc936e457501\\swarm-visual-shots-a4aea3eb\\public\\audio\\cinematic_visual\\vo.words.json"
+}

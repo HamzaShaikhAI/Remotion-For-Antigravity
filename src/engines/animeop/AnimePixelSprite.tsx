@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
-import { AnimePixelAction, ANIME_OP_175BPM } from './types.ts';
+import { AnimePixelAction, ANIME_OP_175BPM } from './types';
 
 export interface AnimePixelSpriteProps {
   frame?: number;

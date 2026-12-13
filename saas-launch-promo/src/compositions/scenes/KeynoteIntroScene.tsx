@@ -54,7 +54,7 @@ export const KeynoteIntroScene: React.FC = () => {
         }}
       >
         <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#2563EB' }} />
-        Enterprise Cloud Analytics 2.0
+        Google Antigravity & AI Agent Skill
       </div>
 
       {/* Main Title */}
@@ -70,7 +70,7 @@ export const KeynoteIntroScene: React.FC = () => {
           transform: `translateY(${translateY}px)`,
         }}
       >
-        The Future of Metrics.<br />
+        Autonomous Desktop Control.<br />
         <span
           style={{
             background: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #60A5FA 100%)',
@@ -78,7 +78,7 @@ export const KeynoteIntroScene: React.FC = () => {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          Instantaneous Clarity.
+          Visual Intelligence for AI Agents.
         </span>
       </h1>
 
@@ -87,13 +87,13 @@ export const KeynoteIntroScene: React.FC = () => {
         style={{
           fontSize: 26,
           color: '#64748B',
-          maxWidth: 780,
+          maxWidth: 820,
           marginTop: 26,
           lineHeight: 1.5,
           opacity: subOpacity,
         }}
       >
-        Real-time financial telemetry, autonomous workflow monitoring, and high-velocity business intelligence.
+        Enable Antigravity, Claude Code, and Codex to visually inspect screens, click coordinates, type inputs, and manage applications safely.
       </p>
     </div>
   );

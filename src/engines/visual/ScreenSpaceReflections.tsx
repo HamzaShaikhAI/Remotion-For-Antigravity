@@ -1,16 +1,15 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
+import { WebGlShaderPipeline } from './WebGlShaderPipeline';
 
 export interface ScreenSpaceReflectionsProps {
   children: React.ReactNode;
   reflectionOpacity?: number;
-  groundOffsetPercent?: number; // e.g. 70% from top
+  groundOffsetPercent?: number;
 }
 
 /**
- * Screen Space Reflections (SSR)
- *
- * Simulates floor reflections for wet pavement or glossy arena surfaces.
+ * Screen Space Reflections (SSR) with WebGL surface ripple pass
  */
 export const ScreenSpaceReflections: React.FC<ScreenSpaceReflectionsProps> = ({
   children,
@@ -19,16 +18,13 @@ export const ScreenSpaceReflections: React.FC<ScreenSpaceReflectionsProps> = ({
 }) => {
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
-      {/* Primary Visual Subject */}
       <AbsoluteFill>{children}</AbsoluteFill>
-
-      {/* Screen Space Mirror Reflection Plane */}
       <AbsoluteFill
         style={{
           top: `${groundOffsetPercent}%`,
           transform: 'scaleY(-1)',
           opacity: reflectionOpacity,
-          filter: 'blur(3px)',
+          filter: 'blur(2.5px)',
           maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent)',
           WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent)',
           pointerEvents: 'none',
@@ -36,6 +32,24 @@ export const ScreenSpaceReflections: React.FC<ScreenSpaceReflectionsProps> = ({
       >
         {children}
       </AbsoluteFill>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: `${groundOffsetPercent}%`,
+          bottom: 0,
+          pointerEvents: 'none',
+        }}
+      >
+        <WebGlShaderPipeline
+          shader="water-ripples"
+          colorA="#38BDF8"
+          colorB="#0EA5E9"
+          intensity={reflectionOpacity * 0.8}
+          mixBlendMode="screen"
+        />
+      </div>
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "REA Canonical Benchmarks",
+  "aspectRatio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "durationSec": 12,
+  "hookBudgetWords": 5,
+  "maxSimultaneousOverlayWords": 8,
+  "maxStaticHoldSec": 2.5,
+  "minSfxGapSec": 0.35,
+  "targetLufs": -14,
+  "maxTruePeakDbtp": -1,
+  "bannedTropesPresent": [],
+  "scenes": [
+    {
+      "id": "hook_webgl_stage",
+      "kind": "webgl-hero-stage",
+      "startSec": 0,
+      "durationSec": 3,
+      "maxStaticHoldSec": 2.2,
+      "headline": "Deterministic Engine Runtime Proof",
+      "kicker": "60 FPS R3F",
+      "visualMetaphor": "Orbiting R3F shader core inside dark studio stage",
+      "cameraAction": "Dolly push-in with +1f impact slam",
+      "sfxSec": 0,
+      "sfxRole": "slam"
+    },
+    {
+      "id": "stream_architecture",
+      "kind": "data-flow-stream",
+      "startSec": 3,
+      "durationSec": 4.5,
+      "maxStaticHoldSec": 2.4,
+      "headline": "Live Bezier Token Flow",
+      "kicker": "Zero Overflow",
+      "visualMetaphor": "Aspect-locked SVG Bezier packets pulsing into node pills",
+      "cameraAction": "Camera focus pan across stream stages",
+      "sfxSec": 3,
+      "sfxRole": "reveal"
+    },
+    {
+      "id": "shiki_ast_morph",
+      "kind": "shiki-code-morph",
+      "startSec": 7.5,
+      "durationSec": 4.5,
+      "maxStaticHoldSec": 2.5,
+      "headline": "Verified TypeScript Compile Gate",
+      "kicker": "Shiki AST",
+      "visualMetaphor": "Settled 24px monospace Shiki token transition",
+      "cameraAction": "Subtle optical zoom lock at 1.0x clarity",
+      "sfxSec": 7.5,
+      "sfxRole": "switch"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+// @rea-waiver(muted: silent SVG architectural diagram unit harness)
 import React from 'react';
 import { Composition } from 'remotion';
 import { ArchitecturalFlowchart, KineticCodeWalkthrough, AnimatedDataChart } from '../engines/diagramming';

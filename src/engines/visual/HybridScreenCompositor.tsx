@@ -315,7 +315,6 @@ export const HybridScreenCompositor: React.FC<HybridScreenCompositorProps> = ({
               height: '100%',
               transform: `scale(${currentScale}) translate(${translateX}px, ${translateY}px)`,
               transformOrigin: `${currentFocalX}px ${currentFocalY}px`,
-              transition: 'transform 0.05s ease-out',
             }}
           >
             {splitScreen?.enabled && splitScreen.secondaryVideoSrc ? (

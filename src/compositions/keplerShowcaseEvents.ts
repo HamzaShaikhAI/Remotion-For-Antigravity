@@ -1,4 +1,4 @@
-import { SfxCue } from '../engines/psychoacoustic/MicroSfxEngine.ts';
+import { SfxCue } from '../engines/psychoacoustic/MicroSfxEngine';
 
 export const KEPLER_FPS = 60;
 export const KEPLER_TOTAL_FRAMES = 2700; // 45.00s exact

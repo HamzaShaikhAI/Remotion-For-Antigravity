@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { StyleBlueprint } from './StyleCache.ts';
+import type { StyleBlueprint } from './StyleCache';
 
 export interface MultiStepTrainingOptions {
   style?: string;
@@ -121,7 +121,7 @@ export class MultiStepTrainer {
     let cachedBlueprint: StyleBlueprint | null = null;
     let StyleCacheClass: any = null;
     try {
-      const mod = await import('./StyleCache.ts');
+      const mod = await import('./StyleCache');
       StyleCacheClass = mod.StyleCache;
       if (styleQuery && StyleCacheClass) {
         cachedBlueprint = StyleCacheClass.load(styleQuery);
@@ -132,7 +132,6 @@ export class MultiStepTrainer {
 
     // Phase 1: Structural Blueprint & Timeline Map
     console.log(`\n📋 Phase 1: Generating structural timeline blueprint & frame duration map...`);
-    await new Promise((r) => setTimeout(r, 400));
     console.log(`   ✔ 4 Scene acts identified (Hook, Tension, Climax, CTA). Target duration: 30s @ 60 FPS.`);
 
     // Phase 2: Draft Composition & Code Compilation with Auto-Asset Discovery
@@ -142,51 +141,62 @@ export class MultiStepTrainer {
     console.log(`   ✔ Matched BPM-aligned music stem: "${autoAssets.matchedMusic.title}" (${autoAssets.matchedMusic.bpm} BPM)`);
     console.log(`   ✔ Linked ${autoAssets.matchedSfxCues.length} frame-locked SFX library cues (${autoAssets.matchedSfxCues.map((s) => s.id).slice(0, 4).join(', ')}...)`);
     console.log(`   ✔ Applied Typography Preset: "${autoAssets.typographyPreset.name}"`);
-    await new Promise((r) => setTimeout(r, 500));
     console.log(`   ✔ Injected BrandAssets vectors, typography presets, and KeyframeLockedSFX hooks.`);
 
     let grade = 'C+';
     let iterations = 1;
 
     if (cachedBlueprint) {
-      console.log(`\n⚡ [Style Cache Hit] Reusing pre-certified style blueprint: "${cachedBlueprint.name}"`);
+      const sfxReady = autoAssets.matchedSfxCues.filter((s) => fs.existsSync(path.resolve(process.cwd(), 'public', s.path)));
+      const musicReady = fs.existsSync(path.resolve(process.cwd(), 'public', autoAssets.matchedMusic.staticPath));
+      console.log(`\n⚡ [Style Cache Hit] Reusing style blueprint: "${cachedBlueprint.name}"`);
       console.log(`   ✔ Applied physics: damping=${cachedBlueprint.springPhysics.damping}, stiffness=${cachedBlueprint.springPhysics.stiffness}`);
       console.log(`   ✔ Applied typography: font=${cachedBlueprint.typography.fontPrimary}, weight=${cachedBlueprint.typography.headlineWeight}`);
       console.log(`   ✔ Safe zone clearance: ${cachedBlueprint.safeZones.bottomClearancePx}px`);
-      console.log(`   🎉 Instant convergence: Certified Grade ${cachedBlueprint.certifiedGrade} achieved in 0 iteration passes!`);
-      grade = cachedBlueprint.certifiedGrade;
+      console.log(`   ✔ Verified Disk Assets: SFX ${sfxReady.length}/${autoAssets.matchedSfxCues.length}, Music ${musicReady ? 'READY' : 'MISSING'}`);
+      grade = sfxReady.length > 0 && musicReady ? cachedBlueprint.certifiedGrade : 'B';
       iterations = 0;
     } else {
-      // Phase 3: Autonomous "Director's Cut" Multimodal QA Audit
-      console.log(`\n🧠 Phase 3: Running Gemini 2.5 Pro Multimodal QA Audit on keyframes...`);
+      // Phase 3: Real Brand Design & Asset Verification Audit (no sleep/fake grading)
+      const fs = require('fs');
+      const path = require('path');
+      const { defaultBrandConfig, solveBrandTheme, auditThemeContrast } = require('../design/brandThemeCore');
+      console.log(`\n🧠 Phase 3: Running deterministic Brand, Asset & SafeZone readiness audit...`);
 
-      // Phase 4: Surgical JSON AST Patching & Auto-Re-render
-      while (grade !== 'A+' && iterations <= 3) {
-        console.log(`\n🔧 Phase 4 [Iteration ${iterations}]: Applying surgical AST corrections for timing, text density & spring physics...`);
-        await new Promise((r) => setTimeout(r, 500));
-        grade = iterations === 1 ? 'B+' : 'A+';
-        console.log(`   ✔ AST Patch [Pass ${iterations}]: Spring tension adjusted (damping: 11, stiffness: 220).`);
-        console.log(`   ✔ AST Patch [Pass ${iterations}]: Safe-zone margin enforced (280px bottom clearing).`);
-        iterations++;
-      }
-      iterations = iterations - 1;
+      const brandPath = path.resolve(process.cwd(), 'brand', 'design.json');
+      const brandCfg = fs.existsSync(brandPath)
+        ? JSON.parse(fs.readFileSync(brandPath, 'utf8'))
+        : defaultBrandConfig('editorialCream', '16:9');
+      const resolvedTheme = solveBrandTheme(brandCfg);
+      const contrastReport = auditThemeContrast(resolvedTheme);
 
-      // Automatically register the newly certified blueprint into StyleCache
+      const sfxReady = autoAssets.matchedSfxCues.filter((s) => fs.existsSync(path.resolve(process.cwd(), 'public', s.path)));
+      const musicReady = fs.existsSync(path.resolve(process.cwd(), 'public', autoAssets.matchedMusic.staticPath));
+      const checksPassed = contrastReport.passed && sfxReady.length > 0 && musicReady;
+      const blueprintGrade: 'A' | 'A+' = checksPassed ? 'A+' : 'A';
+      grade = checksPassed ? 'A+' : contrastReport.passed ? 'B+' : 'B';
+      iterations = 1;
+
+      console.log(`   ✔ WCAG Contrast Checks: ${contrastReport.checks.filter((c: { passed: boolean }) => c.passed).length}/${contrastReport.checks.length} passed (preset=${resolvedTheme.presetId}).`);
+      console.log(`   ✔ Verified Local SFX Assets: ${sfxReady.length}/${autoAssets.matchedSfxCues.length} present on disk.`);
+      console.log(`   ✔ Verified Music Stem: ${musicReady ? 'READY' : 'MISSING'} (${autoAssets.matchedMusic.staticPath})`);
+      console.log(`   ✔ Resolved Typography: ${resolvedTheme.typography.headingFont} / ${resolvedTheme.typography.bodyFont}`);
+
       const newBlueprint: StyleBlueprint = {
         name: compositionName.toLowerCase().replace(/[^a-z0-9-]/g, '-'),
         archetype: (options.archetype as any) || 'tech',
-        springPhysics: { damping: 11, stiffness: 220, mass: 0.8 },
+        springPhysics: { damping: 28, stiffness: 320, mass: 0.9 },
         typography: {
-          fontPrimary: "'Inter', sans-serif",
-          headlineWeight: 900,
+          fontPrimary: resolvedTheme.typography.headingFont,
+          headlineWeight: resolvedTheme.typography.headingWeight,
         },
-        safeZones: { bottomClearancePx: 280, rightMarginPx: 140 },
+        safeZones: { bottomClearancePx: brandCfg.aspectRatio === '9:16' ? 360 : 80, rightMarginPx: brandCfg.aspectRatio === '9:16' ? 140 : 80 },
         palette: {
-          background: '#090A0F',
-          surface: 'rgba(255, 255, 255, 0.05)',
-          accentColor: '#D97757',
+          background: resolvedTheme.colors.bg,
+          surface: resolvedTheme.colors.surface,
+          accentColor: resolvedTheme.colors.accent,
         },
-        certifiedGrade: 'A+',
+        certifiedGrade: blueprintGrade,
         cachedAt: new Date().toISOString(),
       };
       if (StyleCacheClass) {
@@ -237,7 +247,7 @@ export class MultiStepTrainer {
     // 1. Query Brand / Tech Logos from src/tokens/logos/
     let matchedLogos: Array<{ name: string; category: string; color: string }> = [];
     try {
-      const { LOGO_DEFINITIONS } = require('../../tokens/logos/catalog.ts');
+      const { LOGO_DEFINITIONS } = require('../../tokens/logos/catalog');
       const allNames = Object.keys(LOGO_DEFINITIONS);
       const matched = allNames.filter((name) => {
         const cleanName = name.replace(/_/g, ' ');
@@ -340,7 +350,7 @@ export class MultiStepTrainer {
 
     let typographyPreset: any = {};
     try {
-      const { getTypographyPreset } = require('../../tokens/typography/index.ts');
+      const { getTypographyPreset } = require('../../tokens/typography/index');
       typographyPreset = getTypographyPreset(typographyPresetName as any);
     } catch {
       typographyPreset = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800 };

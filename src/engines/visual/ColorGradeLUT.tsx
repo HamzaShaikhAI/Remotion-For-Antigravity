@@ -47,7 +47,6 @@ export const ColorGradeLUT: React.FC<ColorGradeLUTProps> = ({
         width: '100%',
         height: '100%',
         filter: filterString,
-        transition: 'filter 0.1s ease-out',
         ...style,
       }}
     >
